@@ -978,4 +978,9 @@ No central authority required. The verifier checks the alloy's hashes and signat
 
 ## License
 
-Apache 2.0
+Dual licensed, at your option, under either:
+
+- the MIT license ([LICENSE-MIT](LICENSE-MIT)), or
+- the Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE)).
+
+Unless you say otherwise, a contribution you submit is licensed the same way, with no additional terms.
