@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "959d8f0e29bcde1dc26d1ad37eaa887b80ca5c2fdf9657e7a2becde3361013ed",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@959d8f0e29bcde1d",
-  "attestedAt": "2026-04-12T17:11:26.411254+00:00",
-  "totalCommits": 115,
+  "chainHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@06387b9bcc106c5e",
+  "attestedAt": "2026-12-30T18:41:33.354260+00:00",
+  "totalCommits": 117,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "959d8f0e29bcde1dc26d1ad37eaa887b80ca5c2fdf9657e7a2becde3361013ed",
+    "alloyHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "959d8f0e29bcde1dc26d1ad37eaa887b80ca5c2fdf9657e7a2becde3361013ed",
-      "commit": "18c7b73ce94532f4fbfd299c1178f01b7bfeb3ef"
+      "sourceHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
+      "commit": "e745923c4a9fabd951de1d5dc3e32bc9433fa70a"
     }
   },
   "stages": [
@@ -1402,6 +1402,30 @@
       "timestamp": "2026-04-12T12:11:14-05:00",
       "message": "feat: Many-Worlds ensemble stage types \u2014 team search, logit blend, gate profile, population prune",
       "chain_hash": "959d8f0e29bcde1dc26d1ad37eaa887b80ca5c2fdf9657e7a2becde3361013ed"
+    },
+    {
+      "commit": "e5a8c8c49347dac9f1d5da4e873a53dd46710f96",
+      "tree": "4448a4480b03c9895989d446e8050444711219db",
+      "parents": [
+        "18c7b73ce94532f4fbfd299c1178f01b7bfeb3ef"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2026-04-12T17:11:26Z",
+      "message": "attestation: chain updated for 18c7b73",
+      "chain_hash": "1460a410e9c6e5852e2bae775c2d18b89792eea5bdd0cc971cad23edec381f94"
+    },
+    {
+      "commit": "e745923c4a9fabd951de1d5dc3e32bc9433fa70a",
+      "tree": "581bde2776e7e8123214161c79fe5864dfa7037a",
+      "parents": [
+        "e5a8c8c49347dac9f1d5da4e873a53dd46710f96"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2026-12-30T12:40:06-06:00",
+      "message": "Dual licence: MIT OR Apache-2.0 (#18)",
+      "chain_hash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c"
     }
   ]
 }
