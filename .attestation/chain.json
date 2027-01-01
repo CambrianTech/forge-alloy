@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "7e68ec70d029447ab5818101aafa7cdc634fac26bfb9f79a464ce16d1bbc6138",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@7e68ec70d029447a",
-  "attestedAt": "2027-01-01T22:53:51.988744+00:00",
-  "totalCommits": 170,
+  "chainHash": "a0ee6793f92927697fd439424f3b5679c246e053018a4c76a57d5800e07a7cc8",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@a0ee6793f9292769",
+  "attestedAt": "2027-01-01T22:54:22.505632+00:00",
+  "totalCommits": 174,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "7e68ec70d029447ab5818101aafa7cdc634fac26bfb9f79a464ce16d1bbc6138",
+    "alloyHash": "a0ee6793f92927697fd439424f3b5679c246e053018a4c76a57d5800e07a7cc8",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "7e68ec70d029447ab5818101aafa7cdc634fac26bfb9f79a464ce16d1bbc6138",
-      "commit": "39e719744f16f0e19daa1d0dce51f31ab0902e48"
+      "sourceHash": "a0ee6793f92927697fd439424f3b5679c246e053018a4c76a57d5800e07a7cc8",
+      "commit": "494b4728a8e3b4be59c18d70840942c5aa8d0ae8"
     }
   },
   "stages": [
@@ -2059,6 +2059,18 @@
       "chain_hash": "5c3dd03d2be20119d0ef61bf3562d5f86e03f104f0f12c9069e7bc391786ddd4"
     },
     {
+      "commit": "dbdb6ce2d0a1105829347a6c587f0aae29d6a20a",
+      "tree": "3af11ae43a70a3110a307a36da4590983b55b3c0",
+      "parents": [
+        "6384a963a64e3028c7e00572a9475bc4335e8a4a"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T14:59:54-06:00",
+      "message": "Three more recipes: a ticket pipeline, a board card and a physical lot",
+      "chain_hash": "3a4b2c7ebec7306180e899d11ab60a5c406bfce76def48c75fcd671954094557"
+    },
+    {
       "commit": "35445f2b3392518c5e936bbd0a957c18c7070342",
       "tree": "eece5449e8e70fc19de9891ca0e133e7c7f43864",
       "parents": [
@@ -2068,7 +2080,20 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:56-06:00",
       "message": "A verifier reports what rests on a withdrawn input; the reader decides",
-      "chain_hash": "155c48e2e5e2ec38e6efa799c768692ec6b4020981158a1de8076ec75413f642"
+      "chain_hash": "d1eeff583dc45403b876aa3cae38585348b3d7a96576b863f6763b2ff8253918"
+    },
+    {
+      "commit": "964f836c7203524d82708cce6c04af09a1c6ab21",
+      "tree": "8d00f8fc6a5eb1a98525036545ab9dfc40cec4d3",
+      "parents": [
+        "dbdb6ce2d0a1105829347a6c587f0aae29d6a20a",
+        "35445f2b3392518c5e936bbd0a957c18c7070342"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T16:46:58-06:00",
+      "message": "Merge branch 'core/inputs-objects' into core/more-recipes",
+      "chain_hash": "2ab500547f548af0039c8cbce2e522045f8194bb3f0d991edfac30a32a671ead"
     },
     {
       "commit": "39e719744f16f0e19daa1d0dce51f31ab0902e48",
@@ -2081,7 +2106,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:53:37-06:00",
       "message": "Merge pull request #29 from CambrianTech/core/inputs-objects",
-      "chain_hash": "7e68ec70d029447ab5818101aafa7cdc634fac26bfb9f79a464ce16d1bbc6138"
+      "chain_hash": "f235814fef80487f452ca29312d28fc37aa873feee64aaad8356fb398196465f"
+    },
+    {
+      "commit": "c764771aa994cb985d31ca8f651dd1279fbfaf28",
+      "tree": "42f2c6d578fdfbe750341e370292910bd7de38d2",
+      "parents": [
+        "39e719744f16f0e19daa1d0dce51f31ab0902e48"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T22:53:52Z",
+      "message": "attestation: chain updated for 39e7197",
+      "chain_hash": "9d0acb243bd6dcec13fb480d95f67c27683abc29aeb2cb674fe4e4d9de4c46ed"
+    },
+    {
+      "commit": "494b4728a8e3b4be59c18d70840942c5aa8d0ae8",
+      "tree": "0e03ff7ab2a36999e6da54ddf91fe522fbe884ed",
+      "parents": [
+        "c764771aa994cb985d31ca8f651dd1279fbfaf28",
+        "964f836c7203524d82708cce6c04af09a1c6ab21"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T16:54:10-06:00",
+      "message": "Merge pull request #30 from CambrianTech/core/more-recipes",
+      "chain_hash": "a0ee6793f92927697fd439424f3b5679c246e053018a4c76a57d5800e07a7cc8"
     }
   ]
 }
