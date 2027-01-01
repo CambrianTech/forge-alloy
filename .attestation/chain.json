@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "af045de92dbeff79b3494d65a0c9ac9965eed1dcc830431ef738b0a37f690c99",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@af045de92dbeff79",
-  "attestedAt": "2027-01-01T22:56:10.644408+00:00",
-  "totalCommits": 186,
+  "chainHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@fe87f9635e267a4d",
+  "attestedAt": "2027-01-01T22:56:40.479011+00:00",
+  "totalCommits": 191,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "af045de92dbeff79b3494d65a0c9ac9965eed1dcc830431ef738b0a37f690c99",
+    "alloyHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "af045de92dbeff79b3494d65a0c9ac9965eed1dcc830431ef738b0a37f690c99",
-      "commit": "54697dc73ccccb3b1c8a6e30df649b2d4e658870"
+      "sourceHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
+      "commit": "17a2ab53dd95d6a43153208f476e5b85b3e19b19"
     }
   },
   "stages": [
@@ -2107,6 +2107,18 @@
       "chain_hash": "0cd46165af029a9eb9624fe00a7068bce0926bc095d00f289582a3faf8427625"
     },
     {
+      "commit": "9a2d7d7c4877b760acc42b6da20f8a6ec3df2b41",
+      "tree": "2a47c09815469fb29dc0dc7b7416101bde1e6e9e",
+      "parents": [
+        "d43de4f7cfb132bdcb47f68882ce163030af9664"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T15:49:15-06:00",
+      "message": "A simulated film on rented hardware, as a recipe and a factory",
+      "chain_hash": "29ced362cd64b4813717887ca2276ce3b43f5806da5680fe7e27f54000ac022e"
+    },
+    {
       "commit": "35445f2b3392518c5e936bbd0a957c18c7070342",
       "tree": "eece5449e8e70fc19de9891ca0e133e7c7f43864",
       "parents": [
@@ -2116,7 +2128,20 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:56-06:00",
       "message": "A verifier reports what rests on a withdrawn input; the reader decides",
-      "chain_hash": "31fa2a0b12db4834744dc36f3bc29d6d1700fdf36cb6cb13b9188a2c9a1912cd"
+      "chain_hash": "fe00b72e75de202ec6ac72c26c82d086e385c07ab55758e515892adc6ddfe67c"
+    },
+    {
+      "commit": "bb5195bbc42bec2eb029a3004b7ff26601355113",
+      "tree": "36bdb0090c7b748f9f8c1528b08aafdd5339f340",
+      "parents": [
+        "9a2d7d7c4877b760acc42b6da20f8a6ec3df2b41",
+        "f8debf7af93a8b879d482f7ef41739b932aff7ed"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T16:46:58-06:00",
+      "message": "Merge branch 'core/factory' into core/simulated-film",
+      "chain_hash": "e5fba508870ab8fff0d7fc8484abcd06f07278f8ee4e0262d4c1f646323038b8"
     },
     {
       "commit": "964f836c7203524d82708cce6c04af09a1c6ab21",
@@ -2129,7 +2154,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/inputs-objects' into core/more-recipes",
-      "chain_hash": "f60b60e27062976c866a0f4477fbcfde7dea1b4f47a1e46eff0556ebe2245e5e"
+      "chain_hash": "247bf0de5cb507237f1240308f79429b356092a2ec77b10b64b51506e1b79b7d"
     },
     {
       "commit": "598fefbfdab2f1e602e560309d6e7a3b8443e728",
@@ -2142,7 +2167,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/more-recipes' into core/who-and-with-what",
-      "chain_hash": "f2c2d846580d1087913a7da8e9f189d6a1a8920bdae63a2d44dc45a5c3f5ab98"
+      "chain_hash": "3537ee3a457877fae3aa4d3c65e4ef32deac3975aea18c8c4c288ae61b65a71d"
     },
     {
       "commit": "f2d5a46acb95c76c724dbdeffc9876d604a69649",
@@ -2155,7 +2180,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/who-and-with-what' into core/what-is-kept",
-      "chain_hash": "0e5ce1f9be5faeb67e103c5d8bc0fbd9b1b8e3b43e2584ad32e3fe604a065abf"
+      "chain_hash": "25db4e0bea9977178e46cfaf84764baab440714fb2439a85b223443810c38a71"
     },
     {
       "commit": "f8debf7af93a8b879d482f7ef41739b932aff7ed",
@@ -2168,7 +2193,19 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/what-is-kept' into core/factory",
-      "chain_hash": "f5b1bc5af94fb3a8a25726ddf00b28752f2340cbd337c9e99b25a3c91c1e5817"
+      "chain_hash": "b965a21260aae7bb753216c46f97e0f11c7373d420df66e219ca38ef8c60b912"
+    },
+    {
+      "commit": "4359922524256b97f7d7e225a9c2c46171908afe",
+      "tree": "ad896f9e8f984fed8059785d71ac3211558376be",
+      "parents": [
+        "bb5195bbc42bec2eb029a3004b7ff26601355113"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T16:46:58-06:00",
+      "message": "knowledge: a withdrawal is reported down the line, not decided",
+      "chain_hash": "38a41764182b1f0e710977af64895e1b323ec92a05a4e91f0431cbedade7a2ef"
     },
     {
       "commit": "39e719744f16f0e19daa1d0dce51f31ab0902e48",
@@ -2181,7 +2218,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:53:37-06:00",
       "message": "Merge pull request #29 from CambrianTech/core/inputs-objects",
-      "chain_hash": "7b1c407cf87c1a51c06dbdfaee35d5a559d1842f3d80c7b6a3673ebb5a53e92a"
+      "chain_hash": "0a456cafb5d3fdb58ab3b061a39d48123abaccd7262a38467deea98d124cb5d6"
     },
     {
       "commit": "c764771aa994cb985d31ca8f651dd1279fbfaf28",
@@ -2193,7 +2230,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:53:52Z",
       "message": "attestation: chain updated for 39e7197",
-      "chain_hash": "b8495320c40ad9f7d5dfdee256f2c5c9b8f75e9fea1191f219c2b846e20591e3"
+      "chain_hash": "af07d33e7b58cea173b6532c45a7e1574390ec49e5f8b4582584a39baafb6fc5"
     },
     {
       "commit": "494b4728a8e3b4be59c18d70840942c5aa8d0ae8",
@@ -2206,7 +2243,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:54:10-06:00",
       "message": "Merge pull request #30 from CambrianTech/core/more-recipes",
-      "chain_hash": "da4423a057f5494d3549b1aa65742e2416acb33c48750988dc398464a44697fa"
+      "chain_hash": "5ee73735cb47affe04443c5cabf9c90a1588fd5ffd6b8a076246bf000131a076"
     },
     {
       "commit": "999d0e36318412e716cbd2d2af6e596f1e76c8b6",
@@ -2218,7 +2255,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:54:22Z",
       "message": "attestation: chain updated for 494b472",
-      "chain_hash": "faa6608d927f74606ac893060e87aee34e603df1ee4e62dba7e9ab1fb7756f94"
+      "chain_hash": "0056c9a54fd2d755da9f6eedce883c699cf2e567331072c394d4acd29753b33b"
     },
     {
       "commit": "0b812800b14643fd9ff7882a5bcca6ef29629d87",
@@ -2231,7 +2268,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:54:43-06:00",
       "message": "Merge pull request #31 from CambrianTech/core/who-and-with-what",
-      "chain_hash": "31463ad259f9248d0c70ea4734e312e641133e50cabc3df7580ce2c7ff726105"
+      "chain_hash": "66dcc1c792c01b28d600a50bc9430427c3b0450d748020310dfd3053dc0b3514"
     },
     {
       "commit": "f44f9a02b8d40a7c832b675994a398dc8565e557",
@@ -2243,7 +2280,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:54:56Z",
       "message": "attestation: chain updated for 0b81280",
-      "chain_hash": "60307c4abed6bfeb69237f89a9707b05665e61df0a9beb39ffc44e4f48d8ca2a"
+      "chain_hash": "818806956bd5015bebf0a805c004c71b45fd32d9ca26d93fe237f4279c4f13ba"
     },
     {
       "commit": "50b140cc2fa3a96ff94162dc084878df4a49150c",
@@ -2256,7 +2293,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:55:17-06:00",
       "message": "Merge pull request #32 from CambrianTech/core/what-is-kept",
-      "chain_hash": "66e6d7ffb94c36ace445fa34eeebda7cec93d5b70e5c8c12a8e8f48d443b06ae"
+      "chain_hash": "524953fa8bab06dbdfbcce20fae182aa371ee422567bbd6333335332c1931da5"
     },
     {
       "commit": "9728151c09b3c1ff462b21169849ab34c79e3fc7",
@@ -2268,7 +2305,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:55:31Z",
       "message": "attestation: chain updated for 50b140c",
-      "chain_hash": "aa3c49e0ec1f4f32bbdf81db4f1501b2a660c8a17345ff86291c760e6b2218c2"
+      "chain_hash": "bff925ee2a083b79a089d854a7f59576e8c8db7c77195b81ef4c434f84f09f41"
     },
     {
       "commit": "54697dc73ccccb3b1c8a6e30df649b2d4e658870",
@@ -2281,7 +2318,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:55:57-06:00",
       "message": "Merge pull request #33 from CambrianTech/core/factory",
-      "chain_hash": "af045de92dbeff79b3494d65a0c9ac9965eed1dcc830431ef738b0a37f690c99"
+      "chain_hash": "79e4a0556173d54c881d8b51fb447f601be3a0e5b88784df1451f23002235a0c"
+    },
+    {
+      "commit": "be08345057c8d0f650e229833ab8623ea3a4d656",
+      "tree": "fdc26f97e42df6551f058fc0ee4bd6184ea59d15",
+      "parents": [
+        "54697dc73ccccb3b1c8a6e30df649b2d4e658870"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T22:56:10Z",
+      "message": "attestation: chain updated for 54697dc",
+      "chain_hash": "ffabb183716bb77a475d83ff5900f071457f1ef5a019204ed12fceb928b8dfd4"
+    },
+    {
+      "commit": "17a2ab53dd95d6a43153208f476e5b85b3e19b19",
+      "tree": "779a7d059c7d4076c1cd675b5669a0205c0ca84b",
+      "parents": [
+        "be08345057c8d0f650e229833ab8623ea3a4d656",
+        "4359922524256b97f7d7e225a9c2c46171908afe"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T16:56:29-06:00",
+      "message": "Merge pull request #34 from CambrianTech/core/simulated-film",
+      "chain_hash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee"
     }
   ]
 }
