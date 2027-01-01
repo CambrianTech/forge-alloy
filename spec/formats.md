@@ -59,7 +59,9 @@ For an entry:
    without padding.
 4. `prev` is the `id` of the entry before. The first entry has `seq` 0 and `prev` null.
 
-To check a run: recompute each `id`, check each `prev`, check each signature, and check that the
-`opened` entry names the order and recipe in hand. Nothing else is needed.
+To check that the chain holds: recompute each `id`, check each `prev`, check each signature, and
+check that the `opened` entry names the order and recipe in hand. The files alone are enough.
 
-Which key speaks for which identity is not settled here. It is the identity part's to say.
+That shows the record was not altered. It does not show whose the keys are: the key in `sig.key`
+says only which key signed, and must be compared with the identity's key from a source the
+verifier trusts. See [trust](parts/trust.md). Binding a name to a key is not settled.

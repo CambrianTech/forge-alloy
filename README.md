@@ -66,6 +66,9 @@ one before it and is signed by the identity that made it. Break a link and the c
 Checking needs three things every language has: canonical JSON (RFC 8785), SHA-256 and Ed25519.
 Proof is optional for a harness that only does the work.
 
+A chain that holds shows the record was not altered. Whose the keys are is a separate question,
+answered outside the record: see [trust](spec/parts/trust.md).
+
 Test vectors (a document, its canonical bytes, its hash, a signature and the key) live here, so
 independent verifiers provably agree.
 
