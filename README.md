@@ -969,12 +969,13 @@ An executed alloy is self-contained and self-verifying. The signature survives a
 
 No central authority required. The verifier checks the alloy's hashes and signature, not where it came from. The alloy IS the proof.
 
-## Work as a domain
+## The core is a work spec
 
-Beyond model forging, the `work` domain describes work done by seats (agents or people): what is wanted, who
-may do it, how it is checked and who accepts it, as plain files any harness can read with no library. A run
-record is the chain this project attests. Start at [work/SPEC.md](work/SPEC.md); it is a first cut and says
-which parts an implementation runs today and which are open.
+forge-alloy's core is the generic description of work: what is wanted, the stages, who may do each, how it
+is checked, who accepts, the record of what happened and the proof over it, as plain files any harness can
+read with no library. Model forging, the subject of most of this README, is one use case of it. Start at
+[spec/README.md](spec/README.md): a first cut that says which parts an implementation runs today and which
+are open.
 
 ## Documentation
 

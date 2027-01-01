@@ -175,20 +175,6 @@ def test_ticketing_is_registered():
     assert ext.id == "ticketing"
 
 
-def test_work_stub_is_importable():
-    """The work domain (recipes, orders, seats, run records: see work/SPEC.md)
-    is one more separate file, never a core edit."""
-    mod = importlib.import_module("forge_alloy.domains.work")
-    assert mod is not None
-
-
-def test_work_is_registered():
-    from forge_alloy.domains import resolve_domain
-    ext = resolve_domain("work")
-    assert ext is not None
-    assert ext.id == "work"
-
-
 def test_registered_domains_lists_all_three():
     """The singleton MUST know about all three domains after package import:
     llm-forge (the real one), photo-provenance + ticketing (the stubs).
@@ -196,7 +182,7 @@ def test_registered_domains_lists_all_three():
     forge_alloy/domains/__init__.py."""
     from forge_alloy.domains import registered_domains
     domains = set(registered_domains())
-    expected = {"llm-forge", "photo-provenance", "ticketing", "work"}
+    expected = {"llm-forge", "photo-provenance", "ticketing"}
     missing = expected - domains
     assert not missing, (
         f"registered_domains() missing: {sorted(missing)}. "

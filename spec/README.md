@@ -1,11 +1,16 @@
-# Work: the `work` domain of forge-alloy, first cut
+# forge-alloy core: the generic description of work, first cut
 
-Work is one more universe of pipelines for forge-alloy: a recipe's stages are this domain's stage types, and a
-run record is the chain forge-alloy attests. The files below are readable and usable with no library; signing
-and checking them is forge-alloy's core and stays optional for a harness that only does the work.
+forge-alloy describes work: what is wanted, the stages, who may do each, how it is checked, who accepts, the
+record of what happened, and the proof over that record. That is the core. It names no domain, company,
+runtime or model.
 
-A format for saying what work is wanted, who may do it, how it is checked and who accepts it,
-as plain files any harness can read. It names no company, no runtime and no model.
+A use case (forging a model, a report, a ticket batch, a photo's chain, a meeting) defines its own stage
+kinds and fields on this core and lives with whoever implements it. Model forging was the first use case
+and its stages and fields are still inside this repository's types; moving them out is tracked separately
+and must not change a published alloy's hash by one byte.
+
+The files below are plain: readable and usable with no library. Canonical form, hashing, signing and
+verifying are the library's part and stay optional for a harness that only does the work.
 
 Status words used below:
 - **proven**: one implementation runs it today.
@@ -141,8 +146,8 @@ recipes.
 - **Resources**: who may use which memory, GPU and disk, and when.
 - **Privacy scope**: what a seat may see, per room and per source.
 - **Stop and restart**: what is kept when a machine goes down.
-- **Proof**: forge-alloy's own: canonical form (RFC 8785), a hash over the recipe and order, and a signed
-  chain over the run record. Checking it needs canonical JSON, SHA-256 and a signature check, nothing else.
+- **Proof**: canonical form (RFC 8785), a hash over the recipe and order, and a signed chain over the run
+  record. The attestation types exist in this repository today; no verify function does yet. Checking it needs canonical JSON, SHA-256 and a signature check, nothing else.
 
 Parts written out so far, each from an implementation that runs it: [identity](parts/identity.md),
 [room](parts/room.md), [resources](parts/resources.md), [stop and restart](parts/stop-restart.md).
