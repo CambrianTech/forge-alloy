@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@7f01c1a586503da7",
-  "attestedAt": "2027-01-01T19:20:37.722503+00:00",
-  "totalCommits": 123,
+  "chainHash": "3b0c865989ac2965fc87e9931b96b3ca3d4a6831df183cd1285a85bb3b8ff99d",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@3b0c865989ac2965",
+  "attestedAt": "2027-01-01T19:21:12.223376+00:00",
+  "totalCommits": 126,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
+    "alloyHash": "3b0c865989ac2965fc87e9931b96b3ca3d4a6831df183cd1285a85bb3b8ff99d",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
-      "commit": "237238708bc080b90187f619bcd57cd0c9abe3c8"
+      "sourceHash": "3b0c865989ac2965fc87e9931b96b3ca3d4a6831df183cd1285a85bb3b8ff99d",
+      "commit": "1ba119719639173c65735bb5e6afec5d9ff70f88"
     }
   },
   "stages": [
@@ -1488,6 +1488,18 @@
       "chain_hash": "3d12886f7b5a12f217d2a225955a3791a7f520165a555eb1460328f0c70781a7"
     },
     {
+      "commit": "5d87d56f74ede7a1688cba8f01de05a5d87dbaa5",
+      "tree": "54fbae6fed6935b8d14c0fcb36d8fa984ca7a2e7",
+      "parents": [
+        "8d765a017afa02716311fb471842a71b7f9105d2"
+      ],
+      "author": "Benchy",
+      "email": "2f50b223-6ee5-4bab-b63a-9ef5b8afd146@airc.citizen",
+      "timestamp": "2027-01-01T12:49:55-06:00",
+      "message": "spec: measurement rules, written from the benchmark harness that runs them",
+      "chain_hash": "fe66878ae85ac6cc8273828fb3941f8774dfcc55c8f8dd6126fd3fd349b6c647"
+    },
+    {
       "commit": "237238708bc080b90187f619bcd57cd0c9abe3c8",
       "tree": "543cfcca3a47114dc7a5d227ec5e1557e61c4ca2",
       "parents": [
@@ -1498,7 +1510,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T13:20:27-06:00",
       "message": "Merge pull request #19 from CambrianTech/work-domain",
-      "chain_hash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4"
+      "chain_hash": "0cfa851d923234852209a665fa7b580aea03c8607bf24e3acee6e86d11440b18"
+    },
+    {
+      "commit": "2cab93294e56209c65d92599379b86992718939e",
+      "tree": "34993341aa1788b6de19435d720f41f69d132586",
+      "parents": [
+        "237238708bc080b90187f619bcd57cd0c9abe3c8"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T19:20:37Z",
+      "message": "attestation: chain updated for 2372387",
+      "chain_hash": "47f396c9db65ca85d017fdae290f7a63c156cc0dae9f8b9c216ffaeba4590c50"
+    },
+    {
+      "commit": "1ba119719639173c65735bb5e6afec5d9ff70f88",
+      "tree": "d934b3835ed40d81cc4bdd5b124d420e0ed6ad43",
+      "parents": [
+        "2cab93294e56209c65d92599379b86992718939e",
+        "5d87d56f74ede7a1688cba8f01de05a5d87dbaa5"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T13:20:40-06:00",
+      "message": "Merge pull request #21 from CambrianTech/measurement-rules",
+      "chain_hash": "3b0c865989ac2965fc87e9931b96b3ca3d4a6831df183cd1285a85bb3b8ff99d"
     }
   ]
 }
