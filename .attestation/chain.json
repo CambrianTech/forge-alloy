@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@3235757a20ab734d",
-  "attestedAt": "2027-01-01T19:43:41.956912+00:00",
-  "totalCommits": 139,
+  "chainHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@2e5f9261e566672b",
+  "attestedAt": "2027-01-01T19:48:16.914756+00:00",
+  "totalCommits": 143,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
+    "alloyHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
-      "commit": "e9bcaee528c538328964402b54f7ab8f83078abd"
+      "sourceHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
+      "commit": "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1"
     }
   },
   "stages": [
@@ -1698,6 +1698,55 @@
       "timestamp": "2027-01-01T13:43:29-06:00",
       "message": "Merge pull request #23 from CambrianTech/core/schema-and-vectors",
       "chain_hash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc"
+    },
+    {
+      "commit": "7ec95fe4247aa6313c99fea8343109c02cb13013",
+      "tree": "71d1dc6b89028ce07c1335acefed69a29a09b1c7",
+      "parents": [
+        "e9bcaee528c538328964402b54f7ab8f83078abd"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T19:43:42Z",
+      "message": "attestation: chain updated for e9bcaee",
+      "chain_hash": "4cc1b85e274fcc5eda473b1fda4ef7fedb8c18ae9580c448208359ae5e5dd3e6"
+    },
+    {
+      "commit": "3c37943e55f88b63f536a54e60a09dc760c33d54",
+      "tree": "a6fba1f0b75387b64470d8f9df55b80e016d161d",
+      "parents": [
+        "7ec95fe4247aa6313c99fea8343109c02cb13013"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:46:35-06:00",
+      "message": "trust: attestation is the run record; three proposed additions (witness, evidence, trust file) and a check as a record",
+      "chain_hash": "9cf8bd6fee2fa343ffaadc688d01e98999adf918c3000f6a76121103a52902a9"
+    },
+    {
+      "commit": "96a30ba56e54adcca90d7f29278b5095edde59f0",
+      "tree": "c69ef54c9356f7a514c7464310f258e0e974e4da",
+      "parents": [
+        "3c37943e55f88b63f536a54e60a09dc760c33d54"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:47:00-06:00",
+      "message": "trust: later entries by other identities already witness; the check entry is named checked",
+      "chain_hash": "613acb2e6ea4b9806f447d1acf7bd575ffe331b62979626745727c9cb20b5843"
+    },
+    {
+      "commit": "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1",
+      "tree": "c69ef54c9356f7a514c7464310f258e0e974e4da",
+      "parents": [
+        "7ec95fe4247aa6313c99fea8343109c02cb13013",
+        "96a30ba56e54adcca90d7f29278b5095edde59f0"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T13:48:03-06:00",
+      "message": "Merge pull request #25 from CambrianTech/core/attestation",
+      "chain_hash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853"
     }
   ]
 }
