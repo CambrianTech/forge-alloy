@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "e7cbc469b40e55ee2922c77cf4e7001a5e30e2eef93a894a3b957726d8963540",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@e7cbc469b40e55ee",
-  "attestedAt": "2027-01-01T22:54:56.291524+00:00",
-  "totalCommits": 178,
+  "chainHash": "ad6e1d92aa21bb8f9dc79db77e253636c4e99b8421b5188fda210679df179257",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@ad6e1d92aa21bb8f",
+  "attestedAt": "2027-01-01T22:55:31.515777+00:00",
+  "totalCommits": 182,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "e7cbc469b40e55ee2922c77cf4e7001a5e30e2eef93a894a3b957726d8963540",
+    "alloyHash": "ad6e1d92aa21bb8f9dc79db77e253636c4e99b8421b5188fda210679df179257",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "e7cbc469b40e55ee2922c77cf4e7001a5e30e2eef93a894a3b957726d8963540",
-      "commit": "0b812800b14643fd9ff7882a5bcca6ef29629d87"
+      "sourceHash": "ad6e1d92aa21bb8f9dc79db77e253636c4e99b8421b5188fda210679df179257",
+      "commit": "50b140cc2fa3a96ff94162dc084878df4a49150c"
     }
   },
   "stages": [
@@ -2083,6 +2083,18 @@
       "chain_hash": "d7cd8cd822c86e3b6875c7cfbbb89a2228724e45fda1885fd3148f02f5849c40"
     },
     {
+      "commit": "91b8f3406a8d218830ebffb3369df1114c4dce22",
+      "tree": "2e1523453371f5bc71c9fbea7d7bc13b6cae9ac2",
+      "parents": [
+        "fc100a626a070d652e4902890c32c8f5123e926a"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T15:30:29-06:00",
+      "message": "What is kept: lessons, methods, skills, understanding and weights as accepted work",
+      "chain_hash": "0c38f18836e476c15801b0dd20c99400953199d33b22370c36c8eb1ec149475c"
+    },
+    {
       "commit": "35445f2b3392518c5e936bbd0a957c18c7070342",
       "tree": "eece5449e8e70fc19de9891ca0e133e7c7f43864",
       "parents": [
@@ -2092,7 +2104,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:56-06:00",
       "message": "A verifier reports what rests on a withdrawn input; the reader decides",
-      "chain_hash": "9833c0c218ed984aec7255fbbd622c88284c0fdcd1b77a37534c2ebeeda02ecf"
+      "chain_hash": "ae4ca90ccf97ac356bc870eacbdc783b887fca5742cdc429c4c49b6adea91413"
     },
     {
       "commit": "964f836c7203524d82708cce6c04af09a1c6ab21",
@@ -2105,7 +2117,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/inputs-objects' into core/more-recipes",
-      "chain_hash": "9fc418b172889bcfd5128d510e42550167ed6b20354816f982d1ab1772abe383"
+      "chain_hash": "4e22358e2337c57a2557bba09d49f189f1ec4eed332f21e325bd508c3f9e9a76"
     },
     {
       "commit": "598fefbfdab2f1e602e560309d6e7a3b8443e728",
@@ -2118,7 +2130,20 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T16:46:58-06:00",
       "message": "Merge branch 'core/more-recipes' into core/who-and-with-what",
-      "chain_hash": "631326b0d42ec1f7e06052f05e50217e1bbe5613e19ee64d57483199469379f8"
+      "chain_hash": "ef0dff5f0bb39526f4e9f91c1c7c66510166b2b7a3c8fae56f5e49fc77818dfd"
+    },
+    {
+      "commit": "f2d5a46acb95c76c724dbdeffc9876d604a69649",
+      "tree": "aaf4fee3ad3f322a55d7d4c8edf27798df7610f7",
+      "parents": [
+        "91b8f3406a8d218830ebffb3369df1114c4dce22",
+        "598fefbfdab2f1e602e560309d6e7a3b8443e728"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T16:46:58-06:00",
+      "message": "Merge branch 'core/who-and-with-what' into core/what-is-kept",
+      "chain_hash": "a32d78d3349d2e91df13907cb8bb5562bea7e2bea6ced2aca54d6ee33ecfbb22"
     },
     {
       "commit": "39e719744f16f0e19daa1d0dce51f31ab0902e48",
@@ -2131,7 +2156,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:53:37-06:00",
       "message": "Merge pull request #29 from CambrianTech/core/inputs-objects",
-      "chain_hash": "3b252aa1660f227862e2628847cdf0a035f44a6a59d8e60ab24843dce6e01c4d"
+      "chain_hash": "3ac6e61930fa5a58414688ff660e0392fcb71b41079e4b310a22ae4d2b0a28bc"
     },
     {
       "commit": "c764771aa994cb985d31ca8f651dd1279fbfaf28",
@@ -2143,7 +2168,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:53:52Z",
       "message": "attestation: chain updated for 39e7197",
-      "chain_hash": "3163d84aaf596742d95eb7504b81b1ab1cf8b98bc95c0c671de1f75966e35d71"
+      "chain_hash": "e04d8450fdbbbdc5af4142bd60f3613de02d57633a61084bc4842df259a41ddc"
     },
     {
       "commit": "494b4728a8e3b4be59c18d70840942c5aa8d0ae8",
@@ -2156,7 +2181,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:54:10-06:00",
       "message": "Merge pull request #30 from CambrianTech/core/more-recipes",
-      "chain_hash": "3ecc60c9f93e6461e665f24f1bae35746022bf9793a40090e513109bc1d0d566"
+      "chain_hash": "ed406f915672fd659b37fc1c7d0874653caa808036837a85ff1b79abf748c602"
     },
     {
       "commit": "999d0e36318412e716cbd2d2af6e596f1e76c8b6",
@@ -2168,7 +2193,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T22:54:22Z",
       "message": "attestation: chain updated for 494b472",
-      "chain_hash": "e3242eeb061eb1bd93d8dbc02a2ebe0a2819bde3dd78ab76597b427490c59768"
+      "chain_hash": "e3050ad8c6cd8396930a2c126a47d651b212312bb0138c0658c9cae01ae708b4"
     },
     {
       "commit": "0b812800b14643fd9ff7882a5bcca6ef29629d87",
@@ -2181,7 +2206,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T16:54:43-06:00",
       "message": "Merge pull request #31 from CambrianTech/core/who-and-with-what",
-      "chain_hash": "e7cbc469b40e55ee2922c77cf4e7001a5e30e2eef93a894a3b957726d8963540"
+      "chain_hash": "0845feef6d3ff331c8cb0dc905bd4235d55f51b271b9709ebc1009366ed1558d"
+    },
+    {
+      "commit": "f44f9a02b8d40a7c832b675994a398dc8565e557",
+      "tree": "51e4f5be03fc994c975645415f8aef64031c7b9f",
+      "parents": [
+        "0b812800b14643fd9ff7882a5bcca6ef29629d87"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T22:54:56Z",
+      "message": "attestation: chain updated for 0b81280",
+      "chain_hash": "e3dd45050258f74cf51ca33b5591a2e22de59cefa7c1d68fe3eb06c3afbcc63b"
+    },
+    {
+      "commit": "50b140cc2fa3a96ff94162dc084878df4a49150c",
+      "tree": "3c3ffedb2448c5695f6eeba07444faf7c62e4cdd",
+      "parents": [
+        "f44f9a02b8d40a7c832b675994a398dc8565e557",
+        "f2d5a46acb95c76c724dbdeffc9876d604a69649"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T16:55:17-06:00",
+      "message": "Merge pull request #32 from CambrianTech/core/what-is-kept",
+      "chain_hash": "ad6e1d92aa21bb8f9dc79db77e253636c4e99b8421b5188fda210679df179257"
     }
   ]
 }
