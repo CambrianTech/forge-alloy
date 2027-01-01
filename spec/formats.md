@@ -46,7 +46,7 @@ it. These are all of them.
 | `opened` | `order`, `recipe` | the run began, on these exact documents |
 | `entered`, `left` | `stage` | a stage began or ended |
 | `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
-| `claimed`, `released` | `seat` | an identity took a seat, or gave it up |
+| `claimed`, `released` | `seat` | an identity took a seat, or gave it up. A seat is claimed before anything is done in it: making, reviewing and deciding alike |
 | `submitted` | `seat`, `stage`, `content`, `parts` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of |
 | `reviewed` | `seat`, `submission`, `outcome`, `findings` | a review of that exact `submitted` entry |
 | `accepted` | `submission` | a named identity accepted that exact submission |
