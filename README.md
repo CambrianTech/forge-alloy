@@ -969,6 +969,13 @@ An executed alloy is self-contained and self-verifying. The signature survives a
 
 No central authority required. The verifier checks the alloy's hashes and signature, not where it came from. The alloy IS the proof.
 
+## Work as a domain
+
+Beyond model forging, the `work` domain describes work done by seats (agents or people): what is wanted, who
+may do it, how it is checked and who accepts it, as plain files any harness can read with no library. A run
+record is the chain this project attests. Start at [work/SPEC.md](work/SPEC.md); it is a first cut and says
+which parts an implementation runs today and which are open.
+
 ## Documentation
 
 - [docs/ATTESTATION.md](docs/ATTESTATION.md) — Full attestation architecture (FIDO2 model, trust tiers, signing, replay prevention)

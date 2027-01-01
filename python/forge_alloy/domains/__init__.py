@@ -60,10 +60,12 @@ def registered_domains() -> list[str]:
 from . import llm_forge          # noqa: E402,F401
 from . import photo_provenance   # noqa: E402,F401
 from . import ticketing          # noqa: E402,F401
+from . import work               # noqa: E402,F401
 
 _REGISTRY.register(llm_forge.LlmForgeDomain)
 _REGISTRY.register(photo_provenance.PhotoProvenanceDomain)
 _REGISTRY.register(ticketing.TicketingDomain)
+_REGISTRY.register(work.WorkDomain)
 
 
 __all__ = [
