@@ -22,4 +22,4 @@ Requirements:
    long, and how that participant learns it missed something.
 
 Not settled: how a room names its channels so two implementations agree; how a live conversation (mode in
-SPEC.md section 3) maps onto a run record.
+[the spec](../README.md), section 3) maps onto a run record.

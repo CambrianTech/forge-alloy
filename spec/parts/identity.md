@@ -18,7 +18,7 @@ Requirements:
 7. A person is an identity like any other. Nothing in a recipe or a run record distinguishes a person's seat
    from an agent's except the identity filling it.
 
-A persona (see SPEC.md section 8) is an identity plus what it knows and what it has been granted. The
+A persona (see [the spec](../README.md), section 8) is an identity plus what it knows and what it has been granted. The
 persona format is not settled here.
 
 Conformance, when the fixture exists: the same order is run twice with the seat's identity unchanged and the
