@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@5457c3aeef8827c2",
-  "attestedAt": "2027-01-01T20:13:50.017570+00:00",
-  "totalCommits": 161,
+  "chainHash": "38aab339ca2659b889297def577f4edb119c17d7ef206acb87a2545c7fd3e276",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@38aab339ca2659b8",
+  "attestedAt": "2027-01-01T20:20:15.672246+00:00",
+  "totalCommits": 164,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
+    "alloyHash": "38aab339ca2659b889297def577f4edb119c17d7ef206acb87a2545c7fd3e276",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
-      "commit": "7b8fc208fa85f88d6191e60e4ad809b569c9e98c"
+      "sourceHash": "38aab339ca2659b889297def577f4edb119c17d7ef206acb87a2545c7fd3e276",
+      "commit": "b027c64a3a8d3febae210091cfe405f166aafe72"
     }
   },
   "stages": [
@@ -1972,6 +1972,43 @@
       "timestamp": "2027-01-01T14:13:16-06:00",
       "message": "Merge pull request #27 from CambrianTech/core/open-kinds",
       "chain_hash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7"
+    },
+    {
+      "commit": "b38a4d698bfa6478560467397ffa4ad6440a44aa",
+      "tree": "5438df6860a338ddb3255e303e8a239d237695b8",
+      "parents": [
+        "7b8fc208fa85f88d6191e60e4ad809b569c9e98c"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T20:13:50Z",
+      "message": "attestation: chain updated for 7b8fc20",
+      "chain_hash": "b50eddde6f6c1003e30fdd5d054ababe0e95ae569bbaeee0293330fafe84ef05"
+    },
+    {
+      "commit": "1dbd787d2ace58e1114f523e6830144a17853779",
+      "tree": "8584e99a90c909b378df9939361c1ee9dc924737",
+      "parents": [
+        "b38a4d698bfa6478560467397ffa4ad6440a44aa"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T14:15:06-06:00",
+      "message": "README rewritten around the questions a record answers and varied kinds of work",
+      "chain_hash": "e5319de35209e9c9b720405fc4b7bdb8929b0fefe6c1b7b856ceb124a1d1fc45"
+    },
+    {
+      "commit": "b027c64a3a8d3febae210091cfe405f166aafe72",
+      "tree": "8584e99a90c909b378df9939361c1ee9dc924737",
+      "parents": [
+        "b38a4d698bfa6478560467397ffa4ad6440a44aa",
+        "1dbd787d2ace58e1114f523e6830144a17853779"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T14:20:03-06:00",
+      "message": "Merge pull request #28 from CambrianTech/core/readme-from-cases",
+      "chain_hash": "38aab339ca2659b889297def577f4edb119c17d7ef206acb87a2545c7fd3e276"
     }
   ]
 }
