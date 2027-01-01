@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@06387b9bcc106c5e",
-  "attestedAt": "2026-12-30T18:41:33.354260+00:00",
-  "totalCommits": 117,
+  "chainHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@7f01c1a586503da7",
+  "attestedAt": "2027-01-01T19:20:37.722503+00:00",
+  "totalCommits": 123,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
+    "alloyHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c",
-      "commit": "e745923c4a9fabd951de1d5dc3e32bc9433fa70a"
+      "sourceHash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4",
+      "commit": "237238708bc080b90187f619bcd57cd0c9abe3c8"
     }
   },
   "stages": [
@@ -1426,6 +1426,79 @@
       "timestamp": "2026-12-30T12:40:06-06:00",
       "message": "Dual licence: MIT OR Apache-2.0 (#18)",
       "chain_hash": "06387b9bcc106c5ee0e2dddc1aa8e1fa5d9768dbbbec3695c5b21347abb0564c"
+    },
+    {
+      "commit": "bdcbbae4a911ca8d782be23b2a4b7e25f5477783",
+      "tree": "8eb1283cac5ac4752015e715bde061a54e9aa0e5",
+      "parents": [
+        "e745923c4a9fabd951de1d5dc3e32bc9433fa70a"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2026-12-30T18:41:33Z",
+      "message": "attestation: chain updated for e745923",
+      "chain_hash": "f0962ebefa45467bc207f29117cd9264763d02bc9d4f84f43d39c288dee577eb"
+    },
+    {
+      "commit": "58267ad6501185383431a0a320087028a268f40f",
+      "tree": "60bda11caf4962f50cebfef151f56107991e0c21",
+      "parents": [
+        "bdcbbae4a911ca8d782be23b2a4b7e25f5477783"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T12:35:46-06:00",
+      "message": "work: the work domain, first cut (recipes, orders, seats, run records as plain files; stub domain registered)",
+      "chain_hash": "593b793e40a0cb3c33d12893ba4a0e015ebed36642b341637bce527a86af314e"
+    },
+    {
+      "commit": "2d4bde3da6b519e14336b532283e5390222b7471",
+      "tree": "34e25b1bdc12dc36565b516164fa75a916c8daf4",
+      "parents": [
+        "58267ad6501185383431a0a320087028a268f40f"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T12:39:53-06:00",
+      "message": "The work spec is forge-alloy's core, not a domain beside the others",
+      "chain_hash": "dddbf4ad76cc1fee21ce597253df8d1549d5e000152b1ecfa84d9773a148f3c5"
+    },
+    {
+      "commit": "93a0cce4a24e42ab644359a28264272ac1a7e427",
+      "tree": "3e2472cc2d6f903f5e84066929801ed22d95d700",
+      "parents": [
+        "2d4bde3da6b519e14336b532283e5390222b7471"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T12:40:43-06:00",
+      "message": "spec: the test of the core is that model forging is written on it as a use case and nothing else",
+      "chain_hash": "f067cd2c1850c8d9ea194b5a7489dbf911125aba8b8ba783abbaace17225c606"
+    },
+    {
+      "commit": "8d765a017afa02716311fb471842a71b7f9105d2",
+      "tree": "543cfcca3a47114dc7a5d227ec5e1557e61c4ca2",
+      "parents": [
+        "93a0cce4a24e42ab644359a28264272ac1a7e427"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T12:45:40-06:00",
+      "message": "spec: the project connects work and must stay light: formats, schema and fixtures, no required runtime or compiled library",
+      "chain_hash": "3d12886f7b5a12f217d2a225955a3791a7f520165a555eb1460328f0c70781a7"
+    },
+    {
+      "commit": "237238708bc080b90187f619bcd57cd0c9abe3c8",
+      "tree": "543cfcca3a47114dc7a5d227ec5e1557e61c4ca2",
+      "parents": [
+        "bdcbbae4a911ca8d782be23b2a4b7e25f5477783",
+        "8d765a017afa02716311fb471842a71b7f9105d2"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T13:20:27-06:00",
+      "message": "Merge pull request #19 from CambrianTech/work-domain",
+      "chain_hash": "7f01c1a586503da7c8b957808d300e275bf5d9691d5b338b1ab95395801b32e4"
     }
   ]
 }
