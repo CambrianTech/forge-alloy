@@ -169,7 +169,8 @@ recipes.
   record. The attestation types exist in this repository today; no verify function does yet. Checking it needs canonical JSON, SHA-256 and a signature check, nothing else.
 
 Parts written out so far, each from an implementation that runs it: [identity](parts/identity.md),
-[room](parts/room.md), [resources](parts/resources.md), [stop and restart](parts/stop-restart.md).
+[room](parts/room.md), [resources](parts/resources.md), [stop and restart](parts/stop-restart.md),
+[measurement rules](parts/measurement.md).
 
 ## 9. Reading other formats
 
