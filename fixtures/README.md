@@ -1,5 +1,7 @@
 # Fixtures
 
+One full run, and three more recipes that hold the format to unlike kinds of work.
+
 `question/` is one small order on made-up records, from opening to acceptance.
 
 | File | What it is |
@@ -16,3 +18,14 @@ An implementation conforms to the proof part when it reproduces every `id` and a
 signature in `vectors.json`, and refuses the run if any byte of `run.jsonl` is changed.
 
 The keys are public test keys from RFC 8032 section 7.1. They protect nothing.
+
+## Recipes only
+
+These have no run record yet. Each validates against the schema and is here to keep the core
+honest: if a kind of work cannot be written without bending the core, the core is wrong.
+
+| Recipe | The work | What it exercises |
+|---|---|---|
+| `ticket/` | a code change from a ticket, by a coordinator's crew of single-job helpers | three gates with named choices, a gate that applies only sometimes, round limits, locks, the same seat filled several times, a workspace step the use case defines |
+| `card/` | one change landed on a shared branch from a board | a review bound to one exact commit by someone other than the author, a merge gate, locks against reviewing or merging your own work |
+| `lot/` | a physical lot: blended from others, tagged, sampled, analysed, released, delivered | parts with amounts, a sample standing for the whole, a second analyst, a releaser who must be qualified, a receiver who may dispute |

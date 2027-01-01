@@ -1,0 +1,179 @@
+{
+  "forge-alloy": "1",
+  "is": "recipe",
+  "recipe": "lot",
+  "title": "Lot {lot}",
+  "objective": {
+    "lot": "{lot}",
+    "audience": "the buyer, and anyone who later asks what this lot was",
+    "purpose": "make one lot to the specification, show by analysis that it meets it, and deliver it",
+    "deliverables": "the lot, tagged; its analysis; its handover to the buyer",
+    "acceptance": "the lot names the lots it was made of, with amounts; the analysis is of a sample taken from this lot; every reading carries its unit and uncertainty; a qualified identity released it; the buyer's receipt names the same lot"
+  },
+  "team": [
+    {
+      "seat": "blender",
+      "does": [
+        "make"
+      ],
+      "never": [
+        "blend from a lot that was withdrawn"
+      ]
+    },
+    {
+      "seat": "tagger",
+      "does": [
+        "make"
+      ],
+      "note": "Applies the tag and signs that it did."
+    },
+    {
+      "seat": "sampler",
+      "does": [
+        "make"
+      ]
+    },
+    {
+      "seat": "analyst",
+      "does": [
+        "inquire",
+        "make"
+      ],
+      "prefers": {
+        "unlike": "blender"
+      }
+    },
+    {
+      "seat": "second-analyst",
+      "does": [
+        "review"
+      ],
+      "required": true,
+      "prefers": {
+        "unlike": "analyst"
+      }
+    },
+    {
+      "seat": "releaser",
+      "does": [
+        "decide"
+      ],
+      "required": true,
+      "note": "Must be vouched as qualified to release."
+    },
+    {
+      "seat": "carrier",
+      "does": [
+        "make"
+      ]
+    },
+    {
+      "seat": "receiver",
+      "does": [
+        "decide"
+      ],
+      "required": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "blend",
+      "kind": "work",
+      "seats": [
+        "blender"
+      ],
+      "use": "lot",
+      "params": {
+        "names": "the source lots as parts, each made-of with its amount"
+      }
+    },
+    {
+      "stage": "tag",
+      "kind": "work",
+      "seats": [
+        "tagger"
+      ]
+    },
+    {
+      "stage": "sample",
+      "kind": "work",
+      "seats": [
+        "sampler"
+      ],
+      "use": "lot",
+      "params": {
+        "names": "the lot as an input, sample-of, with the amount taken"
+      }
+    },
+    {
+      "stage": "analyse",
+      "kind": "work",
+      "seats": [
+        "analyst"
+      ]
+    },
+    {
+      "stage": "check-analysis",
+      "kind": "work",
+      "seats": [
+        "second-analyst"
+      ],
+      "rounds": 2
+    },
+    {
+      "stage": "release",
+      "kind": "gate",
+      "seats": [
+        "releaser"
+      ],
+      "choices": [
+        {
+          "choice": "release",
+          "means": "the lot may leave"
+        },
+        {
+          "choice": "hold",
+          "means": "it stays, with a reason"
+        },
+        {
+          "choice": "rework",
+          "means": "it goes back to be blended again, as a new lot made of this one"
+        }
+      ]
+    },
+    {
+      "stage": "carry",
+      "kind": "work",
+      "seats": [
+        "carrier"
+      ]
+    },
+    {
+      "stage": "receive",
+      "kind": "gate",
+      "seats": [
+        "receiver"
+      ],
+      "choices": [
+        {
+          "choice": "take",
+          "means": "the thing in hand is the thing recorded"
+        },
+        {
+          "choice": "dispute",
+          "means": "a reading or a weight differs; both stay on the record"
+        },
+        {
+          "choice": "refuse",
+          "means": "it goes back"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "lot": {
+      "specification": "{specification}",
+      "tag": "a code on the lot carrying the id of the entry that describes it"
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "forge-alloy": "1",
+  "is": "recipe",
+  "recipe": "ticket",
+  "title": "Ticket {key}",
+  "objective": {
+    "ticket": "{key}",
+    "audience": "the team that owns the code, and whoever reviews the change",
+    "purpose": "make the smallest change that does what the ticket asks, proven by tests, ready for a person to publish",
+    "deliverables": "a branch with the change, its tests, and the text of the change request",
+    "acceptance": "every requirement of the ticket is matched to its proof; the breaker found nothing unanswered; the reviewer passed the exact commit that is pushed; a person approved the plan and the push"
+  },
+  "team": [
+    {
+      "seat": "researcher",
+      "does": [
+        "inquire"
+      ],
+      "brief": "researcher.md",
+      "most": 4,
+      "may": {
+        "paths": [
+          "src/"
+        ],
+        "commands": [
+          "read",
+          "search"
+        ]
+      }
+    },
+    {
+      "seat": "planner",
+      "does": [
+        "inquire",
+        "make"
+      ],
+      "brief": "planner.md"
+    },
+    {
+      "seat": "coder",
+      "does": [
+        "make"
+      ],
+      "brief": "coder.md",
+      "most": 3,
+      "may": {
+        "paths": [
+          "workspace/"
+        ]
+      },
+      "never": [
+        "change anything outside the order's workspace",
+        "push",
+        "run as administrator",
+        "start or stop a running machine"
+      ]
+    },
+    {
+      "seat": "tester",
+      "does": [
+        "review"
+      ],
+      "brief": "tester.md",
+      "required": true
+    },
+    {
+      "seat": "breaker",
+      "does": [
+        "attack"
+      ],
+      "brief": "breaker.md",
+      "required": true,
+      "prefers": {
+        "unlike": "coder"
+      }
+    },
+    {
+      "seat": "reviewer",
+      "does": [
+        "review"
+      ],
+      "brief": "reviewer.md",
+      "required": true,
+      "prefers": {
+        "unlike": "coder"
+      }
+    },
+    {
+      "seat": "finisher",
+      "does": [
+        "make"
+      ],
+      "brief": "finisher.md",
+      "never": [
+        "push without the push gate"
+      ]
+    },
+    {
+      "seat": "owner",
+      "does": [
+        "decide"
+      ],
+      "required": true
+    }
+  ],
+  "stages": [
+    "intake",
+    {
+      "stage": "research",
+      "kind": "work",
+      "seats": [
+        "researcher"
+      ],
+      "when": "only when the ticket spans several parts of the code"
+    },
+    {
+      "stage": "plan",
+      "kind": "work",
+      "seats": [
+        "planner"
+      ]
+    },
+    {
+      "stage": "approve-plan",
+      "kind": "gate",
+      "seats": [
+        "owner"
+      ],
+      "choices": [
+        {
+          "choice": "smallest",
+          "means": "go ahead with the smallest reading of the ticket"
+        },
+        {
+          "choice": "bigger",
+          "means": "go ahead with the larger option the plan offers"
+        },
+        {
+          "choice": "change",
+          "means": "the plan goes back with what to change"
+        },
+        {
+          "choice": "stop",
+          "means": "the order is closed"
+        }
+      ]
+    },
+    {
+      "stage": "workspace",
+      "kind": "step",
+      "use": "ticket",
+      "params": {
+        "copy": "a separate copy of the code on its own branch"
+      }
+    },
+    {
+      "stage": "code",
+      "kind": "work",
+      "seats": [
+        "coder"
+      ],
+      "rounds": 3,
+      "next": "to test; back here when the tester, breaker or reviewer returns it"
+    },
+    {
+      "stage": "test",
+      "kind": "work",
+      "seats": [
+        "tester"
+      ]
+    },
+    {
+      "stage": "break",
+      "kind": "work",
+      "seats": [
+        "breaker"
+      ],
+      "rounds": 2
+    },
+    {
+      "stage": "review",
+      "kind": "work",
+      "seats": [
+        "reviewer"
+      ],
+      "rounds": 2
+    },
+    {
+      "stage": "decide-extras",
+      "kind": "gate",
+      "seats": [
+        "owner"
+      ],
+      "when": "problems were found outside the plan",
+      "choices": [
+        {
+          "choice": "now",
+          "means": "fix them in this order"
+        },
+        {
+          "choice": "later",
+          "means": "each becomes an order of its own"
+        }
+      ]
+    },
+    {
+      "stage": "finish",
+      "kind": "work",
+      "seats": [
+        "finisher"
+      ]
+    },
+    {
+      "stage": "approve-push",
+      "kind": "gate",
+      "seats": [
+        "owner"
+      ],
+      "choices": [
+        {
+          "choice": "push",
+          "means": "push the branch and open a draft change request"
+        },
+        {
+          "choice": "self",
+          "means": "the owner pushes it themselves"
+        },
+        {
+          "choice": "stop",
+          "means": "nothing is pushed"
+        }
+      ]
+    },
+    {
+      "stage": "deliver",
+      "kind": "step",
+      "use": "ticket",
+      "params": {
+        "fix_rounds": 3
+      }
+    }
+  ],
+  "references": [
+    {
+      "lessons_from": [
+        "runs:ticket"
+      ]
+    }
+  ],
+  "uses": {
+    "ticket": {
+      "board": "where tickets come from and where the result is reported",
+      "outward_text": "what is published under a person's name passes the team's stated rules"
+    }
+  }
+}
