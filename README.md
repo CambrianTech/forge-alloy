@@ -79,9 +79,9 @@ compatibility readers, no aliases, no second shape kept alive.
 | Part | State |
 |---|---|
 | The spec text, [`spec/`](spec/README.md) | written, under review |
-| Core schema and fixtures | not written yet |
-| Test vectors for proof | not written yet |
-| `rust/`, `python/`, `typescript/`, `schema/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here |
+| Core schema, [`schema/core.schema.json`](schema/core.schema.json), and the formats, [`spec/formats.md`](spec/formats.md) | first version, under review |
+| A fixture with proof vectors, [`fixtures/question/`](fixtures/question) | written; not yet reproduced by a second implementation |
+| `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here |
 
 A part of the spec is marked **proven** only when an implementation runs it, and a part that fits
 only one implementation gets changed.
