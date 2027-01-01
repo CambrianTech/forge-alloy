@@ -12,6 +12,17 @@ and must not change a published alloy's hash by one byte.
 The files below are plain: readable and usable with no library. Canonical form, hashing, signing and
 verifying are the library's part and stay optional for a harness that only does the work.
 
+## What this project is for, and what it must not weigh
+
+Its purpose is connecting work: one project says what it wants and another, in any language and on any
+harness, takes it up, and both can check what happened. So defining work must be easy for any project:
+
+- The project is formats, a schema and conformance fixtures. Reading and writing them needs a text editor
+  or any JSON or YAML reader.
+- No runtime and no compiled library is required to take part. Libraries that validate, sign and verify are
+  conveniences that live with their users (a consumer's own crate or package), never a condition of use.
+- Code that belongs to one use case or one consumer does not live here.
+
 ## The test of the core
 
 The core is generic and extensible enough when model forging is expressed on it as a use case and nothing
