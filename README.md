@@ -6,6 +6,13 @@ it, and a record of what happened that anyone can verify.
 One project writes down what it wants. Another, in any language and on any harness, takes it up.
 Both can check the result. Nothing has to be installed to take part.
 
+It does two jobs with one set of documents:
+
+- **Orchestration.** What is wanted, who may do each part, in what stages, where someone must
+  choose, and what counts as done.
+- **Provenance.** What was actually done, by whom, checked by whom and accepted by whom, in a
+  record anyone can verify without trusting whoever kept it.
+
 > Zero-trust is the only path to absolute trust, proven by mathematics alone.
 
 ## What it is
@@ -76,6 +83,14 @@ independent verifiers provably agree.
 
 There is one format. When a part is replaced, the old one is deleted in the same change. No
 compatibility readers, no aliases, no second shape kept alive.
+
+## Read more
+
+- [Use cases](docs/USE-CASES.md): code changes, reports, meetings, model forging, manufacturing,
+  content authenticity, approvals and more, each in the same six terms.
+- [What a verifiable record makes possible](docs/ECONOMY.md): receipts, reputation, people and
+  machines on one record.
+- [The spec](spec/README.md), [the formats](spec/formats.md) and [trust](spec/parts/trust.md).
 
 ## Where it stands
 
