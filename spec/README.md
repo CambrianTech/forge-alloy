@@ -27,8 +27,8 @@ harness, takes it up, and both can check what happened. So defining work must be
 
 The core is generic and extensible enough when model forging is expressed on it as a use case and nothing
 else: its thirteen stage kinds, its model-shaped fields and its attestations defined outside the core, on
-the same stage entry, record and proof every other use case gets, with every alloy already published still
-reading and verifying unchanged. A core that needs a special case for forging, or that forging cannot be
+the same stage entry, record and proof every other use case gets. There is one format and no legacy reader:
+alloys published in the earlier form are re-issued by the forging use case or dropped. A core that needs a special case for forging, or that forging cannot be
 written on, is wrong and gets changed. A report, a code change and a meeting are held to the same test.
 
 Status words used below:
