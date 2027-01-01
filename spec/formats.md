@@ -55,6 +55,50 @@ a ticket, one line of a staged rollout, one stage of a job done by another team.
 - Reopening finished work is a new order whose parent is the old one. The old record is never
   changed.
 
+## Who did it, and with what
+
+This is the first thing a record is for. Every entry is signed by the identity that made it, and
+every act is made from a seat that identity claimed. So for anything in a record, the record says
+who did it.
+
+It also says with what. A claim states the means in `with`:
+
+```json
+{"kind": "claimed", "by": "analyst-7",
+ "body": {"seat": "analyst",
+          "with": {"kind": "agent", "harness": "hermes", "version": "0.16.0",
+                   "model": "a-model-name", "weights": "sha256:...",
+                   "brief": "sha256:...", "settings": {"effort": "high"}}}}
+```
+
+| Field | Means |
+|---|---|
+| `kind` | person, agent, machine, instrument, or the use case's own word |
+| `harness`, `version` | the program that ran the work |
+| `model`, `weights` | the model by name, and by content where the claimant holds it |
+| `brief` | the instructions as the holder was given them, by content |
+| `settings` | whatever else would have to be the same to do it again |
+
+- The means in force for an act are those of the latest claim of that seat by that identity.
+  When the means change, a model swapped or a harness upgraded, the identity claims the seat
+  again with the new ones. The old claim is not withdrawn; work done under it keeps its means.
+- One identity is one doer. Two agents do not share an identity, and a person does not sign as
+  their agent. Work done for someone else is said to be so (acting for another is not yet
+  written, see the object and trust parts).
+- `with` is the claimant's statement. Nothing in the format proves which model ran. It is signed,
+  so whoever said it is answerable for it, and a provider or a machine that can attest to it may
+  sign an entry saying so.
+
+**Doing it again.** To run a piece of work again, a reader needs the recipe and order (named by
+`opened`), the means (`with` on the claim), and what went in (`inputs` on the submission). A
+record that gives all three for a submission can be replayed; one that does not says which is
+missing. Replay is a new order whose `follows` names the old one, so the two records can be
+compared entry for entry. It does not promise the same output: a model may answer differently
+given the same things. It promises that what differed was not the inputs.
+
+A verifier reports, for each accepted result: who made it, who reviewed it, who accepted it, and
+the means each stated, or that none were stated.
+
 ## Private work
 
 Whoever fills a seat may do the work however they choose, with recipes, orders and records of

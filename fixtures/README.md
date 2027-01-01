@@ -9,6 +9,7 @@ One full run, and three more recipes that hold the format to unlike kinds of wor
 | `recipe.json`, `order.json` | the documents |
 | `page.txt` | the work handed in |
 | `records.csv` | what the submission rested on, named in its `inputs` |
+| `answer.md`, `reviewer.md` | the briefs as given to the two seats, named by content in each claim's `with` |
 | `query.txt` | evidence attached to the submission |
 | `trust.json` | a verifier's trust file for this run |
 | `run.jsonl` | the run record: thirteen entries, hashed, chained and signed: seats claimed, a question asked and answered, work submitted with evidence, reviewed, chosen at a gate, accepted, witnessed, and a check recorded as an open kind |
