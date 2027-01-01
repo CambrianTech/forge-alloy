@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "33188728069f17a41796d5b0221c3b504ff51a9e9fee607ae22916181324848d",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@33188728069f17a4",
-  "attestedAt": "2027-01-01T19:42:57.010146+00:00",
-  "totalCommits": 132,
+  "chainHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@3235757a20ab734d",
+  "attestedAt": "2027-01-01T19:43:41.956912+00:00",
+  "totalCommits": 139,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "33188728069f17a41796d5b0221c3b504ff51a9e9fee607ae22916181324848d",
+    "alloyHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "33188728069f17a41796d5b0221c3b504ff51a9e9fee607ae22916181324848d",
-      "commit": "ea596f7bfd64368d096cb50c7a1d6aa427fe34b0"
+      "sourceHash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc",
+      "commit": "e9bcaee528c538328964402b54f7ab8f83078abd"
     }
   },
   "stages": [
@@ -1524,6 +1524,30 @@
       "chain_hash": "bc3c86929e88397dca3a2170d5b1faa48ce4f134730b8692520130a1cc733367"
     },
     {
+      "commit": "a3290464ac831eb17922365120c621bf788600d3",
+      "tree": "c61bb5ecb1561223907859036a45c92a7c5e8690",
+      "parents": [
+        "a5450b3076fb66654324fbe10727ca577f28bc65"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:02:40-06:00",
+      "message": "Core schema, formats, and a fixture with proof vectors; old schema deleted",
+      "chain_hash": "950e3a626229994cafbd376046c816661df61689c02caa1db134d16f59499889"
+    },
+    {
+      "commit": "b3b1a298227eccfce25a1a2be90f47591700a5ca",
+      "tree": "62b0c36daa3042724c143fe03f25c3bcf40bb5c1",
+      "parents": [
+        "a3290464ac831eb17922365120c621bf788600d3"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:03:27-06:00",
+      "message": "spec: trust as an open part; delete the attestation, SDK and grid transport docs",
+      "chain_hash": "2139eaa04783cf0121285295b7f1a0ae7b01614b1c13a446e65e2d4c895c3fcd"
+    },
+    {
       "commit": "237238708bc080b90187f619bcd57cd0c9abe3c8",
       "tree": "543cfcca3a47114dc7a5d227ec5e1557e61c4ca2",
       "parents": [
@@ -1534,7 +1558,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T13:20:27-06:00",
       "message": "Merge pull request #19 from CambrianTech/work-domain",
-      "chain_hash": "74c24336db190e4e7ab533ad9bcd108eb5ff7c39946227e684cdde8e6d1860e4"
+      "chain_hash": "dc176c491b970f4eba7faae99bbb6aabf939546b8e175958e95bd8695fde12ba"
     },
     {
       "commit": "2cab93294e56209c65d92599379b86992718939e",
@@ -1546,7 +1570,7 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T19:20:37Z",
       "message": "attestation: chain updated for 2372387",
-      "chain_hash": "0f7c5e6135c45c607f963152827da10b4cd2bacebe021b3ec25bc897db6533c9"
+      "chain_hash": "04f662c6b434e6faa86414b545b2472b924ebbc1b5de3091c78444ff62efb847"
     },
     {
       "commit": "1ba119719639173c65735bb5e6afec5d9ff70f88",
@@ -1559,7 +1583,7 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T13:20:40-06:00",
       "message": "Merge pull request #21 from CambrianTech/measurement-rules",
-      "chain_hash": "7133bd49bca509d36a186f8db2eac1e667de0613eebf10d3c5b4d8059b72f300"
+      "chain_hash": "8f6cebc6269d96d728d9bb4c034f80c358a2050f0c49113466397bac097e49ee"
     },
     {
       "commit": "fe349dac52f5873c87d198098de740ae880425c5",
@@ -1572,7 +1596,7 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T13:21:01-06:00",
       "message": "Merge remote-tracking branch 'origin/main' into core/readme-and-no-legacy",
-      "chain_hash": "dbe3dcc37343d9407c39c539719989e563d12a73ab7c580211f87aa86084a006"
+      "chain_hash": "582d21a34ed25a0176f942af9802abc4c11b617f6e080d5d98c6fc0257279124"
     },
     {
       "commit": "c1a0c42d2f694b0a1325b1f0336671ce2d7bbdd6",
@@ -1584,7 +1608,20 @@
       "email": "github-actions[bot]@users.noreply.github.com",
       "timestamp": "2027-01-01T19:21:12Z",
       "message": "attestation: chain updated for 1ba1197",
-      "chain_hash": "825c1f1422d5bc3af8e055c920ef6e4cd8f58d26516496a6c3933a870aa02e1b"
+      "chain_hash": "80b3263a1d2b9f5dcec1d250daeb6c6df76725b59f7336ae2e0085d2f4fb6252"
+    },
+    {
+      "commit": "436f09c2907f5282bf70de42b8ed5db18fa42de2",
+      "tree": "45e23254a24f33c710f69317e32826f6668f654f",
+      "parents": [
+        "b3b1a298227eccfce25a1a2be90f47591700a5ca",
+        "fe349dac52f5873c87d198098de740ae880425c5"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:21:18-06:00",
+      "message": "Merge branch 'core/readme-and-no-legacy' into core/schema-and-vectors",
+      "chain_hash": "74c2b937c0690a7c514190ec2f3c262396897bf7da532ef336a3dc2bc38355d1"
     },
     {
       "commit": "eb04ccf6b8d9ba71e330762aa3a8ac9493af72a4",
@@ -1597,7 +1634,32 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T13:21:40-06:00",
       "message": "Merge remote-tracking branch 'origin/main' into core/readme-and-no-legacy",
-      "chain_hash": "e40104872e06cba952e3eb19b5979a1edf02b0c9e9a46171dbd560b3de6bc38b"
+      "chain_hash": "a6ad2b432f2d4067467d5b94d0b4c430edc26507252c86c592a2145f9abe6566"
+    },
+    {
+      "commit": "255f7a08b26afcce78d3def5193f6e1f19c3b0c0",
+      "tree": "56fc8d7d0d58b15f6c69433c8e51e7c32d3eae46",
+      "parents": [
+        "436f09c2907f5282bf70de42b8ed5db18fa42de2",
+        "eb04ccf6b8d9ba71e330762aa3a8ac9493af72a4"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:21:41-06:00",
+      "message": "Merge branch 'core/readme-and-no-legacy' into core/schema-and-vectors",
+      "chain_hash": "26edd263b0d05a02209cd35314bdd43a40c3ba0bd3292b766592f4b63f763f3d"
+    },
+    {
+      "commit": "b9db0ff750cbde9e3b0c92cd12001f3a09a23be6",
+      "tree": "182dbdc69a01ae4de011f9df34a741fb92d7c623",
+      "parents": [
+        "255f7a08b26afcce78d3def5193f6e1f19c3b0c0"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:36:13-06:00",
+      "message": "Point the old pages at the attestation doc's permalink; name where the old schema is",
+      "chain_hash": "7430881c74d6ad031c18f10f1cc2d24a52feca4068efe6a8b57ba9afae147ac9"
     },
     {
       "commit": "ea596f7bfd64368d096cb50c7a1d6aa427fe34b0",
@@ -1610,7 +1672,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T13:42:33-06:00",
       "message": "Merge pull request #22 from CambrianTech/core/readme-and-no-legacy",
-      "chain_hash": "33188728069f17a41796d5b0221c3b504ff51a9e9fee607ae22916181324848d"
+      "chain_hash": "af2460cb6f6b4a17d005a529b8772239c8d46ccb49019c0bc257a64393a3cb63"
+    },
+    {
+      "commit": "5f75a54c04301b8dcefcade40eab675668a842d9",
+      "tree": "e8906ed511e764e8942784020c351a03d1529bdb",
+      "parents": [
+        "ea596f7bfd64368d096cb50c7a1d6aa427fe34b0"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T19:42:57Z",
+      "message": "attestation: chain updated for ea596f7",
+      "chain_hash": "5620c57839a1ea26b5bc2330115df22d83673b460702f94e023359bbc8d2720a"
+    },
+    {
+      "commit": "e9bcaee528c538328964402b54f7ab8f83078abd",
+      "tree": "146bafadcb6db2281c650a68bb742a8b443d988e",
+      "parents": [
+        "5f75a54c04301b8dcefcade40eab675668a842d9",
+        "b9db0ff750cbde9e3b0c92cd12001f3a09a23be6"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T13:43:29-06:00",
+      "message": "Merge pull request #23 from CambrianTech/core/schema-and-vectors",
+      "chain_hash": "3235757a20ab734d2830f150ac382cd0dca4d360ed9b2c0fd72187e36df02dbc"
     }
   ]
 }
