@@ -30,9 +30,9 @@ These are not new kinds of document. Each is the content of a submission.
 3. **It is used by naming it.** A later recipe lists it in `references` by `id`, and a submission
    that used it names it in `inputs`. So every result says what knowledge it rested on, and every
    piece of knowledge says where it came from.
-4. **It can be wrong, and then everything built on it is known.** Withdrawing a lesson, a skill or
-   a set of weights carries down through `inputs` like any other withdrawal: every result that
-   rested on it is found.
+4. **It can be wrong, and then everything built on it is known.** When a lesson, a skill or a set
+   of weights is withdrawn, a verifier reports every result that rested on it, at any depth.
+   Whether each still counts is for whoever relies on it.
 
 ```yaml
 references:

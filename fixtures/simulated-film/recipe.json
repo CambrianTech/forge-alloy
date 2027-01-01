@@ -1,0 +1,259 @@
+{
+  "forge-alloy": "1",
+  "is": "recipe",
+  "recipe": "simulated-film",
+  "title": "{subject}, simulated and filmed",
+  "objective": {
+    "subject": "{subject}",
+    "audience": "people who will watch it, and people who will ask whether it is right",
+    "purpose": "write a simulation of {event} from first principles and a renderer to film it, with no engine or modelling tool, then render it at each of {variants}",
+    "deliverables": "one film for each variant; the program that made them, runnable by someone else from an empty machine with one command; a statement of what is calculated, what is chosen and what is left to chance; what each film cost to make",
+    "acceptance": "every film plays to the end at the stated size; the program rebuilds any of them from an empty machine of the stated kind; a stopped run goes on where it was; every quantity shown is either calculated or named as chosen; the checker reproduced one variant and got the same film; the cost of each is stated; nothing rented is still running"
+  },
+  "team": [
+    {
+      "seat": "physicist",
+      "does": [
+        "inquire",
+        "make"
+      ],
+      "brief": "physicist.md",
+      "note": "Works out what has to be calculated and how finely, and writes down what will be guessed."
+    },
+    {
+      "seat": "builder",
+      "does": [
+        "make"
+      ],
+      "brief": "builder.md",
+      "may": {
+        "paths": [
+          "work/"
+        ],
+        "commands": [
+          "compile",
+          "run",
+          "render"
+        ]
+      },
+      "never": [
+        "use an engine, a modelling tool or someone else's simulation",
+        "leave a rented machine running after its stage ends",
+        "write a secret into a file"
+      ]
+    },
+    {
+      "seat": "composer",
+      "does": [
+        "make"
+      ],
+      "brief": "composer.md",
+      "note": "Sound, made the same way: written, not taken."
+    },
+    {
+      "seat": "skeptic",
+      "does": [
+        "review",
+        "attack"
+      ],
+      "brief": "skeptic.md",
+      "required": true,
+      "prefers": {
+        "unlike": "builder"
+      },
+      "note": "Checks the physics and hunts for anything shown as calculated that was chosen."
+    },
+    {
+      "seat": "checker",
+      "does": [
+        "review"
+      ],
+      "brief": "checker.md",
+      "required": true,
+      "note": "Rebuilds one variant from an empty machine, following only what was handed in."
+    },
+    {
+      "seat": "owner",
+      "does": [
+        "decide"
+      ],
+      "required": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "plan",
+      "kind": "work",
+      "seats": [
+        "physicist"
+      ],
+      "next": "to approve-spend with what will be calculated, at what fineness, on what hardware, and what it should cost"
+    },
+    {
+      "stage": "approve-spend",
+      "kind": "gate",
+      "seats": [
+        "owner"
+      ],
+      "choices": [
+        {
+          "choice": "go",
+          "means": "rent what the plan names, up to the order's budget"
+        },
+        {
+          "choice": "smaller",
+          "means": "go ahead at the preview size only"
+        },
+        {
+          "choice": "change",
+          "means": "the plan goes back with what to change"
+        },
+        {
+          "choice": "stop",
+          "means": "nothing is rented"
+        }
+      ]
+    },
+    {
+      "stage": "build",
+      "kind": "work",
+      "seats": [
+        "builder"
+      ],
+      "rounds": 6,
+      "next": "to preview when it compiles and runs small on what is already at hand"
+    },
+    {
+      "stage": "rent",
+      "kind": "step",
+      "use": "film",
+      "params": {
+        "does": "brings up the place the order names and records what it is and what it costs by the hour"
+      }
+    },
+    {
+      "stage": "preview",
+      "kind": "work",
+      "seats": [
+        "builder"
+      ],
+      "use": "film",
+      "params": {
+        "size": "small",
+        "each": "variant"
+      },
+      "next": "to look; back to build when the skeptic returns it"
+    },
+    {
+      "stage": "look",
+      "kind": "work",
+      "seats": [
+        "skeptic"
+      ],
+      "rounds": 3
+    },
+    {
+      "stage": "final",
+      "kind": "work",
+      "seats": [
+        "builder"
+      ],
+      "use": "film",
+      "params": {
+        "size": "full",
+        "each": "variant",
+        "resumes": true
+      },
+      "when": "the owner chose go"
+    },
+    {
+      "stage": "sound",
+      "kind": "work",
+      "seats": [
+        "composer"
+      ]
+    },
+    {
+      "stage": "release-hardware",
+      "kind": "step",
+      "use": "film",
+      "params": {
+        "does": "gives back everything rented and records the total"
+      }
+    },
+    {
+      "stage": "rebuild",
+      "kind": "work",
+      "seats": [
+        "checker"
+      ],
+      "use": "film",
+      "params": {
+        "which": "one variant, chosen by the checker",
+        "from": "an empty machine"
+      }
+    },
+    {
+      "stage": "honesty",
+      "kind": "work",
+      "seats": [
+        "skeptic"
+      ],
+      "next": "to accept when the statement of calculated, chosen and chance matches the program"
+    },
+    {
+      "stage": "accept",
+      "kind": "gate",
+      "seats": [
+        "owner"
+      ],
+      "choices": [
+        {
+          "choice": "publish",
+          "means": "the films and the program go out together"
+        },
+        {
+          "choice": "hold",
+          "means": "they wait, with a reason"
+        },
+        {
+          "choice": "return",
+          "means": "back to build with a reason"
+        }
+      ]
+    },
+    {
+      "stage": "keep",
+      "kind": "work",
+      "seats": [
+        "physicist",
+        "builder"
+      ],
+      "next": "hands in what was learned: the methods that worked, what fineness was enough, what the hardware really cost"
+    }
+  ],
+  "references": [
+    {
+      "name": "what-good-looks-like",
+      "match": [
+        "honesty",
+        "reproducibility"
+      ],
+      "description": "A viewer can tell what was computed from what was chosen, and a stranger can rebuild the film."
+    }
+  ],
+  "budgets": {
+    "seconds": 86400,
+    "cost": {
+      "amount": "60.00",
+      "currency": "USD"
+    }
+  },
+  "uses": {
+    "film": {
+      "size": "{size}",
+      "variants": "{variants}",
+      "settings": "every variant is named after the settings that differ from the first"
+    }
+  }
+}
