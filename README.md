@@ -66,6 +66,9 @@ one before it and is signed by the identity that made it. Break a link and the c
 Checking needs three things every language has: canonical JSON (RFC 8785), SHA-256 and Ed25519.
 Proof is optional for a harness that only does the work.
 
+A chain that holds shows the record was not altered. Whose the keys are is a separate question,
+answered outside the record: see [trust](spec/parts/trust.md).
+
 Test vectors (a document, its canonical bytes, its hash, a signature and the key) live here, so
 independent verifiers provably agree.
 
@@ -79,9 +82,9 @@ compatibility readers, no aliases, no second shape kept alive.
 | Part | State |
 |---|---|
 | The spec text, [`spec/`](spec/README.md) | written, under review |
-| Core schema and fixtures | not written yet |
-| Test vectors for proof | not written yet |
-| `rust/`, `python/`, `typescript/`, `schema/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here |
+| Core schema, [`schema/core.schema.json`](schema/core.schema.json), and the formats, [`spec/formats.md`](spec/formats.md) | first version, under review |
+| A fixture with proof vectors, [`fixtures/question/`](fixtures/question) | written; not yet reproduced by a second implementation |
+| `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here. The schema and docs they were written against are at commit [`2372387`](https://github.com/CambrianTech/forge-alloy/tree/2372387) |
 
 A part of the spec is marked **proven** only when an implementation runs it, and a part that fits
 only one implementation gets changed.

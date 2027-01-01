@@ -1,0 +1,115 @@
+{
+  "note": "Keys are the secret keys of RFC 8032 section 7.1, tests 1 to 3. They are public test keys and protect nothing.",
+  "keys": {
+    "analyst": {
+      "secret_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+      "public": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+    },
+    "reviewer": {
+      "secret_hex": "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+      "public": "PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw"
+    },
+    "person": {
+      "secret_hex": "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+      "public": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU"
+    }
+  },
+  "documents": [
+    {
+      "file": "recipe.json",
+      "canonical": "{\"budgets\":{\"seconds\":1800,\"tokens\":400000},\"forge-alloy\":\"1\",\"is\":\"recipe\",\"objective\":{\"acceptance\":\"the answer is to the question as asked; every figure is from the records; what the records cannot say is said\",\"audience\":\"whoever asked, who has not seen the records\",\"deliverables\":\"one page\",\"purpose\":\"answer in one or two sentences, with the figures behind the answer\",\"question\":\"{question}\"},\"recipe\":\"question\",\"references\":[{\"description\":\"The first sentence answers the question in its own terms.\",\"match\":[\"layout\",\"voice\"],\"name\":\"a-good-answer\"}],\"stages\":[\"intake\",{\"kind\":\"work\",\"next\":\"to review when a page exists; back here when the reviewer returns it\",\"rounds\":2,\"seats\":[\"analyst\"],\"stage\":\"inquire\",\"to\":\"make\"},{\"kind\":\"work\",\"seats\":[\"reviewer\"],\"stage\":\"review\"},{\"choices\":[{\"choice\":\"accept\",\"means\":\"the page is taken as the answer\"},{\"choice\":\"return\",\"means\":\"it goes back with a reason\"},{\"choice\":\"stop\",\"means\":\"the order is closed unanswered\"}],\"kind\":\"gate\",\"stage\":\"accept\"}],\"team\":[{\"brief\":\"answer.md\",\"does\":[\"inquire\",\"make\"],\"may\":{\"paths\":[\"run/\"],\"sources\":[\"orders-db\"]},\"never\":[\"write to the source\"],\"seat\":\"analyst\"},{\"brief\":\"reviewer.md\",\"does\":[\"review\"],\"prefers\":{\"unlike\":\"analyst\"},\"required\":true,\"seat\":\"reviewer\"}],\"title\":\"A question about {subject}, {span}\"}",
+      "id": "sha256:392d76b83de02b57da27dcf298e6253f54ed18b8f8907674c9ae49c59bf1fdea"
+    },
+    {
+      "file": "order.json",
+      "canonical": "{\"fill\":{\"question\":\"What share of orders shipped late?\",\"span\":\"15 December 2026\",\"subject\":\"orders\"},\"forge-alloy\":\"1\",\"is\":\"order\",\"order\":\"question-2026-12-15-late-orders\",\"reader\":{\"knows\":\"the business, not the records\",\"wants\":\"the short answer first\"},\"recipe\":\"question\",\"recipe_id\":\"sha256:392d76b83de02b57da27dcf298e6253f54ed18b8f8907674c9ae49c59bf1fdea\"}",
+      "id": "sha256:fb693a61aec435b544935ad06be53060e84e616df19f7b88567bb3bf75759ce3"
+    },
+    {
+      "file": "page.txt",
+      "id": "sha256:dd3006409ec08faddfd5f2b824113f43176ca7e04bc090d6e5bada0ee73c614d"
+    }
+  ],
+  "entries": [
+    {
+      "seq": 0,
+      "canonical": "{\"at\":\"2026-12-16T09:00:00Z\",\"body\":{\"order\":\"sha256:fb693a61aec435b544935ad06be53060e84e616df19f7b88567bb3bf75759ce3\",\"recipe\":\"sha256:392d76b83de02b57da27dcf298e6253f54ed18b8f8907674c9ae49c59bf1fdea\"},\"by\":\"person\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"opened\",\"prev\":null,\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":0}",
+      "id": "sha256:ddc85f878e94ce22be937ac30524da2be22919db9e8a23e6866714d5fc41810f",
+      "sig": {
+        "alg": "ed25519",
+        "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+        "value": "Rg6QF7QL2sCij_gw4vGDv614_T94gL2UnB7x2ZZP_-50o-jmbnMF80MLbbpkhOSHfB-LJW-po1F6x8Fts29bAg"
+      }
+    },
+    {
+      "seq": 1,
+      "canonical": "{\"at\":\"2026-12-16T09:00:05Z\",\"body\":{\"stage\":\"inquire\"},\"by\":\"analyst\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"entered\",\"prev\":\"sha256:ddc85f878e94ce22be937ac30524da2be22919db9e8a23e6866714d5fc41810f\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":1}",
+      "id": "sha256:fcf02a2bd37c606e2fcd40c2a9d290dfe4ee6dc6e24b3c761bc99646349d1621",
+      "sig": {
+        "alg": "ed25519",
+        "key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+        "value": "cJ3IabfOzehDbthzJle4XgM6aXm3kYUrAzyVjC58rCFo4NNjq5BQxLTQEgZPdpK9N-nWFWm5fpd_7DNYlXDcCg"
+      }
+    },
+    {
+      "seq": 2,
+      "canonical": "{\"at\":\"2026-12-16T09:04:10Z\",\"body\":{\"question\":\"Late against the promised date or the requested date?\",\"to\":\"person\"},\"by\":\"analyst\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"asked\",\"prev\":\"sha256:fcf02a2bd37c606e2fcd40c2a9d290dfe4ee6dc6e24b3c761bc99646349d1621\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":2}",
+      "id": "sha256:794377740a6bb246b856a042b7a76d45ff2691f7b9c852d5c4c2efdb4700fd19",
+      "sig": {
+        "alg": "ed25519",
+        "key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+        "value": "1bhimtzjEBNGlZz4OvWw3sPuf646LHHqLAhHVt4xd96-X5zz2s0zuzwGUXzx4EasniwGePJGYyBRl-bs3kcfCA"
+      }
+    },
+    {
+      "seq": 3,
+      "canonical": "{\"at\":\"2026-12-16T09:06:00Z\",\"body\":{\"answer\":\"The promised date.\",\"ask\":\"sha256:794377740a6bb246b856a042b7a76d45ff2691f7b9c852d5c4c2efdb4700fd19\"},\"by\":\"person\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"answered\",\"prev\":\"sha256:794377740a6bb246b856a042b7a76d45ff2691f7b9c852d5c4c2efdb4700fd19\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":3}",
+      "id": "sha256:7c5b1cdc52de9f7674987f9f99585c84435a27e06f4d60bfe7bc87a0be461948",
+      "sig": {
+        "alg": "ed25519",
+        "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+        "value": "z_80nukcmk2fXerVVFp_im8R9nQHC2ud-lrVrfHvYVYExQVu0K1GBMG7X2kSDnjGLg_X6kBBm40lCjyYmBcNAQ"
+      }
+    },
+    {
+      "seq": 4,
+      "canonical": "{\"at\":\"2026-12-16T09:12:30Z\",\"body\":{\"content\":\"sha256:dd3006409ec08faddfd5f2b824113f43176ca7e04bc090d6e5bada0ee73c614d\",\"seat\":\"analyst\",\"stage\":\"inquire\"},\"by\":\"analyst\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"submitted\",\"prev\":\"sha256:7c5b1cdc52de9f7674987f9f99585c84435a27e06f4d60bfe7bc87a0be461948\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":4}",
+      "id": "sha256:329a5ed658bcc0a36c2e33f73fa1720d3d05b4957edb06f57659b170cf8aaefb",
+      "sig": {
+        "alg": "ed25519",
+        "key": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+        "value": "DWEFlLjXUzAp236ZYD0d1d0SeyppVIm7DpYuVdAAUxmuQH-IIGxHo6lgcoS5158xmQGF-3FPHJMpWU5qoqeJBg"
+      }
+    },
+    {
+      "seq": 5,
+      "canonical": "{\"at\":\"2026-12-16T09:15:45Z\",\"body\":{\"findings\":[\"87 of 1,204 recounted from the records and agrees\"],\"outcome\":\"passed\",\"seat\":\"reviewer\",\"submission\":\"sha256:329a5ed658bcc0a36c2e33f73fa1720d3d05b4957edb06f57659b170cf8aaefb\"},\"by\":\"reviewer\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"reviewed\",\"prev\":\"sha256:329a5ed658bcc0a36c2e33f73fa1720d3d05b4957edb06f57659b170cf8aaefb\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":5}",
+      "id": "sha256:b95c4ea8d617dbc1187d112d94518d36c7e3a9a1c90c42cb9342cf2f9f428314",
+      "sig": {
+        "alg": "ed25519",
+        "key": "PUAXw-hDiVqStwqnTRt-vJyYLM8uxJaMwM1V8Sr0Zgw",
+        "value": "-qlVNokrDp3U9duv6UBxsRERnjy2Ty984tgXFiWU_ix4cbzBL6BibY7jDXJHfQpkECeN7LU6fskxCoJ2haPqBA"
+      }
+    },
+    {
+      "seq": 6,
+      "canonical": "{\"at\":\"2026-12-16T09:20:00Z\",\"body\":{\"choice\":\"accept\",\"gate\":\"accept\"},\"by\":\"person\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"chose\",\"prev\":\"sha256:b95c4ea8d617dbc1187d112d94518d36c7e3a9a1c90c42cb9342cf2f9f428314\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":6}",
+      "id": "sha256:b5b4d50e5ad1fc5524c565f6cc5e1e4f7279c10f434be19ea9b8d1b15814d783",
+      "sig": {
+        "alg": "ed25519",
+        "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+        "value": "N8mHwvQmtF2MshHFAWF-issNsL_8_b3R0cl4L7XVYWrtMKpuUEsAZxl33BRgskrlEDuoiocrn64V2iRym0RDBA"
+      }
+    },
+    {
+      "seq": 7,
+      "canonical": "{\"at\":\"2026-12-16T09:20:01Z\",\"body\":{\"submission\":\"sha256:329a5ed658bcc0a36c2e33f73fa1720d3d05b4957edb06f57659b170cf8aaefb\"},\"by\":\"person\",\"forge-alloy\":\"1\",\"is\":\"entry\",\"kind\":\"accepted\",\"prev\":\"sha256:b5b4d50e5ad1fc5524c565f6cc5e1e4f7279c10f434be19ea9b8d1b15814d783\",\"run\":\"question-2026-12-15-late-orders.1\",\"seq\":7}",
+      "id": "sha256:4a09c59dadd4755f23872b2bc59227dc449173d8a6b5efea4c3734d308fd1181",
+      "sig": {
+        "alg": "ed25519",
+        "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+        "value": "z1-vDAPg7zNPh-XXNdz9zeA5iUZqxsL4fEZJtgy3v4rEieIHJhAwdhM2wSC2bBPsDdWRnsabp3UUFxuQA7-2Ag"
+      }
+    }
+  ]
+}

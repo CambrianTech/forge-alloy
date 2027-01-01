@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cambriantech.github.io/forge-alloy/schema/core.schema.json",
+  "title": "forge-alloy core documents",
+  "description": "A recipe, an order, or one entry of a run record. Every document says which it is. Use-case fields live under `uses`, keyed by the use case's id, and nowhere else.",
+  "oneOf": [
+    {"$ref": "#/$defs/recipe"},
+    {"$ref": "#/$defs/order"},
+    {"$ref": "#/$defs/entry"}
+  ],
+  "$defs": {
+    "version": {"const": "1"},
+    "name": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"},
+    "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "does": {"enum": ["make", "inquire", "review", "attack"]},
+    "uses": {
+      "description": "Fields a use case adds, keyed by its id. The core does not read them.",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {"type": "object"}
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "tokens": {"type": "integer", "minimum": 0},
+        "seconds": {"type": "integer", "minimum": 0},
+        "cost": {
+          "type": "object",
+          "properties": {
+            "amount": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"},
+            "currency": {"type": "string"}
+          },
+          "required": ["amount", "currency"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "seat": {
+      "type": "object",
+      "properties": {
+        "seat": {"$ref": "#/$defs/name"},
+        "does": {"type": "array", "items": {"$ref": "#/$defs/does"}, "minItems": 1, "uniqueItems": true},
+        "brief": {"type": "string"},
+        "required": {"type": "boolean"},
+        "most": {"type": "integer", "minimum": 1, "description": "The most times this seat may be filled at once, each on its own slice."},
+        "prefers": {
+          "type": "object",
+          "properties": {"unlike": {"$ref": "#/$defs/name"}, "like": {"$ref": "#/$defs/name"}},
+          "additionalProperties": false
+        },
+        "may": {
+          "description": "What the seat may touch, in terms any sandbox can enforce.",
+          "type": "object",
+          "properties": {
+            "paths": {"type": "array", "items": {"type": "string"}},
+            "sources": {"type": "array", "items": {"type": "string"}},
+            "commands": {"type": "array", "items": {"type": "string"}}
+          },
+          "additionalProperties": false
+        },
+        "never": {
+          "description": "Locks. Enforced by the harness or a hook, never by the brief alone.",
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "note": {"type": "string"}
+      },
+      "required": ["seat", "does"],
+      "additionalProperties": false
+    },
+    "stage": {
+      "oneOf": [
+        {"$ref": "#/$defs/name"},
+        {
+          "type": "object",
+          "properties": {
+            "stage": {"$ref": "#/$defs/name"},
+            "kind": {"enum": ["step", "work", "gate"], "description": "step: fixed, no mind. work: done by seats. gate: someone chooses."},
+            "seats": {"type": "array", "items": {"$ref": "#/$defs/name"}, "minItems": 1},
+            "to": {"$ref": "#/$defs/does"},
+            "rounds": {"type": "integer", "minimum": 1, "description": "The most times work may be sent back to this stage. Enforced outside the mind."},
+            "when": {"type": "string", "description": "In plain language: when this stage applies."},
+            "next": {"type": "string", "description": "In plain language: where work goes from here, and on what."},
+            "choices": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "properties": {"choice": {"$ref": "#/$defs/name"}, "means": {"type": "string"}},
+                "required": ["choice", "means"],
+                "additionalProperties": false
+              }
+            },
+            "use": {"$ref": "#/$defs/name", "description": "The use case that types `params`."},
+            "params": {"type": "object"}
+          },
+          "required": ["stage"],
+          "additionalProperties": false,
+          "allOf": [
+            {"if": {"properties": {"kind": {"const": "gate"}}, "required": ["kind"]}, "then": {"required": ["choices"]}},
+            {"if": {"required": ["params"]}, "then": {"required": ["use"]}}
+          ]
+        }
+      ]
+    },
+    "reference": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {"$ref": "#/$defs/name"},
+            "match": {"type": "array", "items": {"type": "string"}},
+            "scope": {"type": "string"},
+            "description": {"type": "string"},
+            "handle": {"type": "string", "description": "A scoped handle to an example. The example itself is never embedded."}
+          },
+          "required": ["name"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {"lessons_from": {"type": "array", "items": {"type": "string"}, "minItems": 1}},
+          "required": ["lessons_from"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "forge-alloy": {"$ref": "#/$defs/version"},
+        "is": {"const": "recipe"},
+        "recipe": {"$ref": "#/$defs/name"},
+        "title": {"type": "string"},
+        "objective": {
+          "description": "What is wanted, for whom, and what counts as done. Never how.",
+          "type": "object",
+          "properties": {"acceptance": {"type": "string"}},
+          "required": ["acceptance"],
+          "additionalProperties": {"type": "string"}
+        },
+        "team": {"type": "array", "items": {"$ref": "#/$defs/seat"}, "minItems": 1},
+        "stages": {"type": "array", "items": {"$ref": "#/$defs/stage"}, "minItems": 1},
+        "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "budgets": {"$ref": "#/$defs/budgets"},
+        "uses": {"$ref": "#/$defs/uses"}
+      },
+      "required": ["forge-alloy", "is", "recipe", "objective", "team", "stages"],
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "object",
+      "properties": {
+        "forge-alloy": {"$ref": "#/$defs/version"},
+        "is": {"const": "order"},
+        "order": {"$ref": "#/$defs/name"},
+        "recipe": {"$ref": "#/$defs/name"},
+        "recipe_id": {"$ref": "#/$defs/hash", "description": "Pins the exact recipe."},
+        "fill": {"type": "object", "description": "Values for the recipe's blanks."},
+        "reader": {"type": "object", "description": "Who reads the result and how."},
+        "budgets": {"$ref": "#/$defs/budgets"},
+        "uses": {"$ref": "#/$defs/uses"}
+      },
+      "required": ["forge-alloy", "is", "order", "recipe"],
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "properties": {
+        "alg": {"const": "ed25519"},
+        "key": {"type": "string", "pattern": "^[A-Za-z0-9_-]{43}$"},
+        "value": {"type": "string", "pattern": "^[A-Za-z0-9_-]{86}$"}
+      },
+      "required": ["alg", "key", "value"],
+      "additionalProperties": false
+    },
+    "entry": {
+      "description": "One line of a run record. Append-only: each entry names the one before it.",
+      "type": "object",
+      "properties": {
+        "forge-alloy": {"$ref": "#/$defs/version"},
+        "is": {"const": "entry"},
+        "run": {"$ref": "#/$defs/name"},
+        "seq": {"type": "integer", "minimum": 0},
+        "prev": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/hash"}]},
+        "at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+        "by": {"type": "string", "description": "The identity that made this entry."},
+        "kind": {"enum": ["opened", "entered", "left", "submitted", "reviewed", "asked", "answered", "chose", "accepted", "stopped"]},
+        "body": {"type": "object"},
+        "id": {"$ref": "#/$defs/hash"},
+        "sig": {"$ref": "#/$defs/signature"}
+      },
+      "required": ["forge-alloy", "is", "run", "seq", "prev", "at", "by", "kind", "body"],
+      "additionalProperties": false,
+      "allOf": [
+        {"if": {"properties": {"seq": {"const": 0}}}, "then": {"properties": {"prev": {"type": "null"}, "kind": {"const": "opened"}}}, "else": {"properties": {"prev": {"$ref": "#/$defs/hash"}}}},
+        {"if": {"properties": {"kind": {"const": "opened"}}}, "then": {"properties": {"body": {"properties": {"order": {"$ref": "#/$defs/hash"}, "recipe": {"$ref": "#/$defs/hash"}}, "required": ["order", "recipe"]}}}},
+        {"if": {"properties": {"kind": {"enum": ["entered", "left"]}}}, "then": {"properties": {"body": {"properties": {"stage": {"$ref": "#/$defs/name"}}, "required": ["stage"]}}}},
+        {"if": {"properties": {"kind": {"const": "submitted"}}}, "then": {"properties": {"body": {"properties": {"seat": {"$ref": "#/$defs/name"}, "stage": {"$ref": "#/$defs/name"}, "content": {"$ref": "#/$defs/hash"}}, "required": ["seat", "stage", "content"]}}}},
+        {"if": {"properties": {"kind": {"const": "reviewed"}}}, "then": {"properties": {"body": {"properties": {"seat": {"$ref": "#/$defs/name"}, "submission": {"$ref": "#/$defs/hash", "description": "The id of the exact `submitted` entry that was read."}, "outcome": {"enum": ["passed", "returned"]}, "findings": {"type": "array", "items": {"type": "string"}}}, "required": ["seat", "submission", "outcome"]}}}},
+        {"if": {"properties": {"kind": {"const": "asked"}}}, "then": {"properties": {"body": {"properties": {"question": {"type": "string"}, "to": {"type": "string"}}, "required": ["question"]}}}},
+        {"if": {"properties": {"kind": {"const": "answered"}}}, "then": {"properties": {"body": {"properties": {"ask": {"$ref": "#/$defs/hash"}, "answer": {"type": "string"}}, "required": ["ask", "answer"]}}}},
+        {"if": {"properties": {"kind": {"const": "chose"}}}, "then": {"properties": {"body": {"properties": {"gate": {"$ref": "#/$defs/name"}, "choice": {"$ref": "#/$defs/name"}}, "required": ["gate", "choice"]}}}},
+        {"if": {"properties": {"kind": {"const": "accepted"}}}, "then": {"properties": {"body": {"properties": {"submission": {"$ref": "#/$defs/hash"}}, "required": ["submission"]}}}},
+        {"if": {"properties": {"kind": {"const": "stopped"}}}, "then": {"properties": {"body": {"properties": {"reason": {"type": "string"}, "resumable": {"type": "boolean"}}, "required": ["reason", "resumable"]}}}}
+      ]
+    }
+  }
+}
