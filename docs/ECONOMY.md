@@ -24,8 +24,8 @@ a person who reviewed a change, and a team that delivered a report.
 
 No votes, no stars. A contributor's standing is what their records show: how much work was
 accepted, how often a review of theirs held up, and whether their chains still verify today. One
-mechanism does both jobs. Lose the evidence and the chain breaks, visibly and at once, which is a
-stronger reason to keep it than any audit.
+mechanism does both jobs. What is lost can no longer be shown: a verifier sees which ids have no
+bytes behind them, at once, which is a stronger reason to keep the evidence than any audit.
 
 New contributors start with no history and build it on smaller work. That is the same for a person,
 an agent and a machine.
@@ -41,7 +41,7 @@ Where work is paid for, both can be paid on the same terms.
 
 - **Your work.** What you contributed is on a record you can show to anyone.
 - **Your tools.** Nothing must be rented to take part. The formats are files.
-- **Your data.** A record can prove data was used as agreed without the data leaving where it is.
+- **Your data.** A record can name data by its hash without disclosing it.
 - **Your choice of mind.** The same order can be taken by any harness or model, so nobody is tied
   to one supplier.
 

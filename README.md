@@ -11,7 +11,8 @@ It does two jobs with one set of documents:
 - **Orchestration.** What is wanted, who may do each part, in what stages, where someone must
   choose, and what counts as done.
 - **Provenance.** What was actually done, by whom, checked by whom and accepted by whom, in a
-  record anyone can verify without trusting whoever kept it.
+  record anyone can check was not altered since it was signed. Where others signed over it or
+  witnessed it, they can also check that its keeper did not rewrite it.
 
 > Zero-trust is the only path to absolute trust, proven by mathematics alone.
 

@@ -5,7 +5,8 @@ forge-alloy does two jobs, and every use case needs one or both.
 - **Orchestration.** Saying what is wanted, who may do each part, in what stages, where someone
   must choose, and what counts as done, so that any team on any harness can take the work up.
 - **Provenance.** A record of what was actually done, by whom, to what, checked by whom and
-  accepted by whom, which anyone can verify without trusting whoever kept it.
+  accepted by whom. Anyone can check it was not altered since it was signed, and, where others
+  signed over it or witnessed it, that its keeper did not rewrite it.
 
 Most tools do one. A pipeline tool orchestrates and leaves a log nobody can check. A signing tool
 proves a file is unaltered and says nothing about the work behind it. The point here is that they
