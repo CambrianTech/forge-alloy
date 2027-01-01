@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "32a6fdaf9a4f27dfc262f66ce933d796496a274978704ed3a5239b937109bf74",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@32a6fdaf9a4f27df",
-  "attestedAt": "2027-01-01T20:03:34.541846+00:00",
-  "totalCommits": 158,
+  "chainHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@5457c3aeef8827c2",
+  "attestedAt": "2027-01-01T20:13:50.017570+00:00",
+  "totalCommits": 161,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "32a6fdaf9a4f27dfc262f66ce933d796496a274978704ed3a5239b937109bf74",
+    "alloyHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "32a6fdaf9a4f27dfc262f66ce933d796496a274978704ed3a5239b937109bf74",
-      "commit": "df66c48cddbc6497a00b12a6332278710063e44f"
+      "sourceHash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7",
+      "commit": "7b8fc208fa85f88d6191e60e4ad809b569c9e98c"
     }
   },
   "stages": [
@@ -1935,6 +1935,43 @@
       "timestamp": "2027-01-01T14:03:03-06:00",
       "message": "Merge pull request #24 from CambrianTech/core/docs-universal",
       "chain_hash": "32a6fdaf9a4f27dfc262f66ce933d796496a274978704ed3a5239b937109bf74"
+    },
+    {
+      "commit": "f56cd682df4889e46ab7a95dae1c1ecd4780ba38",
+      "tree": "4282dfc2eca35a347b4c23968b8485bb5b82d9a8",
+      "parents": [
+        "df66c48cddbc6497a00b12a6332278710063e44f"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T20:03:34Z",
+      "message": "attestation: chain updated for df66c48",
+      "chain_hash": "4b4e5ec5d9ea05a4e09d7fd0ab2a22d7b30d5ed7add92e21a58eb4d5711f2f4f"
+    },
+    {
+      "commit": "ea025fca70d4d4ec55d32e740e4784987350b7db",
+      "tree": "17a06c7e35fc92ccdfbb624b73f80d53ca5251d1",
+      "parents": [
+        "f56cd682df4889e46ab7a95dae1c1ecd4780ba38"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T14:04:56-06:00",
+      "message": "Open the entry kinds; add claimed, released, withdrew; corrections, parts and parent orders",
+      "chain_hash": "bc06b4423d91c55368fcf206cf98aaf82358055bb542d994433196d8cb87d031"
+    },
+    {
+      "commit": "7b8fc208fa85f88d6191e60e4ad809b569c9e98c",
+      "tree": "17a06c7e35fc92ccdfbb624b73f80d53ca5251d1",
+      "parents": [
+        "f56cd682df4889e46ab7a95dae1c1ecd4780ba38",
+        "ea025fca70d4d4ec55d32e740e4784987350b7db"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T14:13:16-06:00",
+      "message": "Merge pull request #27 from CambrianTech/core/open-kinds",
+      "chain_hash": "5457c3aeef8827c2ae64f195b47ff3cd8e1350076886391718bba009840039b7"
     }
   ]
 }
