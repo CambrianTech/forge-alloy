@@ -84,7 +84,7 @@ compatibility readers, no aliases, no second shape kept alive.
 | The spec text, [`spec/`](spec/README.md) | written, under review |
 | Core schema, [`schema/core.schema.json`](schema/core.schema.json), and the formats, [`spec/formats.md`](spec/formats.md) | first version, under review |
 | A fixture with proof vectors, [`fixtures/question/`](fixtures/question) | written; not yet reproduced by a second implementation |
-| `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here |
+| `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form; being moved out to the model-forging use case and deleted here. The schema and docs they were written against are at commit [`2372387`](https://github.com/CambrianTech/forge-alloy/tree/2372387) |
 
 A part of the spec is marked **proven** only when an implementation runs it, and a part that fits
 only one implementation gets changed.
