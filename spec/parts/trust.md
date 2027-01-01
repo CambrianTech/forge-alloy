@@ -97,5 +97,4 @@ for that.
 
 ## Not settled
 
-Whether a
-witness may sit outside the run as its own record; how a nonce from the verifier is carried.
+Whether a witness may sit outside the run as its own record; how a nonce from the verifier is carried.
