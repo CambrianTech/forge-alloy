@@ -969,6 +969,14 @@ An executed alloy is self-contained and self-verifying. The signature survives a
 
 No central authority required. The verifier checks the alloy's hashes and signature, not where it came from. The alloy IS the proof.
 
+## The core is a work spec
+
+forge-alloy's core is the generic description of work: what is wanted, the stages, who may do each, how it
+is checked, who accepts, the record of what happened and the proof over it, as plain files any harness can
+read with no library. Model forging, the subject of most of this README, is one use case of it. Start at
+[spec/README.md](spec/README.md): a first cut that says which parts an implementation runs today and which
+are open.
+
 ## Documentation
 
 - [docs/ATTESTATION.md](docs/ATTESTATION.md) — Full attestation architecture (FIDO2 model, trust tiers, signing, replay prevention)
