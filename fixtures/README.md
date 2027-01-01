@@ -30,3 +30,10 @@ honest: if a kind of work cannot be written without bending the core, the core i
 | `ticket/` | a code change from a ticket, by a coordinator's crew of single-job helpers | three gates with named choices, a gate that applies only sometimes, round limits, locks, the same seat filled several times, a workspace step the use case defines |
 | `card/` | one change landed on a shared branch from a board | a review bound to one exact commit by someone other than the author, a merge gate, locks against reviewing or merging your own work |
 | `lot/` | a physical lot: blended from others, tagged, sampled, analysed, released, delivered | parts with amounts, a sample standing for the whole, a second analyst, a releaser who must be qualified, a receiver who may dispute |
+
+## A factory
+
+`factory/factory.json` is one factory document for the question recipe: a source with its secret by
+name, a place, four doers (two harnesses on one model among them), three triggers (a schedule, an
+event, an entry on a record), a scorer, and a benchmark that runs one task under three arrangements.
+It validates against the schema. Nothing runs it yet.

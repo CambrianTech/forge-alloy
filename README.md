@@ -1,7 +1,10 @@
 # forge-alloy
 
-A plain-file format for work that passes between people, agents and machines: what is wanted, who
-may do each part, who must decide, and a record of what happened that can be checked.
+A factory for any kind of work, written as plain files. Everything a group of people, agents and
+machines runs from is in version control: the kinds of work and their stages, what can do each
+part, what starts it, how it is graded, what it has learned, and how a change is tried before it
+is made. Every act lands on a signed record of who did it and with what, so work can be checked,
+done again, and compared.
 
 > Zero-trust is the only path to absolute trust, proven by mathematics alone.
 
@@ -26,6 +29,10 @@ forge-alloy makes the answers a matter of reading a file, for any kind of work.
 - **Provenance.** What was actually done, by whom, checked by whom and accepted by whom, in a
   record anyone can check was not altered since it was signed. Where others signed over it or
   witnessed it, they can also check that its keeper did not rewrite it.
+
+Together they give a third thing: **work that repeats and improves.** The same order can be run
+again by another doer and the two records compared; what a run worked out is kept and named by
+the next; and a change to the factory is tried on a benchmark before it is made.
 
 A pipeline tool does the first and leaves a log nobody can check. A signing tool proves a file is
 unaltered and says nothing of the work behind it. Here the recipe and order say what should happen,
@@ -57,6 +64,7 @@ or a device can fill it. More cases, in the same terms: [use cases](docs/USE-CAS
 | **Recipe** | A kind of work: the objective, the seats, the stages and gates, what good looks like. |
 | **Order** | One request: names a recipe and fills in its blanks. May be part of a larger order. |
 | **Run record** | What happened, one entry per line, append-only. Each entry is hashed, names the one before it, and is signed by whoever made it. |
+| **Factory** | Everything a group of doers runs from: recipes, doers and where they run, what may be reached, triggers, scorers, benchmarks. |
 | **Trust file** | Brought by whoever checks a run: which keys they accept for which identity, and who may vouch for others. |
 
 The recipe defines the objective. The intelligence determines how to achieve it.
@@ -174,6 +182,7 @@ compatibility readers, no aliases, no second shape kept alive.
 | Saying what a result rested on, so a bad input can be traced to everything built on it | in the schema; no verifier computes the tracing yet |
 | Marking a run as a rehearsal; a period in force; a series of runs; orders within orders | in the schema |
 | Who did each act and with what (harness, model, weights, brief, settings), stated on the claim; doing it again | in the schema and the fixture |
+| The factory: one document for recipes, doers, places, sources, triggers, scorers and benchmarks | proposed, `spec/parts/factory.md`; in the schema, with an example |
 | What is kept from a run (lessons, methods, skills, understanding, weights), scores, benchmarks and improvement as orders | proposed, `spec/parts/knowledge.md`; a reference may name an `id` |
 | Private work: a seat's own recipes and records, hidden, tied to the result by an id that commits to all of it | in the formats; needs no field of its own |
 | [Physical things](spec/parts/object.md): named by the id of the entry that describes them, carried on a tag or QR code | proposed |
