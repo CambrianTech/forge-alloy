@@ -135,9 +135,15 @@ ids of entries in this or another record. The core reads two relations only, bec
 acts on them: `replaces` (the old one stops counting) and `parts` or `inputs` (this depends on
 those). Each cited id may also carry a relation word in `as` and an `amount`; those mean what the
 use case says and the core does not read them. An amount is a decimal string with a unit and,
-where it is a measurement, an uncertainty. Two readings that disagree both stay on the record. When an input is withdrawn or replaced, everything that
-names it no longer counts either, and so on down. This is how one wrong measurement is traced to
-every result built on it.
+where it is a measurement, an uncertainty. Two readings that disagree both stay on the record.
+
+When an input is withdrawn or replaced, a verifier reports every entry that rests on it, at any
+depth, and names the path. It does not decide for the reader: a replaced input is often a
+correction that changes nothing further down, and a verifier cannot know. Whether a result that
+rests on it still counts is the call of whoever relies on that result, made with the report in
+hand. Direct bindings are different: a review or acceptance of a withdrawn submission goes with
+it, because each names that one exact id. This is how one wrong measurement is traced to every
+result built on it.
 
 ### Accepting over a return
 
