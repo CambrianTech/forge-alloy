@@ -51,6 +51,34 @@ a ticket, one line of a staged rollout, one stage of a job done by another team.
 - Reopening finished work is a new order whose parent is the old one. The old record is never
   changed.
 
+## Private work
+
+Whoever fills a seat may do the work however they choose, with recipes, orders and records of
+their own, at any depth, and keep all of it to themselves. Nothing about it is declared in the
+order they were given, and the recipe above does not know it exists.
+
+It is still tied to the work, by ids alone:
+
+- The private order names the order it serves as its `parent`. That is inside the private record,
+  so it is hidden with it, but it fixes which work the record belonged to.
+- What is handed in above names the private record's `accepted` entry, or its last entry, in
+  `inputs` or `parts`. An id gives nothing away and commits to everything: each entry names the
+  one before it, so one id fixes the whole private record as it stood.
+- Later the holder may show the private record to someone: an auditor, a customer, a court. That
+  reader recomputes the ids and finds the one that was cited. The holder cannot show a different
+  record, or a changed one, and have it match.
+
+A verifier without the private record says so: this result rests on an id that was named and not
+shown. Whether that is acceptable is for whoever relies on the result, not for the format. A
+verifier never treats an id it cannot open as checked.
+
+One caution. An id hides a record, which carries times and signatures nobody could guess. It does
+not hide a small document someone could guess and hash, such as a yes or a no. Content like that
+is kept private by naming a record that contains it, not the content itself.
+
+This hides whole records. Showing part of one record while the rest stays hidden is a different
+problem and is not solved here.
+
 ## Run record
 
 A file of entries, one per line, append-only. Each entry has `run`, `seq`, `prev`, `at` (UTC),

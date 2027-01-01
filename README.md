@@ -132,6 +132,9 @@ manufacturing and publishing each bring their own. The core knows none of them.
   It is optional for a harness that only does the work.
 - **Test vectors are here**: every document and entry of the fixture with its canonical form, id
   and signature. Two independent implementations have reproduced them.
+- **How the work is done stays the doer's business.** Whoever fills a seat may use recipes and
+  records of their own, at any depth, and keep them private. What they hand in names one id that
+  commits to all of it, and they can show it later to whoever they choose.
 - **Nothing is assumed of whoever does the work**: no memory between runs, no chat room, no media.
   Everything a seat needs is in the order, its brief and the record.
 
@@ -163,6 +166,7 @@ compatibility readers, no aliases, no second shape kept alive.
 | [The fixture](fixtures/question) with proof vectors | reproduced by two independent implementations |
 | Saying what a result rested on, so a bad input can be traced to everything built on it | in the schema; no verifier computes the tracing yet |
 | Marking a run as a rehearsal; a period in force; a series of runs; orders within orders | in the schema |
+| Private work: a seat's own recipes and records, hidden, tied to the result by an id that commits to all of it | in the formats; needs no field of its own |
 | [Physical things](spec/parts/object.md): named by the id of the entry that describes them, carried on a tag or QR code | proposed |
 | Amounts and relation words on parts and inputs (made of, split from, sample of, variant of) | open |
 | Acting for another identity; a gate that opens only after a stated time | open |
