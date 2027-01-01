@@ -38,6 +38,7 @@ and the run record proves what did.
 | A change to a running production line | the change, the one line it applies to, what counts as better | the line's owner: go, hold, roll back | who approved it, on what evidence, and what ran |
 | Maintenance on a machine | the asset and the procedure | the inspector: fit for service or not | what was checked, with what, and who signed it off |
 | A trained model and its weights | the base model, the data and the target | the releaser: publish, hold, retrain | which data and base produced these exact weights, and that the scores were earned on them |
+| A physical delivery | the goods, the quantity, the specification | the receiver: take, dispute, refuse | that the thing in hand is the thing recorded, by the code on it, and who handed it to whom |
 | A certificate sent with a shipment | the lot and its specification | the releaser: release or hold | that this lot is the one tested, and who released it |
 | A spending decision | the options and their costs | whoever holds the authority: approve, reduce, refuse | what was known when it was decided, and whether it went against advice |
 | A report or an answered question | the question, the records, the reader | the person who asked: accept or return | where each figure came from and who stood behind it |
@@ -157,11 +158,13 @@ compatibility readers, no aliases, no second shape kept alive.
 
 | Part | State |
 |---|---|
-| [The spec](spec/README.md) and its parts (identity, room, resources, stop and restart, measurement, trust) | written; each part marked proven or open |
+| [The spec](spec/README.md) and its parts (identity, room, resources, stop and restart, measurement, trust, objects) | written; each part marked proven or open |
 | [The formats](spec/formats.md) and [the schema](schema/core.schema.json) | in place for recipe, order, run record and trust file |
 | [The fixture](fixtures/question) with proof vectors | reproduced by two independent implementations |
-| Saying what a result rested on, so a bad input can be traced to everything built on it | agreed, not yet in the schema |
-| Marking a run as a rehearsal; a period in force; a series of runs | agreed, not yet in the schema |
+| Saying what a result rested on, so a bad input can be traced to everything built on it | in the schema; no verifier computes the tracing yet |
+| Marking a run as a rehearsal; a period in force; a series of runs; orders within orders | in the schema |
+| [Physical things](spec/parts/object.md): named by the id of the entry that describes them, carried on a tag or QR code | proposed |
+| Amounts and relation words on parts and inputs (made of, split from, sample of, variant of) | open |
 | Acting for another identity; a gate that opens only after a stated time | open |
 | Showing part of a record while it still verifies | unsolved |
 | `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form, being moved out to that use case and deleted here. The schema and docs they were written against are at commit [`2372387`](https://github.com/CambrianTech/forge-alloy/tree/2372387) |

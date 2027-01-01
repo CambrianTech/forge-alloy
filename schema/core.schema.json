@@ -418,6 +418,28 @@
         "parent": {
           "$ref": "#/$defs/hash",
           "description": "The id of the order this one is part of."
+        },
+        "rehearsal": {
+          "type": "boolean",
+          "description": "True when the run is a rehearsal: a simulation, a dry run, a drill. Its results are never read as measured ones."
+        },
+        "in_force": {
+          "type": "object",
+          "description": "The period in which the result applies. A verifier reports a result used outside it.",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/time"
+            },
+            "until": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "follows": {
+          "$ref": "#/$defs/hash",
+          "description": "The id of the order before this one in a series. A verifier reports an order that follows one it cannot find."
         }
       },
       "required": [
@@ -693,6 +715,14 @@
                       "$ref": "#/$defs/hash"
                     },
                     "description": "The ids of the submissions this one is made of."
+                  },
+                  "inputs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/hash"
+                    },
+                    "description": "What this work rested on: content ids, or ids of earlier entries in this or another record. Read by the core: when an input is withdrawn or replaced, what rested on it no longer counts."
                   }
                 },
                 "required": [
@@ -864,6 +894,10 @@
                 "properties": {
                   "submission": {
                     "$ref": "#/$defs/hash"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Required in the text of the spec when the latest review of the submission returned it."
                   }
                 },
                 "required": [
@@ -967,6 +1001,10 @@
                   },
                   "key": {
                     "$ref": "#/$defs/key"
+                  },
+                  "for": {
+                    "type": "string",
+                    "description": "What is vouched beyond the key: a qualification, a seat the identity may hold."
                   }
                 },
                 "required": [

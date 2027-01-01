@@ -28,8 +28,28 @@ A kind of work. `objective` (what is wanted and what counts as done, never how),
 ## Order
 
 One request. Names a `recipe`, may pin it by `recipe_id`, and gives `fill` for its blanks, the
-`reader` and `budgets`. An order that is part of a larger one names its `parent` by id: a chapter
-of a book, a sub-task of a ticket, one line of a staged rollout.
+`reader` and `budgets`. Three more fields, each there because a verifier acts on it:
+
+- `rehearsal`: true for a simulation, a dry run or a drill. It is in the order, so it is fixed by
+  the `opened` entry and cannot be added or dropped later. A rehearsal's results are never read as
+  measured ones.
+- `in_force`: the period in which the result applies. A verifier reports a result used outside it.
+- `follows`: the id of the order before this one in a series. A verifier reports an order that
+  follows one it cannot find.
+
+## Orders within orders
+
+An order that is part of a larger one names its `parent` by id: a chapter of a book, a sub-task of
+a ticket, one line of a staged rollout, one stage of a job done by another team.
+
+- Each order has its own run record, with its own keeper. A record is one line; work done in
+  parallel, or by people who cannot reach the same record, is separate records.
+- The parent takes in a child's result by citing it: a submission in the parent names the child's
+  `accepted` entry in `parts` or `inputs`.
+- A verifier follows those ids into the child's record and checks it the same way. A parent that
+  cites a child result which was withdrawn, replaced or never accepted is reported.
+- Reopening finished work is a new order whose parent is the old one. The old record is never
+  changed.
 
 ## Run record
 
@@ -47,15 +67,15 @@ it. These are all of them.
 | `entered`, `left` | `stage` | a stage began or ended |
 | `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
 | `claimed`, `released` | `seat` | an identity took a seat, or gave it up. A seat is claimed before anything is done in it: making, reviewing and deciding alike |
-| `submitted` | `seat`, `stage`, `content`, `parts` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of |
+| `submitted` | `seat`, `stage`, `content`, `parts`, `inputs` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of; `inputs` names what it rested on |
 | `reviewed` | `seat`, `submission`, `outcome`, `findings` | a review of that exact `submitted` entry |
-| `accepted` | `submission` | a named identity accepted that exact submission |
+| `accepted` | `submission`, `reason` | a named identity accepted that exact submission |
 | `asked` | `question`, `to` | a question was put |
 | `answered` | `ask`, `answer` | the answer to that exact `asked` entry |
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
 | `withdrew` | `entry`, `reason` | an earlier entry is taken back, by the identity that made it or one the recipe lets decide |
 | `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
-| `vouched` | `identity`, `key` | the signer vouches that this key is this identity's |
+| `vouched` | `identity`, `key`, `for` | the signer vouches that this key is this identity's, and optionally for what: a qualification, a seat it may hold |
 
 ### Open kinds
 
@@ -75,6 +95,18 @@ does not know. Open kinds never need one. That is the reason the core list is sh
 Nothing in the record ever changes. A correction is a new entry of the same kind that names what
 it `replaces`. A verifier has one rule: an entry that has been withdrawn or replaced no longer
 counts, and a review or acceptance bound to it goes with it, since each names one exact id.
+
+### What a result rested on
+
+`inputs` is read by the core, unlike `evidence`. It lists what the work rested on: content ids, or
+ids of entries in this or another record. When an input is withdrawn or replaced, everything that
+names it no longer counts either, and so on down. This is how one wrong measurement is traced to
+every result built on it.
+
+### Accepting over a return
+
+A submission whose latest review returned it may still be accepted, by whoever may decide. The
+acceptance must then carry a `reason`, and a verifier reports it as accepted over a return.
 
 Time passing is not an entry. Nobody signs it. A verifier works out that something expired from
 `at` and the stated limit.

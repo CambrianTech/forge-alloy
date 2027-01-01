@@ -77,6 +77,18 @@ nobody can quote.
 
 A record never states its own level. A verifier states what it had.
 
+## A protected author
+
+The record attributes acts to keys, never to names. Someone who must not be named, such as a
+person reporting a hazard, signs with a key that a voucher the verifier trusts has vouched for
+without naming them. The act is still attributable to someone accountable; the name stays with the
+voucher.
+
+## The time of an act
+
+`at` is the signer's claim. Nothing in the record proves it. A witness bounds it from one side:
+the entry existed no later than the witness saw it.
+
 ## Keys over time
 
 - **Superseded** is routine rotation. What the old key signed before it was replaced still counts.
