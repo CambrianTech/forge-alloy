@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cambriantech.github.io/forge-alloy/schema/core.schema.json",
   "title": "forge-alloy core documents",
-  "description": "A recipe, an order, one entry of a run record, or a verifier's trust file. Every document says which it is. Use-case fields live under `uses`, keyed by the use case's id, and nowhere else.",
+  "description": "A recipe, an order, one entry of a run record, a verifier's trust file, or a factory. Every document says which it is. Use-case fields live under `uses`, keyed by the use case's id, and nowhere else.",
   "oneOf": [
     {
       "$ref": "#/$defs/recipe"
@@ -15,6 +15,9 @@
     },
     {
       "$ref": "#/$defs/trust"
+    },
+    {
+      "$ref": "#/$defs/factory"
     }
   ],
   "$defs": {
@@ -1282,6 +1285,555 @@
         }
       },
       "additionalProperties": false
+    },
+    "doer": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "person, agent, machine, instrument, or the use case's own word."
+        },
+        "harness": {
+          "type": "string",
+          "description": "The program that runs the work: its name."
+        },
+        "version": {
+          "type": "string",
+          "description": "The harness's version or build."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model's name as its maker gives it."
+        },
+        "weights": {
+          "$ref": "#/$defs/hash",
+          "description": "The model's weights by content, where the claimant holds them."
+        },
+        "brief": {
+          "$ref": "#/$defs/hash",
+          "description": "The instructions as given to the seat's holder, by content."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Whatever else would have to be the same to do it again: effort, seed, tools allowed. Strings and integers.",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "boolean"
+            ]
+          }
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        },
+        "place": {
+          "$ref": "#/$defs/name"
+        },
+        "may": {
+          "description": "What the seat may touch, in terms any sandbox can enforce.",
+          "type": "object",
+          "properties": {
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "commands": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "never": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "knows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reference"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Something that can fill a seat, declared once: its means, where it runs, what it may touch and what it starts out knowing. A claim's `with` is stated from this."
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "has": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Where work is done: a sandbox, a machine, a bench. What it has and how it is made ready, so every run starts the same."
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string",
+          "description": "The name of a secret held elsewhere. A value is never written in a file."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Something the factory may reach: a repository, a store of records, a tracker, an instrument."
+    },
+    "trigger": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "on": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "string"
+                },
+                "source": {
+                  "$ref": "#/$defs/name"
+                },
+                "filter": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "event"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "schedule": {
+                  "type": "string",
+                  "description": "Five-field cron, UTC."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "schedule"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "entry": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "$ref": "#/$defs/name"
+                    },
+                    "use": {
+                      "$ref": "#/$defs/name"
+                    },
+                    "recipe": {
+                      "$ref": "#/$defs/name"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "entry"
+              ],
+              "description": "An entry of this kind appearing on a run record."
+            }
+          ]
+        },
+        "opens": {
+          "type": "object",
+          "properties": {
+            "recipe": {
+              "$ref": "#/$defs/name"
+            },
+            "fill": {
+              "type": "object"
+            },
+            "parent": {
+              "type": "boolean",
+              "description": "The new order names the order whose record fired the trigger as its parent."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "recipe"
+          ]
+        },
+        "brief": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on",
+        "opens"
+      ],
+      "description": "What starts work without a person asking. It opens an order; it never does the work."
+    },
+    "scorer": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "judges": {
+          "type": "object",
+          "properties": {
+            "recipes": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            },
+            "stages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            },
+            "seats": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/name"
+              }
+            },
+            "whole": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/name"
+              },
+              "score": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?$"
+              },
+              "means": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "score",
+              "means"
+            ]
+          }
+        },
+        "passing": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "sample": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Percent of finished runs scored."
+        },
+        "brief": {
+          "type": "string"
+        },
+        "doer": {
+          "$ref": "#/$defs/name"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "labels",
+        "passing"
+      ],
+      "description": "How finished work is graded, by a doer other than the one that made it."
+    },
+    "benchmark": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/name"
+        },
+        "arrangements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/name"
+              },
+              "recipe": {
+                "$ref": "#/$defs/hash"
+              },
+              "seats": {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/name"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/name"
+                },
+                "description": "Which doer fills which seat."
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "task": {
+                "$ref": "#/$defs/name"
+              },
+              "recipe": {
+                "$ref": "#/$defs/name"
+              },
+              "fill": {
+                "type": "object"
+              },
+              "starts_from": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Everything the task starts from, pinned: content ids, or a place and an exact version."
+              },
+              "success": {
+                "type": "string"
+              },
+              "follows": {
+                "$ref": "#/$defs/hash"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "task",
+              "recipe",
+              "success"
+            ]
+          }
+        },
+        "scorers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "arrangements",
+        "tasks"
+      ],
+      "description": "The same tasks from the same starting point under different arrangements, so a change can be tried before it is made."
+    },
+    "factory": {
+      "type": "object",
+      "properties": {
+        "forge-alloy": {
+          "$ref": "#/$defs/version"
+        },
+        "is": {
+          "const": "factory"
+        },
+        "factory": {
+          "$ref": "#/$defs/name"
+        },
+        "description": {
+          "type": "string"
+        },
+        "recipes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "recipe": {
+                "$ref": "#/$defs/name"
+              },
+              "id": {
+                "$ref": "#/$defs/hash"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "recipe"
+            ]
+          }
+        },
+        "sources": {
+          "type": "object",
+          "description": "What may be reached.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "places": {
+          "type": "object",
+          "description": "Where work runs.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/place"
+          }
+        },
+        "doers": {
+          "type": "object",
+          "description": "What can fill seats.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/doer"
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "properties": {
+            "doer": {
+              "$ref": "#/$defs/name"
+            },
+            "scorer": {
+              "$ref": "#/$defs/name"
+            },
+            "place": {
+              "$ref": "#/$defs/name"
+            }
+          },
+          "additionalProperties": false
+        },
+        "triggers": {
+          "type": "object",
+          "description": "What starts work.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/trigger"
+          }
+        },
+        "scorers": {
+          "type": "object",
+          "description": "How work is graded.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/scorer"
+          }
+        },
+        "benchmarks": {
+          "type": "object",
+          "description": "How a change is tried.",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/benchmark"
+          }
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "as": {
+                "$ref": "#/$defs/name"
+              },
+              "id": {
+                "$ref": "#/$defs/hash"
+              },
+              "from": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "as",
+              "id"
+            ]
+          }
+        },
+        "budgets": {
+          "$ref": "#/$defs/budgets"
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "forge-alloy",
+        "is",
+        "factory"
+      ],
+      "description": "Everything a group of doers runs from, in one document under version control."
     }
   }
 }

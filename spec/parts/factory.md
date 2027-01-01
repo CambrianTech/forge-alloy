@@ -1,0 +1,102 @@
+# The factory (proposed)
+
+A recipe says how one kind of work is done. A factory says everything a group of doers runs from:
+which recipes, what can fill their seats, where the work runs, what may be reached, what starts
+work, how it is graded, and how a change is tried before it is made.
+
+It is one document, `"is": "factory"`, kept under version control. A person or an agent changes
+any part of it the same way, by a reviewed change, and the history is the rollback.
+
+```
+factory        the name, and the recipes it runs, pinned by id
+sources        what may be reached; a secret is a name, never a value
+places         where work runs, and how it is made ready so every run starts the same
+doers          what can fill a seat: harness, version, model, weights, place, what it may touch, what it knows
+defaults       the doer, place and scorer used where nothing else is said
+triggers       what starts work without a person asking
+scorers        how finished work is graded
+benchmarks     the same tasks under different arrangements
+imports        parts taken from another factory, pinned by id
+```
+
+A large factory may keep these in separate files. Its identity is the one document with
+everything in it.
+
+## Doers and places
+
+A doer is declared once: its means (the same fields a claim states in `with`), the place it runs
+in, what it may touch, what it must never do, and what it starts out knowing, as references to
+kept knowledge. When a doer claims a seat, its claim states these means. A recipe says what a
+seat needs; the factory says what is there to fill it. Neither names the other, so the same
+recipe runs in a factory of terminal agents, of local models, of people, or of all three.
+
+A place is where the work happens: a sandbox, a machine, a laboratory bench. It says what it has
+and how it is made ready.
+
+## Triggers
+
+A trigger opens an order. It never does the work. Three things can fire one:
+
+| On | Example |
+|---|---|
+| an event from a source | an item labelled ready in a tracker; a delivery arriving |
+| a schedule | every morning; the first of the month |
+| an entry on a run record | a finding against an accepted result opens a new order under the old one |
+
+The third is how a factory reacts to its own work, and how one order leads to another without
+anyone writing that into either recipe.
+
+## Scorers
+
+A scorer grades finished work against a stated rubric: labels, a score for each, and the score
+that passes. It is filled by a doer other than the one that made the work. Its verdict is a
+`reviewed` entry by a measuring seat, so a score is on the record with who gave it and with what.
+A scorer grades; it does not accept. Acceptance stays with a named seat.
+
+## Benchmarks
+
+A benchmark is a set of tasks, each with a pinned starting point and a stated success, run under
+several arrangements. An arrangement says which doer fills which seat, and may name a different
+version of the recipe. Everything else is held the same.
+
+```yaml
+benchmarks:
+  late-orders:
+    arrangements:
+      - {name: first-makes,  seats: {analyst: first,  reviewer: second}}
+      - {name: second-makes, seats: {analyst: second, reviewer: first}}
+      - {name: third-makes,  seats: {analyst: third,  reviewer: first}}
+    tasks:
+      - {task: late-share-15-dec, recipe: question, fill: {...},
+         starts_from: ["sha256:..."], success: "says 87 of 1,204, 7.2%"}
+    scorers: [answered-as-asked]
+    repeats: 3
+```
+
+Running it opens one order for each task, arrangement and repeat. Each leaves a run record. The
+comparison is read from the records: did it reach acceptance, in how many rounds, what was
+returned, what it cost, how it scored. Nothing is run by hand and nothing is compared from notes.
+
+This is how a change to the factory is tried: a new model, another harness, a reworded brief, a
+stage added to a recipe. It is also the conformance test for a harness: one that cannot take the
+tasks to a record that verifies does not implement the format.
+
+## Getting better
+
+An improvement is an order (see knowledge): its inputs are the scores and returned reviews that
+showed the need, its deliverable is a change to this document or to something it names, and its
+acceptance is the benchmark before and after. A factory may trigger that order itself. It may not
+merge the result itself unless a gate in the recipe says a doer may decide.
+
+## How this compares
+
+The Open Factory Spec (MIT) covers the same ground for software: a root file, blueprints with
+stages and gates, workers, runners, automations, skills, scorers and benchmarks. The shape here is
+close on purpose. The differences: nothing here assumes code, a forge or a cloud sandbox; doers
+are not tied to one runtime; and every act lands on a signed record that says who did it and with
+what, so a benchmark is compared from evidence and a result can be traced to what it rested on.
+
+## Not settled
+
+Importing part of another factory and overriding it. Rate limits across doers that share a
+backend. Whether a trigger's filter needs a shared form or stays the source's own.
