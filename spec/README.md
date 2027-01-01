@@ -12,6 +12,14 @@ and must not change a published alloy's hash by one byte.
 The files below are plain: readable and usable with no library. Canonical form, hashing, signing and
 verifying are the library's part and stay optional for a harness that only does the work.
 
+## The test of the core
+
+The core is generic and extensible enough when model forging is expressed on it as a use case and nothing
+else: its thirteen stage kinds, its model-shaped fields and its attestations defined outside the core, on
+the same stage entry, record and proof every other use case gets, with every alloy already published still
+reading and verifying unchanged. A core that needs a special case for forging, or that forging cannot be
+written on, is wrong and gets changed. A report, a code change and a meeting are held to the same test.
+
 Status words used below:
 - **proven**: one implementation runs it today.
 - **open**: wanted, format not settled, nothing runs it.
