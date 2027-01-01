@@ -18,7 +18,10 @@
     },
     {
       "identity": "person",
-      "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU"
+      "key": "_FHNjmIYoaONpH7QAjDwWAgW7RO6MwOsXeuRFUiQgCU",
+      "seats": [
+        "owner"
+      ]
     },
     {
       "identity": "witness",

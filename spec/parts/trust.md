@@ -59,7 +59,9 @@ code hosts and directories can be sources for a trust file; none is required. Wh
 came from, and whether that can be checked, is the verifier's to settle; the core carries bytes
 and ids.
 
-**A check is itself a record.** A `checked` entry names the `head` that was checked, the
+**A check is itself a record.** It is not a core kind, since nothing in the core acts on it: a
+verifier writes it as an open kind of its own (the fixture uses `use: verify`, `kind: checked`).
+It names the `head` that was checked, the
 `trust` file by the hash of its bytes and the result (`holds` or `broken`), signed by whoever checked. It has no special standing: it
 is cited or not, like any entry. Without it, an acceptance that leans on a check rests on a claim
 nobody can quote.

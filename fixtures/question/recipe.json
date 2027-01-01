@@ -40,6 +40,13 @@
       "prefers": {
         "unlike": "analyst"
       }
+    },
+    {
+      "seat": "owner",
+      "does": [
+        "decide"
+      ],
+      "required": true
     }
   ],
   "stages": [
@@ -64,6 +71,9 @@
     {
       "stage": "accept",
       "kind": "gate",
+      "seats": [
+        "owner"
+      ],
       "choices": [
         {
           "choice": "accept",

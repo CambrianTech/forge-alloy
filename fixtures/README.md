@@ -8,7 +8,7 @@
 | `page.txt` | the work handed in |
 | `query.txt` | evidence attached to the submission |
 | `trust.json` | a verifier's trust file for this run |
-| `run.jsonl` | the run record: ten entries, hashed, chained and signed, ending with a witness and a check |
+| `run.jsonl` | the run record: twelve entries, hashed, chained and signed: seats claimed, a question asked and answered, work submitted with evidence, reviewed, chosen at a gate, accepted, witnessed, and a check recorded as an open kind |
 | `vectors.json` | for every document and entry: its canonical form, its id and its signature, with the keys |
 
 An implementation conforms to the proof part when it reproduces every `id` and accepts every

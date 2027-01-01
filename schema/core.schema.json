@@ -34,7 +34,8 @@
         "make",
         "inquire",
         "review",
-        "attack"
+        "attack",
+        "decide"
       ]
     },
     "uses": {
@@ -181,7 +182,8 @@
               "items": {
                 "$ref": "#/$defs/name"
               },
-              "minItems": 1
+              "minItems": 1,
+              "description": "For work: the seats that do it. For a gate: the seats that may choose."
             },
             "to": {
               "$ref": "#/$defs/does"
@@ -412,6 +414,10 @@
         },
         "uses": {
           "$ref": "#/$defs/uses"
+        },
+        "parent": {
+          "$ref": "#/$defs/hash",
+          "description": "The id of the order this one is part of."
         }
       },
       "required": [
@@ -478,21 +484,8 @@
           "description": "The identity that made this entry."
         },
         "kind": {
-          "enum": [
-            "opened",
-            "entered",
-            "left",
-            "submitted",
-            "reviewed",
-            "asked",
-            "answered",
-            "chose",
-            "accepted",
-            "stopped",
-            "witnessed",
-            "vouched",
-            "checked"
-          ]
+          "$ref": "#/$defs/name",
+          "description": "With no `use`, one of the core kinds. With `use`, a kind that use case defines."
         },
         "body": {
           "type": "object"
@@ -523,6 +516,14 @@
             ],
             "additionalProperties": false
           }
+        },
+        "use": {
+          "$ref": "#/$defs/name",
+          "description": "The use case that defines this kind. The core chains and signs the entry and reads nothing in it."
+        },
+        "replaces": {
+          "$ref": "#/$defs/hash",
+          "description": "The id of an earlier entry of the same kind that this one corrects. The earlier one no longer counts."
         }
       },
       "required": [
@@ -566,10 +567,47 @@
         },
         {
           "if": {
+            "not": {
+              "required": [
+                "use"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "opened",
+                  "entered",
+                  "left",
+                  "stopped",
+                  "claimed",
+                  "released",
+                  "submitted",
+                  "reviewed",
+                  "accepted",
+                  "asked",
+                  "answered",
+                  "chose",
+                  "withdrew",
+                  "witnessed",
+                  "vouched"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
             "properties": {
               "kind": {
                 "const": "opened"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -600,6 +638,11 @@
                   "left"
                 ]
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -623,6 +666,11 @@
               "kind": {
                 "const": "submitted"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -637,6 +685,14 @@
                   },
                   "content": {
                     "$ref": "#/$defs/hash"
+                  },
+                  "parts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/hash"
+                    },
+                    "description": "The ids of the submissions this one is made of."
                   }
                 },
                 "required": [
@@ -654,6 +710,11 @@
               "kind": {
                 "const": "reviewed"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -695,6 +756,11 @@
               "kind": {
                 "const": "asked"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -721,6 +787,11 @@
               "kind": {
                 "const": "answered"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -748,6 +819,11 @@
               "kind": {
                 "const": "chose"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -775,6 +851,11 @@
               "kind": {
                 "const": "accepted"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -798,6 +879,11 @@
               "kind": {
                 "const": "stopped"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -825,6 +911,11 @@
               "kind": {
                 "const": "witnessed"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -860,6 +951,11 @@
               "kind": {
                 "const": "vouched"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
@@ -885,32 +981,88 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "checked"
+                "const": "claimed"
               }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
             }
           },
           "then": {
             "properties": {
               "body": {
                 "properties": {
-                  "head": {
-                    "$ref": "#/$defs/hash"
-                  },
-                  "trust": {
-                    "$ref": "#/$defs/hash",
-                    "description": "The content id of the trust file used."
-                  },
-                  "result": {
-                    "enum": [
-                      "holds",
-                      "broken"
-                    ]
+                  "seat": {
+                    "$ref": "#/$defs/name"
                   }
                 },
                 "required": [
-                  "head",
-                  "trust",
-                  "result"
+                  "seat"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "released"
+              }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "seat": {
+                    "$ref": "#/$defs/name"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "seat"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "withdrew"
+              }
+            },
+            "not": {
+              "required": [
+                "use"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "properties": {
+                  "entry": {
+                    "$ref": "#/$defs/hash"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "entry",
+                  "reason"
                 ]
               }
             }
