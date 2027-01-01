@@ -19,6 +19,6 @@ Requirements:
    inputs). Placement across machines is decided from measured state against that need.
 7. Budgets an order carries (tokens, time, cost) are enforced outside the mind doing the work.
 8. Work under measurement says whether the machine was contended when the number was taken (see
-   measurement rules in SPEC.md section 8).
+   [measurement rules](measurement.md)).
 
 Not settled: a portable way to write a need so a laptop and a server read it the same.

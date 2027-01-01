@@ -1,11 +1,11 @@
 # The core formats
 
-Three documents, one schema: [`schema/core.schema.json`](../schema/core.schema.json). A worked
+Four documents, one schema: [`schema/core.schema.json`](../schema/core.schema.json). A worked
 example with proof vectors is in [`fixtures/question/`](../fixtures/question).
 
 ## Rules for every document
 
-- It says what it is: `"forge-alloy": "1"` and `"is": "recipe" | "order" | "entry"`.
+- It says what it is: `"forge-alloy": "1"` and `"is": "recipe" | "order" | "entry" | "trust"`.
 - It may be written as JSON or YAML. Its identity is always taken over the JSON form.
 - **Identity.** `id` is `sha256:` and the hex SHA-256 of the document in canonical form (RFC 8785).
 - **Numbers** in core fields are integers. Money is a decimal string with a currency.
@@ -46,8 +46,24 @@ A file of entries, one per line, append-only. Each entry has `run`, `seq`, `prev
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
 | `accepted` | `submission` | a named identity accepted that exact submission |
 | `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
+| `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
+| `vouched` | `identity`, `key` | the signer vouches that this key is this identity's |
+| `checked` | `head`, `trust`, `result` | a verifier checked the run up to `head` against a trust file, and it `holds` or is `broken` |
 
 A review or an acceptance names one submission by id. It never counts for a later one.
+
+Any entry may carry `evidence`: a list of `kind` and `content` id, for how the work was done. The
+core carries it and never reads it. What a kind means is the use case's to say.
+
+Every entry signs `prev`, so a later entry by a different identity is a co-signature of the head it
+saw. `witnessed` is for a witness with no other part in the run, or for publishing the head outside.
+
+## Trust file
+
+Brought by whoever checks a run, never part of it. `accepts` lists which key is taken for which
+identity, optionally only for some `seats`, only between `from` and `until`, or `revoked`.
+`vouchers` lists the identities whose `vouched` entries the verifier will accept. The core is not a
+registry: where a verifier gets this file is its own business.
 
 ## Proof
 

@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@2e5f9261e566672b",
-  "attestedAt": "2027-01-01T19:48:16.914756+00:00",
-  "totalCommits": 143,
+  "chainHash": "d851329408d4080c9f1f512f3da3bf72a1ab9c084766067d15e2991325c25a38",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@d851329408d4080c",
+  "attestedAt": "2027-01-01T19:53:01.063863+00:00",
+  "totalCommits": 149,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
+    "alloyHash": "d851329408d4080c9f1f512f3da3bf72a1ab9c084766067d15e2991325c25a38",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853",
-      "commit": "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1"
+      "sourceHash": "d851329408d4080c9f1f512f3da3bf72a1ab9c084766067d15e2991325c25a38",
+      "commit": "9ad272676cebcbfa092a862dde28273acb03acdf"
     }
   },
   "stages": [
@@ -1736,6 +1736,18 @@
       "chain_hash": "613acb2e6ea4b9806f447d1acf7bd575ffe331b62979626745727c9cb20b5843"
     },
     {
+      "commit": "ce874196ec776e4ab232d8cbba4ef73a83adc767",
+      "tree": "1737a38f11a1e0c9971f48a9a59a6d011bb0045e",
+      "parents": [
+        "7ec95fe4247aa6313c99fea8343109c02cb13013"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:47:36-06:00",
+      "message": "Schema and vectors for witness, evidence, vouch, check and the trust file",
+      "chain_hash": "d8019ad18ba432c8e3a6a836a2a9aa7168b78c1e915c74ff265011f1036a9f94"
+    },
+    {
       "commit": "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1",
       "tree": "c69ef54c9356f7a514c7464310f258e0e974e4da",
       "parents": [
@@ -1746,7 +1758,69 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T13:48:03-06:00",
       "message": "Merge pull request #25 from CambrianTech/core/attestation",
-      "chain_hash": "2e5f9261e566672b4e2e3c35b9f645e806e61d2e7239a3904aef9f06f5ed2853"
+      "chain_hash": "47874172a7d3ce55ca17ec7f387ae646614baca7d86e0eac1108459d5cf00682"
+    },
+    {
+      "commit": "cf57a4f69f4271a6c7509ec2c871b75892f842bb",
+      "tree": "41883689e25d1780a5be5cdee85d2eceb53099c9",
+      "parents": [
+        "ce874196ec776e4ab232d8cbba4ef73a83adc767",
+        "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:48:13-06:00",
+      "message": "Merge remote-tracking branch 'origin/main' into core/attestation-shapes",
+      "chain_hash": "a744e1ba740b23ed8b350182d59be63c56f27f56b6d8dfe9be34e134bc2862a6"
+    },
+    {
+      "commit": "21e6f2f42e0159a62e30e08124a6f288c2aaf313",
+      "tree": "2c548635c3bdcb4b8847ae8853d91c4ce4da8a8d",
+      "parents": [
+        "cf57a4f69f4271a6c7509ec2c871b75892f842bb"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:48:13-06:00",
+      "message": "trust: the proposed shapes are now in the schema and the fixture",
+      "chain_hash": "191ed27335c7f967437c300443dd573a976b8aa5550c1d8d5fa7b92c20a1c78e"
+    },
+    {
+      "commit": "b5a740ff6ff39494fee585e5de59ce65d7e903d6",
+      "tree": "bdb5ab9e22535c236bc036fc4756c39875b7794b",
+      "parents": [
+        "338ee25b50d496d6c5de97b6de9eee08dc5e4ad1"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T19:48:17Z",
+      "message": "attestation: chain updated for 338ee25",
+      "chain_hash": "b4df6551588e8e11aeb67d921317728d242c233ee50ffa3f4a381c5edd041f79"
+    },
+    {
+      "commit": "a1f94031f40a84fef858a0c1cd851186067592b8",
+      "tree": "fa6b00f4fb57e119520c67f1cf04486478b63561",
+      "parents": [
+        "21e6f2f42e0159a62e30e08124a6f288c2aaf313"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T13:48:28-06:00",
+      "message": "trust: rejoin a broken line",
+      "chain_hash": "a9c2274aeca39dfec02f4b36c6ff22433cde8d8146ec78d1fc7f013eb890746f"
+    },
+    {
+      "commit": "9ad272676cebcbfa092a862dde28273acb03acdf",
+      "tree": "5efe5450d52f5b229defa8bf412a352c2cc9ec4d",
+      "parents": [
+        "b5a740ff6ff39494fee585e5de59ce65d7e903d6",
+        "a1f94031f40a84fef858a0c1cd851186067592b8"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T13:52:46-06:00",
+      "message": "Merge pull request #26 from CambrianTech/core/attestation-shapes",
+      "chain_hash": "d851329408d4080c9f1f512f3da3bf72a1ab9c084766067d15e2991325c25a38"
     }
   ]
 }
