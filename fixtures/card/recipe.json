@@ -1,0 +1,102 @@
+{
+  "forge-alloy": "1",
+  "is": "recipe",
+  "recipe": "card",
+  "title": "{title}",
+  "objective": {
+    "card": "{title}",
+    "audience": "everyone who builds on the shared branch",
+    "purpose": "land one change on the shared branch that does what the card says",
+    "deliverables": "a change merged at an exact commit",
+    "acceptance": "the submission names one exact commit; a review by an identity other than the author passed that commit; every check on that commit is green; the merge is of that commit and no other"
+  },
+  "team": [
+    {
+      "seat": "author",
+      "does": [
+        "make"
+      ],
+      "may": {
+        "paths": [
+          "the author's own worktree"
+        ]
+      },
+      "never": [
+        "merge their own submission",
+        "review their own submission"
+      ]
+    },
+    {
+      "seat": "reviewer",
+      "does": [
+        "review"
+      ],
+      "required": true,
+      "prefers": {
+        "unlike": "author"
+      },
+      "never": [
+        "review a commit other than the one submitted"
+      ]
+    },
+    {
+      "seat": "merger",
+      "does": [
+        "decide"
+      ],
+      "required": true
+    }
+  ],
+  "stages": [
+    {
+      "stage": "work",
+      "kind": "work",
+      "seats": [
+        "author"
+      ],
+      "next": "to review when a commit is submitted; back here when it is returned"
+    },
+    {
+      "stage": "checks",
+      "kind": "step",
+      "use": "card",
+      "params": {
+        "on": "the submitted commit"
+      }
+    },
+    {
+      "stage": "review",
+      "kind": "work",
+      "seats": [
+        "reviewer"
+      ],
+      "rounds": 5
+    },
+    {
+      "stage": "merge",
+      "kind": "gate",
+      "seats": [
+        "merger"
+      ],
+      "choices": [
+        {
+          "choice": "merge",
+          "means": "the reviewed commit goes onto the shared branch"
+        },
+        {
+          "choice": "hold",
+          "means": "it waits, with a reason"
+        },
+        {
+          "choice": "close",
+          "means": "the card is closed unmerged"
+        }
+      ]
+    }
+  ],
+  "uses": {
+    "card": {
+      "lease": "a claim lapses after a stated time with no word from its holder"
+    }
+  }
+}
