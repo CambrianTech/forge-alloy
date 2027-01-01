@@ -18,37 +18,66 @@ example with proof vectors is in [`fixtures/question/`](../fixtures/question).
 A kind of work. `objective` (what is wanted and what counts as done, never how), `team` (seats),
 `stages`, and optionally `references` and `budgets`.
 
-- A **seat** has `does` (any of `make`, `inquire`, `review`, `attack`), and may have a `brief`,
+- A **seat** has `does` (any of `make`, `inquire`, `review`, `attack`, `decide`), and may have a `brief`,
   `required`, `most`, `prefers`, what it `may` touch (paths, sources, commands) and what it may
   `never` do. `never` is a lock: the harness or a hook enforces it, not the brief.
 - A **stage** is a name, or an entry with a `kind`: `step` (fixed, no mind), `work` (done by
-  `seats`) or `gate` (someone chooses among `choices`). `rounds` caps how often work may be sent
+  `seats`) or `gate` (someone chooses among `choices`; its `seats` are who may choose). `rounds` caps how often work may be sent
   back. `when` and `next` say in plain language when the stage applies and where work goes next.
 
 ## Order
 
 One request. Names a `recipe`, may pin it by `recipe_id`, and gives `fill` for its blanks, the
-`reader` and `budgets`.
+`reader` and `budgets`. An order that is part of a larger one names its `parent` by id: a chapter
+of a book, a sub-task of a ticket, one line of a staged rollout.
 
 ## Run record
 
 A file of entries, one per line, append-only. Each entry has `run`, `seq`, `prev`, `at` (UTC),
 `by`, `kind` and `body`.
 
+### Core kinds
+
+A kind is core only if a generic verifier or a generic harness must act differently because of
+it. These are all of them.
+
 | kind | body | meaning |
 |---|---|---|
 | `opened` | `order`, `recipe` | the run began, on these exact documents |
 | `entered`, `left` | `stage` | a stage began or ended |
-| `submitted` | `seat`, `stage`, `content` | work was handed in, named by the hash of its bytes |
+| `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
+| `claimed`, `released` | `seat` | an identity took a seat, or gave it up |
+| `submitted` | `seat`, `stage`, `content`, `parts` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of |
 | `reviewed` | `seat`, `submission`, `outcome`, `findings` | a review of that exact `submitted` entry |
+| `accepted` | `submission` | a named identity accepted that exact submission |
 | `asked` | `question`, `to` | a question was put |
 | `answered` | `ask`, `answer` | the answer to that exact `asked` entry |
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
-| `accepted` | `submission` | a named identity accepted that exact submission |
-| `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
+| `withdrew` | `entry`, `reason` | an earlier entry is taken back, by the identity that made it or one the recipe lets decide |
 | `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
 | `vouched` | `identity`, `key` | the signer vouches that this key is this identity's |
-| `checked` | `head`, `trust`, `result` | a verifier checked the run up to `head` against a trust file, and it `holds` or is `broken` |
+
+### Open kinds
+
+Any other kind belongs to a use case. The entry names it in `use`, beside a plain `kind`, exactly
+as a stage does. The core chains and signs it like any entry and reads nothing in it. An entry
+with no `use` and a kind not in the table is an error.
+
+**An open kind can never change what a core kind means.** A use case cannot revoke an acceptance,
+replace a submission or stand in for a review through a kind of its own. Otherwise a verifier that
+skips kinds it does not know would reach a different verdict from one that knows them.
+
+Adding a core kind is a new version of the format, because an older reader refuses a core kind it
+does not know. Open kinds never need one. That is the reason the core list is short.
+
+### Corrections
+
+Nothing in the record ever changes. A correction is a new entry of the same kind that names what
+it `replaces`. A verifier has one rule: an entry that has been withdrawn or replaced no longer
+counts, and a review or acceptance bound to it goes with it, since each names one exact id.
+
+Time passing is not an entry. Nobody signs it. A verifier works out that something expired from
+`at` and the stated limit.
 
 A review or an acceptance names one submission by id. It never counts for a later one.
 
