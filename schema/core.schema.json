@@ -712,7 +712,7 @@
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                      "$ref": "#/$defs/hash"
+                      "$ref": "#/$defs/cited"
                     },
                     "description": "The ids of the submissions this one is made of."
                   },
@@ -720,7 +720,7 @@
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                      "$ref": "#/$defs/hash"
+                      "$ref": "#/$defs/cited"
                     },
                     "description": "What this work rested on: content ids, or ids of earlier entries in this or another record. Read by the core: when an input is withdrawn or replaced, what rested on it no longer counts."
                   }
@@ -1177,6 +1177,55 @@
         "accepts"
       ],
       "additionalProperties": false
+    },
+    "amount": {
+      "type": "object",
+      "description": "A measured quantity. Decimal strings, never floats.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "cited": {
+      "description": "An id this work depends on. Either the bare id, or the id with a relation word and an amount. The core reads only the id; the word and the amount mean what the use case says.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hash"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/hash"
+            },
+            "as": {
+              "type": "string",
+              "description": "A relation word: made-of, split-from, sample-of, variant-of, or whatever the use case defines."
+            },
+            "amount": {
+              "$ref": "#/$defs/amount"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   }
 }

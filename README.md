@@ -168,7 +168,6 @@ compatibility readers, no aliases, no second shape kept alive.
 | Marking a run as a rehearsal; a period in force; a series of runs; orders within orders | in the schema |
 | Private work: a seat's own recipes and records, hidden, tied to the result by an id that commits to all of it | in the formats; needs no field of its own |
 | [Physical things](spec/parts/object.md): named by the id of the entry that describes them, carried on a tag or QR code | proposed |
-| Amounts and relation words on parts and inputs (made of, split from, sample of, variant of) | open |
 | Acting for another identity; a gate that opens only after a stated time | open |
 | Showing part of a record while it still verifies | unsolved |
 | `rust/`, `python/`, `typescript/`, `examples/`, `verify/` | the earlier model-forging form, being moved out to that use case and deleted here. The schema and docs they were written against are at commit [`2372387`](https://github.com/CambrianTech/forge-alloy/tree/2372387) |

@@ -42,10 +42,14 @@ One request. Names a `recipe`, may pin it by `recipe_id`, and gives `fill` for i
 An order that is part of a larger one names its `parent` by id: a chapter of a book, a sub-task of
 a ticket, one line of a staged rollout, one stage of a job done by another team.
 
-- Each order has its own run record, with its own keeper. A record is one line; work done in
-  parallel, or by people who cannot reach the same record, is separate records.
-- The parent takes in a child's result by citing it: a submission in the parent names the child's
-  `accepted` entry in `parts` or `inputs`.
+- Each order has its own run record. A record is one line and has one keeper at a time. The
+  keeper is an identity, and handing the keeping to another is itself an entry. An entry never
+  names more than one `prev`.
+- Work done in parallel, or by people who cannot reach the same record, is separate records.
+- The parent takes in a child's result by citing an id from the child's record in `parts` or
+  `inputs`: its `accepted` entry, or its last entry. That fixes exactly what the child had said at
+  that point.
+- A child may keep growing after it is cited. The parent vouches only for the id it named.
 - A verifier follows those ids into the child's record and checks it the same way. A parent that
   cites a child result which was withdrawn, replaced or never accepted is reported.
 - Reopening finished work is a new order whose parent is the old one. The old record is never
@@ -127,7 +131,11 @@ counts, and a review or acceptance bound to it goes with it, since each names on
 ### What a result rested on
 
 `inputs` is read by the core, unlike `evidence`. It lists what the work rested on: content ids, or
-ids of entries in this or another record. When an input is withdrawn or replaced, everything that
+ids of entries in this or another record. The core reads two relations only, because a verifier
+acts on them: `replaces` (the old one stops counting) and `parts` or `inputs` (this depends on
+those). Each cited id may also carry a relation word in `as` and an `amount`; those mean what the
+use case says and the core does not read them. An amount is a decimal string with a unit and,
+where it is a measurement, an uncertainty. Two readings that disagree both stay on the record. When an input is withdrawn or replaced, everything that
 names it no longer counts either, and so on down. This is how one wrong measurement is traced to
 every result built on it.
 
