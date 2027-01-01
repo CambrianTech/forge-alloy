@@ -290,6 +290,14 @@
             "handle": {
               "type": "string",
               "description": "A scoped handle to an example. The example itself is never embedded."
+            },
+            "id": {
+              "$ref": "#/$defs/hash",
+              "description": "Something kept from earlier work, named by the entry that accepted it or by its content: a skill, a lesson, a method, weights."
+            },
+            "kind": {
+              "type": "string",
+              "description": "What it is, in the use case's words: skill, lesson, method, weights, example."
             }
           },
           "required": [
