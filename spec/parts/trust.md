@@ -1,7 +1,7 @@
 # Trust (open)
 
-What a verified signature does and does not prove. Carried over from the project's earlier
-attestation design, with the use-case detail removed. No format here is settled.
+What a verified signature does and does not prove. Anything about models, datasets, enclaves or tiers of
+trust belongs to the use case that needs it, never here. No format here is settled.
 
 ## A signature alone proves little
 
@@ -14,15 +14,66 @@ So checking a run has two halves:
    do this with the files alone.
 2. **The keys are whose they claim to be.** This needs a source of keys outside the run record.
 
-## Levels
+## What is already attestation
 
-| Level | What it shows | What it does not |
+A review, an answer, a choice at a gate and an acceptance are each a signed claim by one identity
+about one exact id. That is attestation, and it is the run record. Nothing below is a second
+mechanism: every addition is an entry in the same record, signed and chained like the rest.
+
+## What a signed chain cannot show, and what is added for each (proposed)
+
+Three additions, none yet in the schema. Each becomes settled when a fixture and two
+implementations reproduce it.
+
+**1. That this is the only chain.** Whoever holds the keys can write the whole record again and
+sign it. So another identity says what it saw:
+
+- Inside a record, witnessing is already free. Every entry signs `prev`, so a later entry by a
+  different identity is a cosignature of the head it saw: a reviewer's entry witnesses everything
+  before it. Rewriting history then needs the key of every later signer, and a verifier can say how
+  many distinct identities have signed over a given entry.
+- A `witnessed` entry is therefore for a witness with no other part in the run, or for publishing
+  the head outside. It names the `head` (the id of the last entry the witness read) and `how`:
+  `cosigned`, when the witness is itself an identity with a key and this entry is its signature
+  over that head; or `published`, when the head id was put somewhere the keeper does not control,
+  with `where` naming it.
+- The two carry different weight and the entry says which it is. A cosignature fixes that the
+  witness saw this head by this time. A publication is chosen by the keeper, who may publish late
+  or not at all.
+- A verifier checks the witness's signature, the signature on the head it names, and that the
+  head is an entry of this chain. Two valid signatures with no binding between them show nothing.
+
+**2. That the work was done the way the record says.** Inputs and outputs are named by the hash
+of their bytes; a `submitted` entry already does this for what was handed in, and what was read
+should be named the same way. That shows what went in and what came out. It does not show that
+the stated model, code or machine produced it: that stays the doer's claim unless a device says
+so. For that, any entry may carry `evidence`: a list of attachments, each a `kind` chosen by the
+use case or platform and the `content` hash of its bytes. The core carries them and never reads
+them. A verifier states which it had: content pinned, or content pinned and device evidence it
+accepted.
+
+**3. Whose key it is.** The core is not a registry. The verifier brings a **trust file**: for each
+identity or seat, the keys it accepts and from when; and which identities it lets vouch for
+others. A vouch is an entry like any other (`vouched`: the identity, its key, by whom). Rooms,
+code hosts and directories can be sources for a trust file; none is required. Where a trust file
+came from, and whether that can be checked, is the verifier's to settle; the core carries bytes
+and ids.
+
+**A check is itself a record.** A `checked` entry names the `head` that was checked, the
+`trust` file by the hash of its bytes and the result (`holds` or `broken`), signed by whoever checked. It has no special standing: it
+is cited or not, like any entry. Without it, an acceptance that leans on a check rests on a claim
+nobody can quote.
+
+## What a verifier can say
+
+| It had | It can say | It cannot say |
 |---|---|---|
-| **self-attested** | Nothing was changed by accident, and who claims to have done what. | A dishonest signer. It can sign anything. |
-| **verified** | A third party vouches for the signer. | Anything, unless you trust that third party. |
-| **hardware-bound** | The key is held by hardware and the work ran where it says. | What the hardware itself cannot see. |
+| the files alone | the record was not altered since it was signed | who signed, or that no other record exists |
+| and a trust file | which identities signed | that the signer told the truth |
+| and a witness it trusts | this head existed by then, as seen by someone else | what happened before the first witness |
+| and device evidence it accepts | the work ran where the evidence says | what the device cannot see |
 
-A record states its level. It is never assumed.
+A record never states its own level. A verifier states what it had.
 
 ## Keys over time
 
@@ -46,4 +97,5 @@ for that.
 
 ## Not settled
 
-Where keys are published, who may register one, and how an identity part binds a name to a key.
+The exact fields of `witnessed`, `vouched`, `checked`, `evidence` and the trust file; whether a
+witness may sit outside the run as its own record; how a nonce from the verifier is carried.
