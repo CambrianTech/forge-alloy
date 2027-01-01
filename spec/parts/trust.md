@@ -22,8 +22,8 @@ mechanism: every addition is an entry in the same record, signed and chained lik
 
 ## What a signed chain cannot show, and what is added for each (proposed)
 
-Three additions, none yet in the schema. Each becomes settled when a fixture and two
-implementations reproduce it.
+Three additions. Their shapes are in the schema and in [the fixture](../../fixtures/question);
+one implementation has produced them. Each becomes settled when a second reproduces it.
 
 **1. That this is the only chain.** Whoever holds the keys can write the whole record again and
 sign it. So another identity says what it saw:
@@ -97,5 +97,5 @@ for that.
 
 ## Not settled
 
-The exact fields of `witnessed`, `vouched`, `checked`, `evidence` and the trust file; whether a
+Whether a
 witness may sit outside the run as its own record; how a nonce from the verifier is carried.
