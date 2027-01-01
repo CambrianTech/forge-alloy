@@ -28,7 +28,12 @@ implementations reproduce it.
 **1. That this is the only chain.** Whoever holds the keys can write the whole record again and
 sign it. So another identity says what it saw:
 
-- A `witnessed` entry names the `head` (the id of the last entry the witness read) and `how`:
+- Inside a record, witnessing is already free. Every entry signs `prev`, so a later entry by a
+  different identity is a cosignature of the head it saw: a reviewer's entry witnesses everything
+  before it. Rewriting history then needs the key of every later signer, and a verifier can say how
+  many distinct identities have signed over a given entry.
+- A `witnessed` entry is therefore for a witness with no other part in the run, or for publishing
+  the head outside. It names the `head` (the id of the last entry the witness read) and `how`:
   `cosigned`, when the witness is itself an identity with a key and this entry is its signature
   over that head; or `published`, when the head id was put somewhere the keeper does not control,
   with `where` naming it.
@@ -54,8 +59,8 @@ code hosts and directories can be sources for a trust file; none is required. Wh
 came from, and whether that can be checked, is the verifier's to settle; the core carries bytes
 and ids.
 
-**A check is itself a record.** A `verified` entry names the `head` that was checked and the
-`trust` file by the hash of its bytes, signed by whoever checked. It has no special standing: it
+**A check is itself a record.** A `checked` entry names the `head` that was checked, the
+`trust` file by the hash of its bytes and the result (`holds` or `broken`), signed by whoever checked. It has no special standing: it
 is cited or not, like any entry. Without it, an acceptance that leans on a check rests on a claim
 nobody can quote.
 
@@ -92,5 +97,5 @@ for that.
 
 ## Not settled
 
-The exact fields of `witnessed`, `vouched`, `verified`, `evidence` and the trust file; whether a
+The exact fields of `witnessed`, `vouched`, `checked`, `evidence` and the trust file; whether a
 witness may sit outside the run as its own record; how a nonce from the verifier is carried.
