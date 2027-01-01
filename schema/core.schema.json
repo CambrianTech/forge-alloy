@@ -1034,6 +1034,9 @@
                 "properties": {
                   "seat": {
                     "$ref": "#/$defs/name"
+                  },
+                  "with": {
+                    "$ref": "#/$defs/means"
                   }
                 },
                 "required": [
@@ -1226,6 +1229,51 @@
           "additionalProperties": false
         }
       ]
+    },
+    "means": {
+      "type": "object",
+      "description": "What an identity is doing the work with, stated when it claims a seat. Everything here is the claimant's own statement. A person working by hand states none or says so in 'kind'.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "person, agent, machine, instrument, or the use case's own word."
+        },
+        "harness": {
+          "type": "string",
+          "description": "The program that runs the work: its name."
+        },
+        "version": {
+          "type": "string",
+          "description": "The harness's version or build."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model's name as its maker gives it."
+        },
+        "weights": {
+          "$ref": "#/$defs/hash",
+          "description": "The model's weights by content, where the claimant holds them."
+        },
+        "brief": {
+          "$ref": "#/$defs/hash",
+          "description": "The instructions as given to the seat's holder, by content."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Whatever else would have to be the same to do it again: effort, seed, tools allowed. Strings and integers.",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer",
+              "boolean"
+            ]
+          }
+        },
+        "uses": {
+          "$ref": "#/$defs/uses"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
