@@ -208,3 +208,32 @@ around one runtime:
   and marked as such.
 
 A person needs the same, plus a readable view of the run record.
+
+## 12. Cases the spec must hold
+
+1. **A report and question system.** Orders with a deliverable, checked against records.
+2. **Persistent minds in rooms.** Identity, memory, media, resources.
+3. **A ticket-driven coding pipeline.** One command per ticket, a crew of single-job helpers,
+   approval cards, a draft change at the end.
+4. **Model forging.** The use case this project began with, held to the test of the core above.
+
+A case is written on the core and never in it. If a case needs a special rule in the core, the
+core is wrong. If a case can only be read with a library or a running service, the core is too
+heavy.
+
+What the third case needs that sections 3 to 7 do not yet say:
+- **Gates with choices.** A gate offers named options (approve the smallest reading, a bigger
+  one, change, stop), not only pass or fail, and records which was taken.
+- **Loops with round limits.** A stage may send work back (break to code, review to code), with
+  a stated most number of rounds, enforced outside the mind.
+- **Locks enforced outside the mind.** What a seat may never do is enforced by the harness or a
+  hook, never by the brief alone. The spec states the lock; the adapter enforces it.
+- **A workspace per order.** A separate copy of what is being changed, named in the run record.
+- **Parallel seats on separate parts.** The same seat filled several times, each on its own slice.
+- **Team sized to the order.** Stages and seats that apply only above a stated size.
+- **Questions and decisions as records.** Each ask, its options and the answer, with who answered.
+- **A trigger from a board.** A ticket is an order; the board is a source and an output.
+- **Checks on outward text.** What is published under a person's name passes stated rules.
+- **Time accounting.** Working, waiting on a person, waiting on a build, per run.
+- **Lessons from review.** What a reviewer changed becomes a rule for the next run, and is left
+  out when a past run is replayed.
