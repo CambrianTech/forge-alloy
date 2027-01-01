@@ -833,7 +833,7 @@ async function showChain(text, expectedHash) {
       const tlDef = TRUST_DEFS.trustLevel[i.trustLevel];
       const tlBadge = i.trustLevel === 'enclave' ? 'high' : i.trustLevel === 'verified' ? 'medium' : 'low';
       nodeRaw(chainEl, 'trust', 'Trust Level',
-        '<a href="' + ghBase + 'forge-alloy/blob/main/docs/ATTESTATION.md" target="_blank" style="color:#ffaa00">' + i.trustLevel + '</a>' +
+        '<a href="' + ghBase + 'forge-alloy/blob/2372387/docs/ATTESTATION.md" target="_blank" style="color:#ffaa00">' + i.trustLevel + '</a>' +
         trustBadgeHtml(tlBadge) +
         trustAnalysisHtml(tlDef));
     }
