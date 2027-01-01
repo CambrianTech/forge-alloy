@@ -6,6 +6,7 @@
 |---|---|
 | `recipe.json`, `order.json` | the documents |
 | `page.txt` | the work handed in |
+| `records.csv` | what the submission rested on, named in its `inputs` |
 | `query.txt` | evidence attached to the submission |
 | `trust.json` | a verifier's trust file for this run |
 | `run.jsonl` | the run record: thirteen entries, hashed, chained and signed: seats claimed, a question asked and answered, work submitted with evidence, reviewed, chosen at a gate, accepted, witnessed, and a check recorded as an open kind |

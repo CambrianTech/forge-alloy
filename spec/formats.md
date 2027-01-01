@@ -28,8 +28,60 @@ A kind of work. `objective` (what is wanted and what counts as done, never how),
 ## Order
 
 One request. Names a `recipe`, may pin it by `recipe_id`, and gives `fill` for its blanks, the
-`reader` and `budgets`. An order that is part of a larger one names its `parent` by id: a chapter
-of a book, a sub-task of a ticket, one line of a staged rollout.
+`reader` and `budgets`. Three more fields, each there because a verifier acts on it:
+
+- `rehearsal`: true for a simulation, a dry run or a drill. It is in the order, so it is fixed by
+  the `opened` entry and cannot be added or dropped later. A rehearsal's results are never read as
+  measured ones.
+- `in_force`: the period in which the result applies. A verifier reports a result used outside it.
+- `follows`: the id of the order before this one in a series. A verifier reports an order that
+  follows one it cannot find.
+
+## Orders within orders
+
+An order that is part of a larger one names its `parent` by id: a chapter of a book, a sub-task of
+a ticket, one line of a staged rollout, one stage of a job done by another team.
+
+- Each order has its own run record. A record is one line and has one keeper at a time. The
+  keeper is an identity, and handing the keeping to another is itself an entry. An entry never
+  names more than one `prev`.
+- Work done in parallel, or by people who cannot reach the same record, is separate records.
+- The parent takes in a child's result by citing an id from the child's record in `parts` or
+  `inputs`: its `accepted` entry, or its last entry. That fixes exactly what the child had said at
+  that point.
+- A child may keep growing after it is cited. The parent vouches only for the id it named.
+- A verifier follows those ids into the child's record and checks it the same way. A parent that
+  cites a child result which was withdrawn, replaced or never accepted is reported.
+- Reopening finished work is a new order whose parent is the old one. The old record is never
+  changed.
+
+## Private work
+
+Whoever fills a seat may do the work however they choose, with recipes, orders and records of
+their own, at any depth, and keep all of it to themselves. Nothing about it is declared in the
+order they were given, and the recipe above does not know it exists.
+
+It is still tied to the work, by ids alone:
+
+- The private order names the order it serves as its `parent`. That is inside the private record,
+  so it is hidden with it, but it fixes which work the record belonged to.
+- What is handed in above names the private record's `accepted` entry, or its last entry, in
+  `inputs` or `parts`. An id gives nothing away and commits to everything: each entry names the
+  one before it, so one id fixes the whole private record as it stood.
+- Later the holder may show the private record to someone: an auditor, a customer, a court. That
+  reader recomputes the ids and finds the one that was cited. The holder cannot show a different
+  record, or a changed one, and have it match.
+
+A verifier without the private record says so: this result rests on an id that was named and not
+shown. Whether that is acceptable is for whoever relies on the result, not for the format. A
+verifier never treats an id it cannot open as checked.
+
+One caution. An id hides a record, which carries times and signatures nobody could guess. It does
+not hide a small document someone could guess and hash, such as a yes or a no. Content like that
+is kept private by naming a record that contains it, not the content itself.
+
+This hides whole records. Showing part of one record while the rest stays hidden is a different
+problem and is not solved here.
 
 ## Run record
 
@@ -47,15 +99,15 @@ it. These are all of them.
 | `entered`, `left` | `stage` | a stage began or ended |
 | `stopped` | `reason`, `resumable` | the run stopped, and whether another invocation may continue it |
 | `claimed`, `released` | `seat` | an identity took a seat, or gave it up. A seat is claimed before anything is done in it: making, reviewing and deciding alike |
-| `submitted` | `seat`, `stage`, `content`, `parts` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of |
+| `submitted` | `seat`, `stage`, `content`, `parts`, `inputs` | work was handed in, named by the hash of its bytes; `parts` names the submissions a whole is made of; `inputs` names what it rested on |
 | `reviewed` | `seat`, `submission`, `outcome`, `findings` | a review of that exact `submitted` entry |
-| `accepted` | `submission` | a named identity accepted that exact submission |
+| `accepted` | `submission`, `reason` | a named identity accepted that exact submission |
 | `asked` | `question`, `to` | a question was put |
 | `answered` | `ask`, `answer` | the answer to that exact `asked` entry |
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
 | `withdrew` | `entry`, `reason` | an earlier entry is taken back, by the identity that made it or one the recipe lets decide |
 | `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
-| `vouched` | `identity`, `key` | the signer vouches that this key is this identity's |
+| `vouched` | `identity`, `key`, `for` | the signer vouches that this key is this identity's, and optionally for what: a qualification, a seat it may hold |
 
 ### Open kinds
 
@@ -75,6 +127,28 @@ does not know. Open kinds never need one. That is the reason the core list is sh
 Nothing in the record ever changes. A correction is a new entry of the same kind that names what
 it `replaces`. A verifier has one rule: an entry that has been withdrawn or replaced no longer
 counts, and a review or acceptance bound to it goes with it, since each names one exact id.
+
+### What a result rested on
+
+`inputs` is read by the core, unlike `evidence`. It lists what the work rested on: content ids, or
+ids of entries in this or another record. The core reads two relations only, because a verifier
+acts on them: `replaces` (the old one stops counting) and `parts` or `inputs` (this depends on
+those). Each cited id may also carry a relation word in `as` and an `amount`; those mean what the
+use case says and the core does not read them. An amount is a decimal string with a unit and,
+where it is a measurement, an uncertainty. Two readings that disagree both stay on the record.
+
+When an input is withdrawn or replaced, a verifier reports every entry that rests on it, at any
+depth, and names the path. It does not decide for the reader: a replaced input is often a
+correction that changes nothing further down, and a verifier cannot know. Whether a result that
+rests on it still counts is the call of whoever relies on that result, made with the report in
+hand. Direct bindings are different: a review or acceptance of a withdrawn submission goes with
+it, because each names that one exact id. This is how one wrong measurement is traced to every
+result built on it.
+
+### Accepting over a return
+
+A submission whose latest review returned it may still be accepted, by whoever may decide. The
+acceptance must then carry a `reason`, and a verifier reports it as accepted over a return.
 
 Time passing is not an entry. Nobody signs it. A verifier works out that something expired from
 `at` and the stated limit.

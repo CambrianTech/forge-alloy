@@ -418,6 +418,28 @@
         "parent": {
           "$ref": "#/$defs/hash",
           "description": "The id of the order this one is part of."
+        },
+        "rehearsal": {
+          "type": "boolean",
+          "description": "True when the run is a rehearsal: a simulation, a dry run, a drill. Its results are never read as measured ones."
+        },
+        "in_force": {
+          "type": "object",
+          "description": "The period in which the result applies. A verifier reports a result used outside it.",
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/time"
+            },
+            "until": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1
+        },
+        "follows": {
+          "$ref": "#/$defs/hash",
+          "description": "The id of the order before this one in a series. A verifier reports an order that follows one it cannot find."
         }
       },
       "required": [
@@ -690,9 +712,17 @@
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                      "$ref": "#/$defs/hash"
+                      "$ref": "#/$defs/cited"
                     },
                     "description": "The ids of the submissions this one is made of."
+                  },
+                  "inputs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/cited"
+                    },
+                    "description": "What this work rested on: content ids, or ids of earlier entries in this or another record. Read by the core: when an input is withdrawn or replaced, what rested on it no longer counts."
                   }
                 },
                 "required": [
@@ -864,6 +894,10 @@
                 "properties": {
                   "submission": {
                     "$ref": "#/$defs/hash"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Required in the text of the spec when the latest review of the submission returned it."
                   }
                 },
                 "required": [
@@ -967,6 +1001,10 @@
                   },
                   "key": {
                     "$ref": "#/$defs/key"
+                  },
+                  "for": {
+                    "type": "string",
+                    "description": "What is vouched beyond the key: a qualification, a seat the identity may hold."
                   }
                 },
                 "required": [
@@ -1139,6 +1177,55 @@
         "accepts"
       ],
       "additionalProperties": false
+    },
+    "amount": {
+      "type": "object",
+      "description": "A measured quantity. Decimal strings, never floats.",
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "cited": {
+      "description": "An id this work depends on. Either the bare id, or the id with a relation word and an amount. The core reads only the id; the word and the amount mean what the use case says.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hash"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/hash"
+            },
+            "as": {
+              "type": "string",
+              "description": "A relation word: made-of, split-from, sample-of, variant-of, or whatever the use case defines."
+            },
+            "amount": {
+              "$ref": "#/$defs/amount"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   }
 }
