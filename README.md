@@ -1,7 +1,7 @@
 # ForgeAlloy — Universal Attestation Chain
 
 <div align="center">
-  <a href="https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@06387b9bcc106c5e">
+  <a href="https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@7f01c1a586503da7">
     <img src=".attestation/chain-qr.svg" alt="Verify this repo's attestation chain" width="280">
   </a>
   <br>
