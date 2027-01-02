@@ -111,6 +111,29 @@ bytes under an id, a `form` naming how to read them, `fits` saying what can use 
 
 Support grows by doers declaring what they take, not by the shelf learning new forms.
 
+## Past results
+
+What a run produced is kept the same way as what it learned, so progress can be seen and later
+work can learn from earlier work.
+
+- **A history.** Every accepted result is already on its run's record under an id. Handing it in
+  to a compartment with `kind: result` puts it on the shelf, with `inputs` naming the run, so its
+  score, cost, means and standing come with it. The history of a recipe is its results in order.
+- **A best of.** A result a reviewer marks as an example is handed in with `kind: example`. A
+  newer one `replaces` it. So "the best we have made of this" is always one lookup, and the chain
+  behind it is how it got better.
+- **Pairs.** From a contest or from a person's correction: the better, the worse and the reasons,
+  as `kind: pair`. These are what a skill is written from and what weights are trained from
+  (distilling), and each names the records it came from.
+- **A result is not laid out unless an order names it.** A doer shown last time's page will copy
+  it. A recipe that wants the example seen says so, for the seats it chooses; the usual choice is
+  the reviewer and not the maker.
+- **It stays in its compartment.** A result built on someone's records is held only where those
+  records may be. What goes wider is what was distilled from it, once reviewed.
+
+Where people read finished work (a document library, a site, a mailbox) is a delivery, not the
+shelf. The shelf is underneath, for the doers.
+
 ## Where it is kept
 
 Every item is named by the hash of its bytes, so where the bytes sit does not matter and can
