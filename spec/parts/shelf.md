@@ -122,11 +122,18 @@ same way every time, before a seat is taken:
 - **Where it looks.** The compartments the doer is admitted to, nearest first: its own, the
   repository's, the team's, the organisation's. A nearer item of the same name stands in front of
   a wider one.
+- **By place as well.** A kept item may carry `anchors`, the places it is about (a repository, a
+  path, a symbol, a section), and an order may say `where` the work is. An item anchored at or
+  above where the work is applies, the nearest first.
 - **What it returns.** Accepted items, not withdrawn, newest of each name, whose recipe or
   subjects match. No guessing: an item comes back because something it declared matches
   something the order declared.
 - **It is recorded.** What recall chose is written on the run's record before the seat starts, so
   a replay lays out the same things, and a reader can see what the doer was given.
+- **Similar finds are offers.** An implementer may also offer items that are merely close, by
+  any measure. They are marked as offered, with how close, and are recorded apart from what was
+  laid out. The measure and its index are outside the format and can be rebuilt; nothing signed
+  depends on them.
 - **Finding more is allowed and is the doer's.** A doer may search the shelf for anything else it
   is admitted to, and names what it used in `inputs`.
 

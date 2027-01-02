@@ -478,6 +478,13 @@
             "type": "string"
           },
           "description": "What this is about, in the use case's own words, matched exactly for recall."
+        },
+        "where": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Where the work is, in the same open keys as a kept item's anchors."
         }
       },
       "required": [
@@ -1944,6 +1951,16 @@
         "recipe": {
           "type": "string",
           "description": "The recipe this was made for or learned on, by id or name."
+        },
+        "anchors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "description": "The places this is about, each as open keys (repository, path, symbol, commit, recipe, section, or the use case's own). Compared, never interpreted."
         }
       },
       "required": [
