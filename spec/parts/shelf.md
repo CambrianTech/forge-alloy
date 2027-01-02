@@ -111,6 +111,25 @@ bytes under an id, a `form` naming how to read them, `fits` saying what can use 
 
 Support grows by doers declaring what they take, not by the shelf learning new forms.
 
+## Where it is kept
+
+Every item is named by the hash of its bytes, so where the bytes sit does not matter and can
+differ by size and by who may see them. Three places cover it:
+
+- **The repository**, for what is about that repository's work: skills and written items in their
+  own form under `.agents/`, checked in and reviewed like any change.
+- **A shared store**, for what is large or belongs to more than one repository: weights, and the
+  compartments' records. Anything that stores bytes by hash will do: a directory, an object
+  store, a container registry (which already is one, and which most organisations run).
+- **A person's own folder**, in the same layout, for candidates and working notes.
+
+**A checked-in card stands for bytes kept elsewhere.** For anything too large to check in, the
+repository holds only its card (`.agents/<kind>/<name>/item.json`, with the id). So a commit
+pins the whole state a doer works from, weights included: a change to the weights is a change to
+one id in a reviewed file, and checking out an old commit names exactly the weights that went
+with it. Laying out fetches the bytes for any card that has none beside it, and checks them
+against the id.
+
 ## What this does not settle
 
 Finding the right thing among many (search and ranking are outside the format). How large weights
