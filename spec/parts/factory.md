@@ -122,6 +122,13 @@ A contest is worth running for what it leaves behind, and all of it is on signed
   piece of work with the reasons. That is the plainest material there is for writing a skill or
   training weights, and each pair names the records it came from.
 
+- **Each other's work.** Once a round's verdict is signed, every contestant may read what the
+  others handed in, and their records. Not before: a round is worked alone, or the ranks mean
+  nothing. With `rounds` above one, the field then works the task again, and each may build on
+  what it saw. Whatever a doer takes from another's work it names in `inputs`, so borrowing is on
+  the record and the one borrowed from is credited. A later round shows who learns fastest from
+  the rest, which is its own standing.
+
 So a doer can improve itself. A trigger on a standing being handed in opens an improvement order
 for each arrangement that lost: its inputs are the two records and the judge's reasons; its
 deliverable is a change to what that doer runs from (its instructions, a skill it keeps, its

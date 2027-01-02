@@ -239,7 +239,8 @@
       "standing": {
         "curve": "rank",
         "floor": "0.8",
-        "judges": 1
+        "judges": 1,
+        "rounds": 2
       }
     }
   }

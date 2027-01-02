@@ -1755,6 +1755,11 @@
               "type": "integer",
               "minimum": 1,
               "description": "How many different doers rank each task; their ranks are averaged."
+            },
+            "rounds": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many times the field works the task. After each round's verdict is signed, every contestant may read the others' work before the next."
             }
           },
           "additionalProperties": false
