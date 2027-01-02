@@ -86,6 +86,33 @@ This is how a change to the factory is tried: a new model, another harness, a re
 stage added to a recipe. It is also the conformance test for a harness: one that cannot take the
 tasks to a record that verifies does not implement the format.
 
+## Contests
+
+A benchmark can set its arrangements against each other, not only against a rubric.
+
+- **Everyone takes the same task** from the same starting point. That is the benchmark as above.
+- **A comparing scorer ranks the results.** A scorer marked `compares` is shown every
+  arrangement's work on a task side by side, with nothing saying which is whose, and puts them in
+  order. Its verdict is the result of a judging order whose `inputs` are the submissions it
+  compared, each named by id. Which label stood for which arrangement is handed in beside the
+  verdict and opened only after it is signed. So the judging is blind, and anyone can check
+  afterwards that it was.
+- **The ranks become a standing.** By `rank`, the best of n stands at 1 and the worst at 0. By
+  `spread`, each is placed between the worst and the best by its graded score. Time and cost are
+  ranked the same way from the records, not judged.
+- **A curve needs a floor.** Ranking says who was best, not whether any was good. Work graded
+  below the benchmark's `floor` by the ordinary rubric stands at 0 however the others did, so a
+  weak field cannot crown a bad answer.
+- **The judge is not a contestant**, is not the same doer as any maker on that task, and where
+  `judges` is more than one, different doers rank and their ranks are averaged.
+
+What this is for: every doer, and whoever maintains it, can see exactly where another beat it, on
+the same work, from records nobody could shade. An improvement order then has a plain target: the
+task and the arrangement that did better, with both records to read.
+
+What to watch: doers tuned to please one judge and not to be right. Rotate the judges, keep some
+tasks out of sight of whoever is improving, and keep the floor.
+
 ## Getting better
 
 An improvement is an order (see knowledge): its inputs are the scores and returned reviews that

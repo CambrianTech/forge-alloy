@@ -1637,6 +1637,10 @@
         },
         "doer": {
           "$ref": "#/$defs/name"
+        },
+        "compares": {
+          "type": "boolean",
+          "description": "The scorer is shown every arrangement's work on the same task side by side, unlabelled, and ranks them. Without it a scorer grades one piece of work against the rubric."
         }
       },
       "additionalProperties": false,
@@ -1730,6 +1734,30 @@
         "repeats": {
           "type": "integer",
           "minimum": 1
+        },
+        "standing": {
+          "type": "object",
+          "description": "How the ranks become a standing.",
+          "properties": {
+            "curve": {
+              "enum": [
+                "rank",
+                "spread"
+              ],
+              "description": "rank: the best of n scores 1, the worst 0, evenly between. spread: each is placed by its graded score between the worst and the best of the field."
+            },
+            "floor": {
+              "type": "string",
+              "pattern": "^[0-9]+(\\.[0-9]+)?$",
+              "description": "A graded score below which work stands at 0 however the others did."
+            },
+            "judges": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "How many different doers rank each task; their ranks are averaged."
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,

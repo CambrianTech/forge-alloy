@@ -149,6 +149,31 @@
       "sample": 100,
       "brief": "answered-as-asked.md",
       "doer": "judge"
+    },
+    "which-is-best": {
+      "description": "Given every arrangement's page for the same question, unlabelled: which would you hand to the person who asked?",
+      "judges": {
+        "recipes": [
+          "question"
+        ],
+        "whole": true
+      },
+      "labels": [
+        {
+          "label": "best",
+          "score": "1.0",
+          "means": "the one you would hand over"
+        },
+        {
+          "label": "behind",
+          "score": "0.0",
+          "means": "any other, in the order you would hand them over"
+        }
+      ],
+      "passing": "0.0",
+      "compares": true,
+      "brief": "which-is-best.md",
+      "doer": "judge"
     }
   },
   "benchmarks": {
@@ -193,9 +218,15 @@
         }
       ],
       "scorers": [
-        "answered-as-asked"
+        "answered-as-asked",
+        "which-is-best"
       ],
-      "repeats": 3
+      "repeats": 3,
+      "standing": {
+        "curve": "rank",
+        "floor": "0.8",
+        "judges": 1
+      }
     }
   }
 }

@@ -187,6 +187,7 @@ compatibility readers, no aliases, no second shape kept alive.
 | Saying what a result rested on, so a bad input can be traced to everything built on it | in the schema; no verifier computes the tracing yet |
 | Marking a run as a rehearsal; a period in force; a series of runs; orders within orders | in the schema |
 | Who did each act and with what (harness, model, weights, brief, settings), stated on the claim; doing it again | in the schema and the fixture |
+| Contests: arrangements ranked against each other on the same task, judged blind, with a floor | proposed, in `spec/parts/factory.md`; `compares` on a scorer, `standing` on a benchmark |
 | The factory: one document for recipes, doers, places, sources, triggers, scorers and benchmarks | proposed, `spec/parts/factory.md`; in the schema, with an example |
 | What is kept from a run (lessons, methods, skills, understanding, weights), scores, benchmarks and improvement as orders | proposed, `spec/parts/knowledge.md`; a reference may name an `id` |
 | Private work: a seat's own recipes and records, hidden, tied to the result by an id that commits to all of it | in the formats; needs no field of its own |
