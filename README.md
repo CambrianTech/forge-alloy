@@ -189,6 +189,7 @@ compatibility readers, no aliases, no second shape kept alive.
 | Who did each act and with what (harness, model, weights, brief, settings), stated on the claim; doing it again | in the schema and the fixture |
 | Contests: arrangements ranked against each other on the same task, judged blind, with a floor | proposed, in `spec/parts/factory.md`; `compares` on a scorer, `standing` on a benchmark |
 | The factory: one document for recipes, doers, places, sources, triggers, scorers and benchmarks | proposed, `spec/parts/factory.md`; in the schema, with an example |
+| The shelf: shared state in compartments, in the common file forms, laid out for and gathered from any harness | proposed, `spec/parts/shelf.md`; `keeps` on a submission |
 | What is kept from a run (lessons, methods, skills, understanding, weights), scores, benchmarks and improvement as orders | proposed, `spec/parts/knowledge.md`; a reference may name an `id` |
 | Private work: a seat's own recipes and records, hidden, tied to the result by an id that commits to all of it | in the formats; needs no field of its own |
 | [Physical things](spec/parts/object.md): named by the id of the entry that describes them, carried on a tag or QR code | proposed |
