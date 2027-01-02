@@ -93,7 +93,8 @@ the entry existed no later than the witness saw it.
 
 Settled in the formats ("Who may write to a record"): the keeper is whoever signed `opened`, every
 other key is admitted by a `vouched` entry in the same chain, and a claim counts only under a
-vouch naming that seat. So a trust file names the keeper and whoever it lets vouch, and no more.
+vouch naming that seat. So for admission a trust file names the keeper and no more. Its `vouchers` concern
+qualifications only.
 What this does not give: that the keeper is who they say. That is still the reader's to know.
 
 ## Keys over time

@@ -30,6 +30,11 @@ kept knowledge. When a doer claims a seat, its claim states these means. A recip
 seat needs; the factory says what is there to fill it. Neither names the other, so the same
 recipe runs in a factory of terminal agents, of local models, of people, or of all three.
 
+A doer lists what it `can` do beyond the ordinary: see an image, keep its own key, remember across
+runs, hold several seats at once. A seat lists what it `needs`. The factory seats a doer only
+where every need is met, so each harness does what it is best at and none is run where it would
+fall short.
+
 A place is where the work happens: a sandbox, a machine, a laboratory bench. It says what it has
 and how it is made ready.
 

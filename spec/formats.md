@@ -89,6 +89,13 @@ It also says with what. A claim states the means in `with`:
   so whoever said it is answerable for it, and a provider or a machine that can attest to it may
   sign an entry saying so.
 
+**What a seat needs.** A seat may list abilities in `needs`, and an order may add to them by
+seat: `sight`, `own-key`, `memory`, `several-at-once`, or any name the work requires. A doer lists
+what it `can`, and states it again in its claim. A doer that lacks something a seat needs is not
+seated, so work is refused and not done badly. The names are not defined by the core; two parties
+who use one agree what it means. A verifier reports a claim that did not state an ability its seat
+needs. Like the rest of `with`, what a doer says it can do is its own signed statement.
+
 **Doing it again.** To run a piece of work again, a reader needs the recipe and order (named by
 `opened`), the means (`with` on the claim), and what went in (`inputs` on the submission). A
 record that gives all three for a submission can be replayed; one that does not says which is
@@ -169,8 +176,10 @@ The record itself says who may write to it. Nothing outside it is asked.
   record that still holds. An entry by any other key is refused.
 - **A claim counts** only if the claimant is the keeper, or a vouch that still holds names the
   claimant's key and that seat. Everything done from the seat rests on the claim: an entry that
-  names a seat its signer has not claimed is refused. A claim rests on the vouches that held when
-  it was made; a later vouch does not revive it, and the key claims again.
+  names a seat its signer has not claimed is refused. A claim rests on the vouches that named the
+  key and the seat when it was made, and stands while any one of them still holds. When none
+  does, the claim is over: a later vouch does not revive it, and the key claims again, the new
+  claim taking the old one's place.
 - **A vouch stops holding** when it is withdrawn, or for entries timed after its `until`. The
   keeper may withdraw any vouch; anyone else only a vouch they issued, and a withdrawal by anyone
   else is refused. Withdrawal is the ordinary `withdrew` entry naming the vouch. From then on,
@@ -198,8 +207,9 @@ The record itself says who may write to it. Nothing outside it is asked.
 Because a vouch sits in the run's own chain, it cannot be lifted into another run. And a verifier
 then needs to be told only whose key the keeper's is: every other key is introduced by the record.
 
-`fixtures/refused/` holds thirteen short runs, each rightly signed and each breaking one of these
-rules, with the entry and the reason a verifier must give.
+`fixtures/refused/` holds sixteen short runs, each rightly signed and each breaking one of these
+rules, with the entry and the reason a verifier must give. `fixtures/admitted/` holds four that
+look doubtful and must be admitted whole.
 
 ### Open kinds
 
@@ -257,8 +267,9 @@ saw. `witnessed` is for a witness with no other part in the run, or for publishi
 
 Brought by whoever checks a run, never part of it. `accepts` lists which key is taken for which
 identity, optionally only for some `seats`, only between `from` and `until`, or `revoked`.
-`vouchers` lists the identities whose `vouched` entries the verifier will accept. The core is not a
-registry: where a verifier gets this file is its own business.
+`vouchers` lists the identities whose word the verifier takes for a qualification (`for` on a
+`vouched` entry). It does not limit who a record admits: that is read from the record, under "Who
+may write to a record". The core is not a registry: where a verifier gets this file is its own business.
 
 ## Proof
 

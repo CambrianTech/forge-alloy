@@ -41,10 +41,16 @@ It validates against the schema. Nothing runs it yet.
 
 ## Runs that must be refused
 
-`refused/` holds thirteen short runs on the same order, recipe and keys. Each is well formed and rightly
+`refused/` holds sixteen short runs on the same order, recipe and keys. Each is well formed and rightly
 signed, and breaks one rule of "Who may write to a record" at its last entry. `refused/index.json`
 gives, for each, the entry and the reason: a claim with no vouch, a claim for a seat the vouch does
 not name, a claim under a withdrawn vouch, an act after the vouch was withdrawn, a claim after the
 vouch lapsed, a time that goes backwards, a second `opened`, a vouch by one who may not, an entry
 by a key the record never admitted, an act from a seat never claimed, a vouch withdrawn by someone
-whose it is not, an entry naming another run, and an act after the vouch lapsed.
+whose it is not, an entry naming another run, an act after the vouch lapsed, a deciding seat vouching for its own key,
+a vouch replaced by someone whose it is not, and an act under a claim that a later vouch did not
+revive.
+
+`admitted/` holds four runs that must be admitted whole: a deciding seat that is not the keeper
+vouching for another, a vouch replaced by its issuer, a claim standing on the second of two vouches
+after the first is withdrawn, and a key that is vouched again and claims again.
