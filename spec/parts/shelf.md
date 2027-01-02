@@ -87,10 +87,29 @@ Two limits:
 - **Nothing is taken from a harness's own store.** Only the place's common folders are gathered.
   A doer that keeps its own state hands in what it chooses to, itself. For a doer that learns,
   sharing what it learned is its own act.
-- **Weights are not laid out as files for a harness to find.** The seat is told which kept
-  weights fit its model and where they are; the writing they came from is laid out beside. What
-  was learned from private material may have no shareable written form, and then the weights
-  serve only the models they fit.
+- **What was learned from private material** may have no shareable written form. Then the
+  weights serve only the doers they fit.
+
+## One rule for every kind, weights included
+
+The shelf does not know what a skill or an adapter is. Every kept item is the same four things:
+bytes under an id, a `form` naming how to read them, `fits` saying what can use them, and
+`written` naming a form anyone can read. So a new kind of thing needs no change here.
+
+- **Laid out the same way.** Each named item is placed at `.agents/<kind>/<name>/` with a small
+  card beside it (`item.json`: its id, form, fits, written, about). Skills land in
+  `.agents/skills/`, weights in `.agents/weights/`, and a kind nobody has thought of yet in its
+  own folder. Large files are linked from the content store, not copied.
+- **Fitting is matching, not knowledge.** `fits` is open: any keys (`model`, `weights`, `harness`,
+  a tokenizer, a rank, a use case's own). A doer's declaration has `takes`, with the same keys. An
+  item is laid out for a doer when every key in `fits` equals the doer's. No key is understood by
+  the shelf.
+- **When it does not fit**, the items in `written` are laid out in its place, and the card says
+  so. A doer is never handed bytes it cannot use, and never left with nothing.
+- **Loading is the doer's.** The shelf puts the file where it can be found and says what it is.
+  Attaching an adapter to a model is done by whatever serves that model.
+
+Support grows by doers declaring what they take, not by the shelf learning new forms.
 
 ## What this does not settle
 

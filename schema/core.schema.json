@@ -1421,6 +1421,13 @@
             "$ref": "#/$defs/name"
           },
           "description": "Abilities this doer has."
+        },
+        "takes": {
+          "type": "object",
+          "description": "What this doer can use, matched key for key against a kept item's `fits`.",
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false,
@@ -1904,19 +1911,10 @@
         },
         "fits": {
           "type": "object",
-          "description": "For what only some doers can load: what it fits.",
-          "properties": {
-            "model": {
-              "type": "string"
-            },
-            "weights": {
-              "$ref": "#/$defs/hash"
-            },
-            "harness": {
-              "type": "string"
-            }
-          },
-          "additionalProperties": false
+          "description": "What can use it, as open keys (model, weights, harness, or the use case's own). Laid out for a doer when every key here equals the doer's `takes`.",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "written": {
           "type": "array",
