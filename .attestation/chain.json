@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@fe87f9635e267a4d",
-  "attestedAt": "2027-01-01T22:56:40.479011+00:00",
-  "totalCommits": 191,
+  "chainHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@f471467124b11659",
+  "attestedAt": "2027-01-02T01:33:08.415278+00:00",
+  "totalCommits": 196,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
+    "alloyHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee",
-      "commit": "17a2ab53dd95d6a43153208f476e5b85b3e19b19"
+      "sourceHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
+      "commit": "7bff9e6046d37285749bae2f1211bdf54b9c0b0d"
     }
   },
   "stages": [
@@ -2344,6 +2344,67 @@
       "timestamp": "2027-01-01T16:56:29-06:00",
       "message": "Merge pull request #34 from CambrianTech/core/simulated-film",
       "chain_hash": "fe87f9635e267a4d83a707d7d52d44a5180f7e292f04e06eaa64bc52d72a95ee"
+    },
+    {
+      "commit": "98a85f7727f677ddd4e977c4eb470eddb3221d3b",
+      "tree": "4fa0c9054788cc2758226578b4f75bf954b9e7c9",
+      "parents": [
+        "17a2ab53dd95d6a43153208f476e5b85b3e19b19"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-01T22:56:40Z",
+      "message": "attestation: chain updated for 17a2ab5",
+      "chain_hash": "2a29e7f92cef6d81e5a475b0c8655da23304c224ebe801f70be00933243f0d09"
+    },
+    {
+      "commit": "772d7ba29019ac79c482888fb3f5c401e4654020",
+      "tree": "da6b71013041cc7260c4e147cc2e2cb294ae7b5d",
+      "parents": [
+        "98a85f7727f677ddd4e977c4eb470eddb3221d3b"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:03:30-06:00",
+      "message": "Who may write to a record: the keeper vouches each key, in the record",
+      "chain_hash": "1367b4825b0a550c73c4d64f329ada33ae1f5d14e6ee6b8573c16e53cf117a05"
+    },
+    {
+      "commit": "5b0eb5429332685639573967d83520787821e387",
+      "tree": "9029290a6821398a03571bc22fda9d943cd0998c",
+      "parents": [
+        "772d7ba29019ac79c482888fb3f5c401e4654020"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:19:50-06:00",
+      "message": "Vouch rule: deciding seats on the opening entry, and what two implementations asked",
+      "chain_hash": "7749d4f4456820bdfe385f3e2c2e65bb1f835a183ec10d8344f24ca0afaab423"
+    },
+    {
+      "commit": "4431cabaa1452db7a66ab91256a766ae49ab2290",
+      "tree": "5b9ea621c4ddf979ae90954d6737c3746a2a6929",
+      "parents": [
+        "5b0eb5429332685639573967d83520787821e387"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:28:12-06:00",
+      "message": "Vouch rule: the unvectored points, abilities a seat needs, trust-file wording",
+      "chain_hash": "9c9e003577f09e52fcef87c91368f32694a6f5faff16f1c565705ee15d422ac2"
+    },
+    {
+      "commit": "7bff9e6046d37285749bae2f1211bdf54b9c0b0d",
+      "tree": "5b9ea621c4ddf979ae90954d6737c3746a2a6929",
+      "parents": [
+        "98a85f7727f677ddd4e977c4eb470eddb3221d3b",
+        "4431cabaa1452db7a66ab91256a766ae49ab2290"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T19:32:20-06:00",
+      "message": "Merge pull request #35 from CambrianTech/core/vouched-seats",
+      "chain_hash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633"
     }
   ]
 }
