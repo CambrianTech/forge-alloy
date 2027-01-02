@@ -471,6 +471,13 @@
             }
           },
           "description": "Abilities this order adds to what the recipe's seats need, by seat."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What this is about, in the use case's own words, matched exactly for recall."
         }
       },
       "required": [
@@ -1926,6 +1933,17 @@
         "about": {
           "type": "string",
           "description": "One line a doer reads to decide whether it is relevant."
+        },
+        "subjects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What this is about, in the use case's own words, matched exactly for recall."
+        },
+        "recipe": {
+          "type": "string",
+          "description": "The recipe this was made for or learned on, by id or name."
         }
       },
       "required": [

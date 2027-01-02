@@ -111,6 +111,29 @@ bytes under an id, a `form` naming how to read them, `fits` saying what can use 
 
 Support grows by doers declaring what they take, not by the shelf learning new forms.
 
+## Recall: the same ask finds what was kept
+
+Keeping is worth nothing if the next piece of work does not find it. Recall is a step, done the
+same way every time, before a seat is taken:
+
+- **What it asks with.** The recipe (by id, and by name for earlier versions of it), what the
+  order is about (`subjects` on the order and on `keeps`: a repository, a product, a component,
+  a customer, any words the use case chooses), the seat, and what the doer takes.
+- **Where it looks.** The compartments the doer is admitted to, nearest first: its own, the
+  repository's, the team's, the organisation's. A nearer item of the same name stands in front of
+  a wider one.
+- **What it returns.** Accepted items, not withdrawn, newest of each name, whose recipe or
+  subjects match. No guessing: an item comes back because something it declared matches
+  something the order declared.
+- **It is recorded.** What recall chose is written on the run's record before the seat starts, so
+  a replay lays out the same things, and a reader can see what the doer was given.
+- **Finding more is allowed and is the doer's.** A doer may search the shelf for anything else it
+  is admitted to, and names what it used in `inputs`.
+
+A doer that works across many projects has its own compartment, which goes where its key goes. So
+what it learned in one project is recalled in the next when the ask matches, and what belongs to
+a project stays in that project's compartment.
+
 ## Past results
 
 What a run produced is kept the same way as what it learned, so progress can be seen and later
@@ -162,6 +185,6 @@ by old commits, and the verifier reports it.
 
 ## What this does not settle
 
-Finding the right thing among many (search and ranking are outside the format). How large weights
+Ranking among many matches, and search by meaning (recall by declared match is in; anything cleverer is the implementer's). How large weights
 are moved and stored. Whether a withdrawn lesson's weights are withdrawn or flagged. Encryption of
 a compartment's content at rest, and sharing one item with an outsider without admitting them.
