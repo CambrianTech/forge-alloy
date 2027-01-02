@@ -110,6 +110,25 @@ What this is for: every doer, and whoever maintains it, can see exactly where an
 the same work, from records nobody could shade. An improvement order then has a plain target: the
 task and the arrangement that did better, with both records to read.
 
+### The signal a contest gives
+
+A contest is worth running for what it leaves behind, and all of it is on signed records:
+
+- **Who beat whom, on what, and why.** A comparing scorer gives its reasons for each place as
+  findings, not only the order. A rank with no reason teaches nothing.
+- **Both records, entry for entry.** The loser can read what the winner asked, what it looked at,
+  how many rounds it took and where the time went.
+- **Pairs to learn from.** Each task gives, for every two arrangements, the better and the worse
+  piece of work with the reasons. That is the plainest material there is for writing a skill or
+  training weights, and each pair names the records it came from.
+
+So a doer can improve itself. A trigger on a standing being handed in opens an improvement order
+for each arrangement that lost: its inputs are the two records and the judge's reasons; its
+deliverable is a change to what that doer runs from (its instructions, a skill it keeps, its
+settings, its weights); and it is accepted when the contest, run again with some tasks the
+improver never saw, puts it higher without dropping below the floor. The doer that lost may fill
+the maker's seat of its own improvement order. It may not fill the judge's.
+
 What to watch: doers tuned to please one judge and not to be right. Rotate the judges, keep some
 tasks out of sight of whoever is improving, and keep the floor.
 

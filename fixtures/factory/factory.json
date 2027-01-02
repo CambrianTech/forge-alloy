@@ -117,6 +117,20 @@
         "recipe": "question",
         "parent": true
       }
+    },
+    "lost-a-contest": {
+      "description": "A standing is handed in: each arrangement that lost gets an order to improve, under the benchmark's order.",
+      "on": {
+        "entry": {
+          "kind": "stood",
+          "use": "contest"
+        }
+      },
+      "opens": {
+        "recipe": "question",
+        "parent": true
+      },
+      "brief": "The order is to improve the doer that lost, from the two records and the judge's reasons."
     }
   },
   "scorers": {
