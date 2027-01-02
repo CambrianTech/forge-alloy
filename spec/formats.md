@@ -158,7 +158,9 @@ it. These are all of them.
 The record itself says who may write to it. Nothing outside it is asked.
 
 - **The keeper.** The identity whose key signed `opened` keeps the run. A record has exactly one
-  `opened`, and it is the first entry.
+  `opened`, and it is the first entry. It names the order and the recipe, and copies from the
+  recipe the seats that may decide, in `decides`, so the record alone says who besides the keeper
+  may vouch. Every entry names the same run as the first.
 - **A vouch admits a key.** A `vouched` entry by the keeper names an identity and its key. With a
   `seat`, that key may claim that seat. Without one, the key may write entries that need no seat
   (ask, answer, witness, a use case's own kinds) and may claim nothing. A seat that the recipe lets
@@ -166,12 +168,20 @@ The record itself says who may write to it. Nothing outside it is asked.
 - **Every entry after the first** is by the keeper, or by a key with an earlier vouch in this
   record that still holds. An entry by any other key is refused.
 - **A claim counts** only if the claimant is the keeper, or a vouch that still holds names the
-  claimant's key and that seat. Everything done from the seat rests on the claim.
+  claimant's key and that seat. Everything done from the seat rests on the claim: an entry that
+  names a seat its signer has not claimed is refused. A claim rests on the vouches that held when
+  it was made; a later vouch does not revive it, and the key claims again.
 - **A vouch stops holding** when it is withdrawn, or for entries timed after its `until`. The
-  keeper may withdraw any vouch; anyone else only a vouch they issued. Withdrawal is the ordinary
-  `withdrew` entry naming the vouch. From that entry on, the key may claim nothing under it and
-  may not act from a seat it claimed under it. Work already on the record stays, with the
-  withdrawal reported beside it.
+  keeper may withdraw any vouch; anyone else only a vouch they issued, and a withdrawal by anyone
+  else is refused. Withdrawal is the ordinary `withdrew` entry naming the vouch. From then on,
+  and likewise once a vouch has lapsed, the key may claim nothing under it and may not act from a
+  seat it claimed under it. Work already on the record stays, with the withdrawal reported beside
+  it. A withdrawal is not itself undone: the key is vouched for again. A vouch that `replaces`
+  another withdraws the old one, under the same limit on who may.
+- **A vouch outlives its issuer's seat.** What a deciding seat vouched still holds after that seat
+  is given up or its own vouch ends, until someone withdraws it. But a deciding seat may not vouch
+  for its own key, so it cannot outlast the limit it was given.
+- **One name may have more than one key** vouched; each key stands by itself.
 - **Keys are compared as bytes.** `key` in a vouch is spelled as `sig.key` is: base64url with no
   padding.
 - **Time does not go backwards.** An entry whose `at` is earlier than that of the entry it follows
@@ -179,12 +189,16 @@ The record itself says who may write to it. Nothing outside it is asked.
   time without every entry after its vouch also being wrong.
 - **Writing follows the same rule as reading.** Before appending, a writer verifies the record to
   its head and checks that its own key is admitted. Nobody creates a record they were not handed:
-  only the keeper writes `opened`.
+  only the keeper writes `opened`. A writer sets `at` to its clock, or to the head's time if its
+  clock is behind, so a clock that runs ahead elsewhere never makes an honest entry refused.
+- **The trust file does not enter into this.** It says whose key the keeper's is. Who the keeper
+  admitted is read from the record. A trust file that gives a different key for a name the record
+  vouches is a disagreement, and a verifier refuses the run and says so.
 
 Because a vouch sits in the run's own chain, it cannot be lifted into another run. And a verifier
 then needs to be told only whose key the keeper's is: every other key is introduced by the record.
 
-`fixtures/refused/` holds nine short runs, each rightly signed and each breaking one of these
+`fixtures/refused/` holds thirteen short runs, each rightly signed and each breaking one of these
 rules, with the entry and the reason a verifier must give.
 
 ### Open kinds

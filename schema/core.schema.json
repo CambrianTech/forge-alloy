@@ -652,6 +652,13 @@
                   },
                   "recipe": {
                     "$ref": "#/$defs/hash"
+                  },
+                  "decides": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/name"
+                    },
+                    "description": "The seats the recipe lets decide, copied from it, so the record alone says who besides the keeper may vouch."
                   }
                 },
                 "required": [
