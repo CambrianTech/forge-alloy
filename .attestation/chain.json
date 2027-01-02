@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@eefdf3ee62827c7c",
-  "attestedAt": "2027-01-02T04:22:16.905401+00:00",
-  "totalCommits": 203,
+  "chainHash": "f8868e78e650021aeee063ff4325c18d6cd9ce206f5800cd68a65610dba3a746",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@f8868e78e650021a",
+  "attestedAt": "2027-01-02T04:23:05.625930+00:00",
+  "totalCommits": 214,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
+    "alloyHash": "f8868e78e650021aeee063ff4325c18d6cd9ce206f5800cd68a65610dba3a746",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
-      "commit": "a8f425826e99dc9349dbe670b43a03fd11f373f3"
+      "sourceHash": "f8868e78e650021aeee063ff4325c18d6cd9ce206f5800cd68a65610dba3a746",
+      "commit": "15d0047ac192fd75f700fb706d2efb30479e37c4"
     }
   },
   "stages": [
@@ -2467,6 +2467,102 @@
       "chain_hash": "435b6f4ac423e3db6bac407b5f7c625e1f08e0586ebadf13be13ea2fdb5e76a6"
     },
     {
+      "commit": "a818174fb9dd827218731fd489fb0086d0005e47",
+      "tree": "2cba90d09ea9b227af0f53f537e8d2a981ef3a6a",
+      "parents": [
+        "afe576d863ce96fe4f15ec711d83d04c5b42319d"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:47:19-06:00",
+      "message": "The shelf: shared state in compartments, both ways, in the common file forms",
+      "chain_hash": "9a5146ecebe5b710002b3593809e7ddd2e459d16113c6334a88a51ca16856847"
+    },
+    {
+      "commit": "7bc443ded32953fc0809e85e8cb82181c582465e",
+      "tree": "0ec03ba9a73349012c26088d8abbc3f99cd32237",
+      "parents": [
+        "a818174fb9dd827218731fd489fb0086d0005e47"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:58:35-06:00",
+      "message": "The shelf: common ways in, no per-harness knowledge; sharing is the doer's act",
+      "chain_hash": "5e6e952ff44ed58fc04c46d2f34f3dda19470f5eed0058caa1822d4aab318491"
+    },
+    {
+      "commit": "39ec179d736c864652be24da4884243f1eaa87a8",
+      "tree": "5c4410b469e0c0d7ba33d8ad8afbafb19f7dd949",
+      "parents": [
+        "7bc443ded32953fc0809e85e8cb82181c582465e"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:00:28-06:00",
+      "message": "The shelf: one rule for every kind, weights included",
+      "chain_hash": "88f2f89cc9ea87904e727be3e538b55c2c9791ca42344fc9711a61e3f006cde6"
+    },
+    {
+      "commit": "6c65e1e4fab23b0f0ea51105805043ee5fe96832",
+      "tree": "f4f3557cb838c31c6c26627d1c94e077757769dd",
+      "parents": [
+        "39ec179d736c864652be24da4884243f1eaa87a8"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:07:03-06:00",
+      "message": "The shelf: where it is kept; a checked-in card stands for bytes kept elsewhere",
+      "chain_hash": "22a76abfe302dca27c64c5acc84c23c8be0fd4350fa548be495eed7ed2d18bd7"
+    },
+    {
+      "commit": "45a98523d533ce0da3081ba0dd904da04f5faf02",
+      "tree": "e817ab50ca60ddcf3882dad4be66ee1de7b3eed0",
+      "parents": [
+        "6c65e1e4fab23b0f0ea51105805043ee5fe96832"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:20:55-06:00",
+      "message": "The shelf: what the doers know follows the commits",
+      "chain_hash": "46d456ad2a4d2e57681a35874c00d4f234e417731c0d499110d159700c919278"
+    },
+    {
+      "commit": "fd71d925809c056bdfdfb2a92a99277a9673a084",
+      "tree": "587f60fab6c6711beed5327cb0038c5e871ce8ad",
+      "parents": [
+        "45a98523d533ce0da3081ba0dd904da04f5faf02"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:25:32-06:00",
+      "message": "The shelf: past results as a history, a best of, and pairs to distil from",
+      "chain_hash": "3cd14d791d62303f80c7cf7a9767766454ac2d221dc318ae2f38c7a110238c34"
+    },
+    {
+      "commit": "9f8e4af80ba5c265dee29c7406f905fa033bf723",
+      "tree": "226de370b0ee36ea40bd3ce79d4acbf9c5803334",
+      "parents": [
+        "fd71d925809c056bdfdfb2a92a99277a9673a084"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:36:46-06:00",
+      "message": "The shelf: recall, so the same ask finds what was kept",
+      "chain_hash": "14ddafdc21c53683b2e6ea4edfa0b280da0f35b6ed2fb008ceecfb28ac190dbf"
+    },
+    {
+      "commit": "0d5ef7b4ad932b910f092c7a394a57b7a787c013",
+      "tree": "2b303c12b06c71f629e9d341932679d0c1a121bd",
+      "parents": [
+        "9f8e4af80ba5c265dee29c7406f905fa033bf723"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T20:39:39-06:00",
+      "message": "The shelf: anchors and where, and similar finds as offers",
+      "chain_hash": "7a5c52512eebed61a5b22ce9bddb4309194478cdd0eeed75518bb7632a97cfad"
+    },
+    {
       "commit": "0560497e968da69e40277e29402eb77fa1c80e05",
       "tree": "67cda1cab72300fd754b444981bc78d065e39017",
       "parents": [
@@ -2476,7 +2572,19 @@
       "email": "joelteply@yahoo.com",
       "timestamp": "2027-01-01T22:09:01-06:00",
       "message": "Contests: what blindness does and does not prove; what is not settled",
-      "chain_hash": "328c24741a64488ea6f475bab6614b47bbdd2a0d8ced317c584e8cafa11b1f57"
+      "chain_hash": "37ab5748a5c16e56794c82893988d7559051de4de6643777119cad7e21447485"
+    },
+    {
+      "commit": "6d4b6bd2358611efa2f71097fac6d56329cbfd45",
+      "tree": "97dc5e6f2a4437f0d774b3a483ccfdd86bba25a3",
+      "parents": [
+        "0d5ef7b4ad932b910f092c7a394a57b7a787c013"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T22:09:04-06:00",
+      "message": "The shelf: three rules stated, and what is left open with what was done",
+      "chain_hash": "292333899d22b6033907c9ee01255687c7851eaa42984e6fb07c1b93b5151c67"
     },
     {
       "commit": "a8f425826e99dc9349dbe670b43a03fd11f373f3",
@@ -2489,7 +2597,32 @@
       "email": "joel@cambriantech.com",
       "timestamp": "2027-01-01T22:22:02-06:00",
       "message": "Merge pull request #36 from CambrianTech/core/contests",
-      "chain_hash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95"
+      "chain_hash": "98ccf6886cac3e1bc543b18a8c8774c0d53bdf65df76a77664da86dd97d7e4fc"
+    },
+    {
+      "commit": "3884b22a4576bf386e0692f0fcb4206c12129875",
+      "tree": "cd35291e2ac80659d3451e10cefaae14785da652",
+      "parents": [
+        "a8f425826e99dc9349dbe670b43a03fd11f373f3"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-02T04:22:16Z",
+      "message": "attestation: chain updated for a8f4258",
+      "chain_hash": "7b53e9b0900a1c143231f7b9eb85f5d301cfdb67394d23e7ff6e38263cb17606"
+    },
+    {
+      "commit": "15d0047ac192fd75f700fb706d2efb30479e37c4",
+      "tree": "55384936ecdd1f3a5666372ba058ce7a036472a3",
+      "parents": [
+        "3884b22a4576bf386e0692f0fcb4206c12129875",
+        "6d4b6bd2358611efa2f71097fac6d56329cbfd45"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T22:22:51-06:00",
+      "message": "Merge pull request #37 from CambrianTech/core/shelf",
+      "chain_hash": "f8868e78e650021aeee063ff4325c18d6cd9ce206f5800cd68a65610dba3a746"
     }
   ]
 }
