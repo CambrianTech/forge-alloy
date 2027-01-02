@@ -1421,13 +1421,6 @@
             "$ref": "#/$defs/name"
           },
           "description": "Abilities this doer has."
-        },
-        "keeps_in": {
-          "type": "object",
-          "description": "Where this doer's harness looks for kept things, by kind: a folder it already reads. The shelf is laid out there before a sitting and gathered from there after.",
-          "additionalProperties": {
-            "type": "string"
-          }
         }
       },
       "additionalProperties": false,

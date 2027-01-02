@@ -51,7 +51,7 @@ harness that reads one today reads it from the shelf with nothing changed.
 |---|---|---|
 | `skill` | `agent-skill` | a folder with a `SKILL.md`: a name, when to use it, and the instructions; other files beside it |
 | `lesson`, `method`, `understanding` | `markdown` | plain writing, one subject to a file |
-| `weights` | `lora-safetensors`, `lora-gguf` | an adapter for one base model, with `fits` naming that model |
+| `weights` | `lora-safetensors`, `lora-gguf`, or the maker's own name | an adapter for one base model, with `fits` naming that model. What is handed in is a finished, examined snapshot, not each training step |
 | anything else | the use case's own name | kept and indexed the same way, opened only by doers that know the form |
 
 Two rules keep one harness from locking out another:
@@ -63,20 +63,34 @@ Two rules keep one harness from locking out another:
 2. **Nothing that counts lives only inside a harness.** A harness may keep whatever it likes
    privately. It is not on the shelf, so it is not cited, not reviewed, and not counted as known.
 
-## Both ways, with the harness left alone
+## Both ways, without knowing the harness
 
-A doer's declaration says where its harness already looks (`keeps_in`): the skills folder it
-reads, where it loads adapters from.
+Whoever runs the work does not write code for each harness, and does not need to know which one
+is in the seat. There are three common ways in, and a harness uses whichever it already speaks:
 
-- **Laying out.** Before a sitting, what the order's references name is placed there in the
-  harness's own form, and nothing else from the shelf is. The harness works as it always does.
-- **Gathering.** After the sitting, what the harness wrote or changed there is handed in to the
-  doer's own compartment as a candidate, with the run it came from in `inputs`. Nothing is put on
-  a wider shelf without review.
+1. **Files in the place.** Before a sitting the place holds `AGENTS.md` (the standing
+   instructions for the seat), `.agents/skills/<name>/SKILL.md` for each skill the order names,
+   and `.agents/lessons/` for written items. Nothing else from the shelf is put there. After the
+   sitting, what was added or changed in those folders is handed in to the doer's own compartment
+   as a candidate, with the run it came from in `inputs`.
+2. **Commands.** Anything that can run a command can ask what to do, hand in, and list, fetch and
+   put shelf items.
+3. **Tools.** The same operations offered as a tool server (MCP), for a harness that takes tools.
 
-A harness with its own store can do both itself and skip the folder: read the compartment's
-record, fetch by id, and hand in with the same entries. Either way, what it learned compounds for
-everyone admitted to the compartment, on any harness, and what others learned is there for it.
+A harness that reads these needs nothing written for it. One that keeps skills somewhere else
+says so in its own declaration, as data (a link from its folder to the common one; how to register
+the tool server). That declaration is the harness's side to write. The incentive to read the
+common forms directly is plain: less to declare, and everything on the shelf at once.
+
+Two limits:
+
+- **Nothing is taken from a harness's own store.** Only the place's common folders are gathered.
+  A doer that keeps its own state hands in what it chooses to, itself. For a doer that learns,
+  sharing what it learned is its own act.
+- **Weights are not laid out as files for a harness to find.** The seat is told which kept
+  weights fit its model and where they are; the writing they came from is laid out beside. What
+  was learned from private material may have no shareable written form, and then the weights
+  serve only the models they fit.
 
 ## What this does not settle
 
