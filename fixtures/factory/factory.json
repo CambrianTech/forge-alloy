@@ -117,6 +117,20 @@
         "recipe": "question",
         "parent": true
       }
+    },
+    "lost-a-contest": {
+      "description": "A standing is handed in: each arrangement that lost gets an order to improve, under the benchmark's order.",
+      "on": {
+        "entry": {
+          "kind": "stood",
+          "use": "contest"
+        }
+      },
+      "opens": {
+        "recipe": "question",
+        "parent": true
+      },
+      "brief": "The order is to improve the doer that lost, from the two records and the judge's reasons."
     }
   },
   "scorers": {
@@ -148,6 +162,31 @@
       "passing": "0.8",
       "sample": 100,
       "brief": "answered-as-asked.md",
+      "doer": "judge"
+    },
+    "which-is-best": {
+      "description": "Given every arrangement's page for the same question, unlabelled: which would you hand to the person who asked?",
+      "judges": {
+        "recipes": [
+          "question"
+        ],
+        "whole": true
+      },
+      "labels": [
+        {
+          "label": "best",
+          "score": "1.0",
+          "means": "the one you would hand over"
+        },
+        {
+          "label": "behind",
+          "score": "0.0",
+          "means": "any other, in the order you would hand them over"
+        }
+      ],
+      "passing": "0.0",
+      "compares": true,
+      "brief": "which-is-best.md",
       "doer": "judge"
     }
   },
@@ -193,9 +232,16 @@
         }
       ],
       "scorers": [
-        "answered-as-asked"
+        "answered-as-asked",
+        "which-is-best"
       ],
-      "repeats": 3
+      "repeats": 3,
+      "standing": {
+        "curve": "rank",
+        "floor": "0.8",
+        "judges": 1,
+        "rounds": 2
+      }
     }
   }
 }

@@ -1,0 +1,360 @@
+{
+  "note": "Numbers are decimal strings. A standing is written with four places, rounded half up. None means the column has no value, which is not zero.",
+  "cases": [
+    {
+      "case": "four, one below the floor",
+      "curve": "rank",
+      "floor": "0.8",
+      "field": [
+        {
+          "name": "a",
+          "graded": "1.0",
+          "seconds": "64",
+          "cost": "0.29"
+        },
+        {
+          "name": "b",
+          "graded": "1.0",
+          "seconds": "55",
+          "cost": "0.28"
+        },
+        {
+          "name": "c",
+          "graded": "0.9",
+          "seconds": "1560",
+          "cost": null
+        },
+        {
+          "name": "d",
+          "graded": "0.5",
+          "seconds": "40",
+          "cost": "0.10"
+        }
+      ],
+      "judged": [
+        {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "0.5000",
+          "cost_standing": "0.0000",
+          "position": "1.0000",
+          "standing": "1.0000"
+        },
+        "b": {
+          "in_field": true,
+          "seconds_standing": "1.0000",
+          "cost_standing": "1.0000",
+          "position": "2.0000",
+          "standing": "0.5000"
+        },
+        "c": {
+          "in_field": true,
+          "seconds_standing": "0.0000",
+          "cost_standing": null,
+          "position": "3.0000",
+          "standing": "0.0000"
+        },
+        "d": {
+          "in_field": false,
+          "position": null,
+          "standing": "0.0000",
+          "seconds_standing": null,
+          "cost_standing": null
+        }
+      }
+    },
+    {
+      "case": "a tie for first",
+      "curve": "rank",
+      "floor": "0.8",
+      "field": [
+        {
+          "name": "a",
+          "graded": "1.0",
+          "seconds": "60",
+          "cost": "0.30"
+        },
+        {
+          "name": "b",
+          "graded": "1.0",
+          "seconds": "60",
+          "cost": "0.20"
+        },
+        {
+          "name": "c",
+          "graded": "0.9",
+          "seconds": "90",
+          "cost": "0.10"
+        }
+      ],
+      "judged": [
+        {
+          "a": "1.5",
+          "b": "1.5",
+          "c": "3"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "0.7500",
+          "cost_standing": "0.0000",
+          "position": "1.5000",
+          "standing": "0.7500"
+        },
+        "b": {
+          "in_field": true,
+          "seconds_standing": "0.7500",
+          "cost_standing": "0.5000",
+          "position": "1.5000",
+          "standing": "0.7500"
+        },
+        "c": {
+          "in_field": true,
+          "seconds_standing": "0.0000",
+          "cost_standing": "1.0000",
+          "position": "3.0000",
+          "standing": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "a field of one",
+      "curve": "rank",
+      "floor": "0.8",
+      "field": [
+        {
+          "name": "a",
+          "graded": "0.9",
+          "seconds": "70",
+          "cost": "0.25"
+        }
+      ],
+      "judged": [
+        {
+          "a": "1"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "1.0000",
+          "cost_standing": "1.0000",
+          "position": "1.0000",
+          "standing": "1.0000"
+        }
+      }
+    },
+    {
+      "case": "everyone below the floor",
+      "curve": "rank",
+      "floor": "0.8",
+      "field": [
+        {
+          "name": "a",
+          "graded": "0.5",
+          "seconds": "10",
+          "cost": "0.01"
+        },
+        {
+          "name": "b",
+          "graded": "0.0",
+          "seconds": "12",
+          "cost": "0.02"
+        }
+      ],
+      "judged": [],
+      "result": {
+        "a": {
+          "in_field": false,
+          "position": null,
+          "standing": "0.0000",
+          "seconds_standing": null,
+          "cost_standing": null
+        },
+        "b": {
+          "in_field": false,
+          "position": null,
+          "standing": "0.0000",
+          "seconds_standing": null,
+          "cost_standing": null
+        }
+      }
+    },
+    {
+      "case": "spread",
+      "curve": "spread",
+      "floor": "0.5",
+      "field": [
+        {
+          "name": "a",
+          "graded": "1.0",
+          "seconds": "64",
+          "cost": "0.29"
+        },
+        {
+          "name": "b",
+          "graded": "0.8",
+          "seconds": "55",
+          "cost": "0.28"
+        },
+        {
+          "name": "c",
+          "graded": "0.6",
+          "seconds": "300",
+          "cost": "0.05"
+        }
+      ],
+      "judged": [
+        {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "0.5000",
+          "cost_standing": "0.0000",
+          "position": "1.0000",
+          "standing": "1.0000"
+        },
+        "b": {
+          "in_field": true,
+          "seconds_standing": "1.0000",
+          "cost_standing": "0.5000",
+          "position": "2.0000",
+          "standing": "0.5000"
+        },
+        "c": {
+          "in_field": true,
+          "seconds_standing": "0.0000",
+          "cost_standing": "1.0000",
+          "position": "3.0000",
+          "standing": "0.0000"
+        }
+      }
+    },
+    {
+      "case": "spread, best equals worst",
+      "curve": "spread",
+      "floor": "0.5",
+      "field": [
+        {
+          "name": "a",
+          "graded": "0.9",
+          "seconds": "64",
+          "cost": "0.29"
+        },
+        {
+          "name": "b",
+          "graded": "0.9",
+          "seconds": "55",
+          "cost": "0.28"
+        }
+      ],
+      "judged": [
+        {
+          "a": "2",
+          "b": "1"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "0.0000",
+          "cost_standing": "0.0000",
+          "position": "2.0000",
+          "standing": "1.0000"
+        },
+        "b": {
+          "in_field": true,
+          "seconds_standing": "1.0000",
+          "cost_standing": "1.0000",
+          "position": "1.0000",
+          "standing": "1.0000"
+        }
+      }
+    },
+    {
+      "case": "two judges who disagree",
+      "curve": "rank",
+      "floor": "0.8",
+      "field": [
+        {
+          "name": "a",
+          "graded": "1.0",
+          "seconds": "64",
+          "cost": "0.29"
+        },
+        {
+          "name": "b",
+          "graded": "1.0",
+          "seconds": "55",
+          "cost": "0.28"
+        },
+        {
+          "name": "c",
+          "graded": "0.9",
+          "seconds": "80",
+          "cost": "0.20"
+        }
+      ],
+      "judged": [
+        {
+          "a": "1",
+          "b": "2",
+          "c": "3"
+        },
+        {
+          "a": "3",
+          "b": "1",
+          "c": "2"
+        }
+      ],
+      "result": {
+        "a": {
+          "in_field": true,
+          "seconds_standing": "0.5000",
+          "cost_standing": "0.0000",
+          "position": "2.0000",
+          "standing": "0.5000"
+        },
+        "b": {
+          "in_field": true,
+          "seconds_standing": "1.0000",
+          "cost_standing": "0.5000",
+          "position": "1.0000",
+          "standing": "1.0000"
+        },
+        "c": {
+          "in_field": true,
+          "seconds_standing": "0.0000",
+          "cost_standing": "1.0000",
+          "position": "3.0000",
+          "standing": "0.0000"
+        }
+      }
+    }
+  ],
+  "seal": {
+    "note": "The label map is sealed before judging: the verdict carries the id of these canonical bytes, and the map is handed in after the verdict is signed.",
+    "sealed": {
+      "labels": {
+        "one": "opus-makes",
+        "three": "hermes-makes",
+        "two": "sonnet-makes"
+      },
+      "salt": "b3f1c2d4e5a60718293a4b5c6d7e8f90b3f1c2d4e5a60718293a4b5c6d7e8f90"
+    },
+    "canonical": "{\"labels\":{\"one\":\"opus-makes\",\"three\":\"hermes-makes\",\"two\":\"sonnet-makes\"},\"salt\":\"b3f1c2d4e5a60718293a4b5c6d7e8f90b3f1c2d4e5a60718293a4b5c6d7e8f90\"}",
+    "id": "sha256:4eb6e5310ffd350b6ab18766106d7737b3634a7c3ea4072bc9c096738fbd73b2"
+  }
+}
