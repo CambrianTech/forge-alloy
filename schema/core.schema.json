@@ -1016,6 +1016,14 @@
                   "for": {
                     "type": "string",
                     "description": "What is vouched beyond the key: a qualification, a seat the identity may hold."
+                  },
+                  "seat": {
+                    "$ref": "#/$defs/name",
+                    "description": "The seat this key may claim in this run. Without it the key is admitted to the run and may claim no seat."
+                  },
+                  "until": {
+                    "$ref": "#/$defs/time",
+                    "description": "The vouch holds for entries whose time is not after this."
                   }
                 },
                 "required": [

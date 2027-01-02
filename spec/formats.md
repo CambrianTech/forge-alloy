@@ -151,7 +151,41 @@ it. These are all of them.
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
 | `withdrew` | `entry`, `reason` | an earlier entry is taken back, by the identity that made it or one the recipe lets decide |
 | `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
-| `vouched` | `identity`, `key`, `for` | the signer vouches that this key is this identity's, and optionally for what: a qualification, a seat it may hold |
+| `vouched` | `identity`, `key`, `seat`, `for`, `until` | the signer vouches that this key is this identity's and admits it to this run: to a `seat` if one is named, `for` a qualification if one is named, `until` a time if one is given |
+
+### Who may write to a record
+
+The record itself says who may write to it. Nothing outside it is asked.
+
+- **The keeper.** The identity whose key signed `opened` keeps the run. A record has exactly one
+  `opened`, and it is the first entry.
+- **A vouch admits a key.** A `vouched` entry by the keeper names an identity and its key. With a
+  `seat`, that key may claim that seat. Without one, the key may write entries that need no seat
+  (ask, answer, witness, a use case's own kinds) and may claim nothing. A seat that the recipe lets
+  `decide`, once claimed, may also vouch. Nobody else may.
+- **Every entry after the first** is by the keeper, or by a key with an earlier vouch in this
+  record that still holds. An entry by any other key is refused.
+- **A claim counts** only if the claimant is the keeper, or a vouch that still holds names the
+  claimant's key and that seat. Everything done from the seat rests on the claim.
+- **A vouch stops holding** when it is withdrawn, or for entries timed after its `until`. The
+  keeper may withdraw any vouch; anyone else only a vouch they issued. Withdrawal is the ordinary
+  `withdrew` entry naming the vouch. From that entry on, the key may claim nothing under it and
+  may not act from a seat it claimed under it. Work already on the record stays, with the
+  withdrawal reported beside it.
+- **Keys are compared as bytes.** `key` in a vouch is spelled as `sig.key` is: base64url with no
+  padding.
+- **Time does not go backwards.** An entry whose `at` is earlier than that of the entry it follows
+  is refused. `at` is still only the signer's claim, but a lapsed key cannot now write an earlier
+  time without every entry after its vouch also being wrong.
+- **Writing follows the same rule as reading.** Before appending, a writer verifies the record to
+  its head and checks that its own key is admitted. Nobody creates a record they were not handed:
+  only the keeper writes `opened`.
+
+Because a vouch sits in the run's own chain, it cannot be lifted into another run. And a verifier
+then needs to be told only whose key the keeper's is: every other key is introduced by the record.
+
+`fixtures/refused/` holds nine short runs, each rightly signed and each breaking one of these
+rules, with the entry and the reason a verifier must give.
 
 ### Open kinds
 

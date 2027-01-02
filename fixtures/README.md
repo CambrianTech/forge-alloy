@@ -11,8 +11,8 @@ One full run, and three more recipes that hold the format to unlike kinds of wor
 | `records.csv` | what the submission rested on, named in its `inputs` |
 | `answer.md`, `reviewer.md` | the briefs as given to the two seats, named by content in each claim's `with` |
 | `query.txt` | evidence attached to the submission |
-| `trust.json` | a verifier's trust file for this run |
-| `run.jsonl` | the run record: thirteen entries, hashed, chained and signed: seats claimed, a question asked and answered, work submitted with evidence, reviewed, chosen at a gate, accepted, witnessed, and a check recorded as an open kind |
+| `trust.json` | a verifier's trust file for this run: the keeper's key and nothing else, since the record vouches for the rest |
+| `run.jsonl` | the run record: sixteen entries, hashed, chained and signed: seats claimed, a question asked and answered, work submitted with evidence, reviewed, chosen at a gate, accepted, witnessed, and a check recorded as an open kind |
 | `vectors.json` | for every document and entry: its canonical form, its id and its signature, with the keys |
 
 An implementation conforms to the proof part when it reproduces every `id` and accepts every
@@ -38,3 +38,12 @@ honest: if a kind of work cannot be written without bending the core, the core i
 name, a place, four doers (two harnesses on one model among them), three triggers (a schedule, an
 event, an entry on a record), a scorer, and a benchmark that runs one task under three arrangements.
 It validates against the schema. Nothing runs it yet.
+
+## Runs that must be refused
+
+`refused/` holds nine short runs on the same order, recipe and keys. Each is well formed and rightly
+signed, and breaks one rule of "Who may write to a record" at its last entry. `refused/index.json`
+gives, for each, the entry and the reason: a claim with no vouch, a claim for a seat the vouch does
+not name, a claim under a withdrawn vouch, an act after the vouch was withdrawn, a claim after the
+vouch lapsed, a time that goes backwards, a second `opened`, a vouch by one who may not, and an entry
+by a key the record never admitted.
