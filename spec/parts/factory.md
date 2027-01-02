@@ -95,8 +95,11 @@ A benchmark can set its arrangements against each other, not only against a rubr
   arrangement's work on a task side by side, with nothing saying which is whose, and puts them in
   order. Its verdict is the result of a judging order whose `inputs` are the submissions it
   compared, each named by id. Which label stood for which arrangement is handed in beside the
-  verdict and opened only after it is signed. So the judging is blind, and anyone can check
-  afterwards that it was.
+  verdict and opened only after it is signed. What can be checked afterwards is that the labels
+  were fixed before the verdict and not changed. That the judge could not tell whose work was
+  whose is not proved by this: the judging order names the submissions by id, and an id can be
+  looked up in a contestant's run. Blindness rests on the judge not looking, unless the judging
+  order carries copies under fresh ids.
 - **The ranks become a standing.** By `rank`, the best of n stands at 1 and the worst at 0. By
   `spread`, each is placed between the worst and the best by its graded score. Time and cost are
   ranked the same way from the records, not judged.
@@ -143,6 +146,21 @@ and a seat is only ever claimed, never assigned. The improvement order a loss op
 the doer that lost may take it, or leave it for someone else, or for no one. For a doer that
 learns, taking it is learning it chose, and is never a grade on its ordinary work: a contest's
 standing is read only within the contest.
+
+### What this does not settle
+
+Beside each, what the first implementation did.
+
+- **The verdict's form**, and where `sealed` sits in it: not in the schema. A submission by the
+  judge's seat with `sealed` in its body and the places and reasons as its content.
+- **"The benchmark's order"**: undefined. One contest run for each benchmark.
+- **Where several judges come from**: a comparing scorer names one doer. More than one is refused;
+  the averaging is defined above.
+- **How several ordinary rubrics combine into the floor**: refused.
+- **Whether a judge sees work below the floor**: no, only the field. A field of one is not judged.
+- **Cost in different currencies**: no cost standing is given.
+- **`standing`'s required keys and defaults**: rank, floor 0, one judge, one round.
+- **A task has no `subjects` or `where`**, so recall within a benchmark is by recipe only.
 
 ### The signal a contest gives
 
