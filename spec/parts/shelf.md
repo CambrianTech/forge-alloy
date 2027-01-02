@@ -130,6 +130,13 @@ one id in a reviewed file, and checking out an old commit names exactly the weig
 with it. Laying out fetches the bytes for any card that has none beside it, and checks them
 against the id.
 
+So what the doers know follows the commits. A branch carries its own skills and weights. A revert
+puts them back. A worse result can be traced to the commit where one changed. It is like a
+submodule pin, except that it names content and not a location, and moves one item at a time.
+
+A commit does not pin whether a thing is still trusted: something withdrawn later is still named
+by old commits, and the verifier reports it.
+
 ## What this does not settle
 
 Finding the right thing among many (search and ranking are outside the format). How large weights
