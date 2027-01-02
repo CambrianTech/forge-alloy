@@ -5,18 +5,18 @@
   "description": "Self-attestation of the forge-alloy trust infrastructure repository",
   "repository": "https://github.com/CambrianTech/forge-alloy",
   "branch": "main",
-  "chainHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
-  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@f471467124b11659",
-  "attestedAt": "2027-01-02T01:33:08.415278+00:00",
-  "totalCommits": 196,
+  "chainHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
+  "verifyUrl": "https://cambriantech.github.io/forge-alloy/verify/#github:forge-alloy@eefdf3ee62827c7c",
+  "attestedAt": "2027-01-02T04:22:16.905401+00:00",
+  "totalCommits": 203,
   "integrity": {
     "trustLevel": "self-attested",
-    "alloyHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
+    "alloyHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
     "code": {
       "runner": "forge-alloy/repo_attest",
       "version": "0.1.0",
-      "sourceHash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633",
-      "commit": "7bff9e6046d37285749bae2f1211bdf54b9c0b0d"
+      "sourceHash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95",
+      "commit": "a8f425826e99dc9349dbe670b43a03fd11f373f3"
     }
   },
   "stages": [
@@ -2405,6 +2405,91 @@
       "timestamp": "2027-01-01T19:32:20-06:00",
       "message": "Merge pull request #35 from CambrianTech/core/vouched-seats",
       "chain_hash": "f471467124b11659cb5cd49e5c1c4e84a921cd14927154a32524da28ef539633"
+    },
+    {
+      "commit": "afe576d863ce96fe4f15ec711d83d04c5b42319d",
+      "tree": "6db55a3d65add17ab5173fccbcb67941edce2fa7",
+      "parents": [
+        "7bff9e6046d37285749bae2f1211bdf54b9c0b0d"
+      ],
+      "author": "github-actions[bot]",
+      "email": "github-actions[bot]@users.noreply.github.com",
+      "timestamp": "2027-01-02T01:33:08Z",
+      "message": "attestation: chain updated for 7bff9e6",
+      "chain_hash": "23ae13d2565688dbb436435c1fde80fcf2941d706a3800e782497ffc7bff3785"
+    },
+    {
+      "commit": "ec4af8166e342f1db2c77944436f258765f54057",
+      "tree": "900c1cd441a3f587380d8b57f894960a40ee1a95",
+      "parents": [
+        "afe576d863ce96fe4f15ec711d83d04c5b42319d"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:35:09-06:00",
+      "message": "Contests: arrangements ranked against each other, judged blind, with a floor",
+      "chain_hash": "0827b0b8b551043c481b9e2f20bdb929a8e5be97c3f4bf787036476f9b5fa40e"
+    },
+    {
+      "commit": "163fd15d8ef5ebe1e4fe4ad17ec701d56f7928eb",
+      "tree": "a6dc81143814a71bab23eb359e5ba103aecd505b",
+      "parents": [
+        "ec4af8166e342f1db2c77944436f258765f54057"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:35:47-06:00",
+      "message": "Contests: the signal they give, and a doer improving itself from it",
+      "chain_hash": "edcf93fe3c09479fcc1d491d34408e5771c9ae20f36d09c8471c78b3dda69033"
+    },
+    {
+      "commit": "45b18e1951db60d45b5fa3cef177c953c7d369d7",
+      "tree": "ec1c8aab3942963dba3423271ff664b844b49ef9",
+      "parents": [
+        "163fd15d8ef5ebe1e4fe4ad17ec701d56f7928eb"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:36:07-06:00",
+      "message": "Contests: contestants read each other's work after a round is judged",
+      "chain_hash": "edd03d0781f37259baa2fd159321aaa52f1b295dc4b26cdb30a84b0d8d0b11ec"
+    },
+    {
+      "commit": "ac5f7a567baeeac4d3b872cc69c4f048e1c67a36",
+      "tree": "963b2d7e743cab8622bdb44451722776be796bb8",
+      "parents": [
+        "45b18e1951db60d45b5fa3cef177c953c7d369d7"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T19:45:27-06:00",
+      "message": "Contests: the arithmetic, sealed labels, and that taking part is chosen",
+      "chain_hash": "435b6f4ac423e3db6bac407b5f7c625e1f08e0586ebadf13be13ea2fdb5e76a6"
+    },
+    {
+      "commit": "0560497e968da69e40277e29402eb77fa1c80e05",
+      "tree": "67cda1cab72300fd754b444981bc78d065e39017",
+      "parents": [
+        "ac5f7a567baeeac4d3b872cc69c4f048e1c67a36"
+      ],
+      "author": "Joel Teply",
+      "email": "joelteply@yahoo.com",
+      "timestamp": "2027-01-01T22:09:01-06:00",
+      "message": "Contests: what blindness does and does not prove; what is not settled",
+      "chain_hash": "328c24741a64488ea6f475bab6614b47bbdd2a0d8ced317c584e8cafa11b1f57"
+    },
+    {
+      "commit": "a8f425826e99dc9349dbe670b43a03fd11f373f3",
+      "tree": "67cda1cab72300fd754b444981bc78d065e39017",
+      "parents": [
+        "afe576d863ce96fe4f15ec711d83d04c5b42319d",
+        "0560497e968da69e40277e29402eb77fa1c80e05"
+      ],
+      "author": "Joel Teply",
+      "email": "joel@cambriantech.com",
+      "timestamp": "2027-01-01T22:22:02-06:00",
+      "message": "Merge pull request #36 from CambrianTech/core/contests",
+      "chain_hash": "eefdf3ee62827c7cf9405d03ee59e25662588a4a933a87f681bb26d558714e95"
     }
   ]
 }
