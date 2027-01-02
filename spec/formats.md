@@ -89,6 +89,13 @@ It also says with what. A claim states the means in `with`:
   so whoever said it is answerable for it, and a provider or a machine that can attest to it may
   sign an entry saying so.
 
+**What a seat needs.** A seat may list abilities in `needs`, and an order may add to them by
+seat: `sight`, `own-key`, `memory`, `several-at-once`, or any name the work requires. A doer lists
+what it `can`, and states it again in its claim. A doer that lacks something a seat needs is not
+seated, so work is refused and not done badly. The names are not defined by the core; two parties
+who use one agree what it means. A verifier reports a claim that did not state an ability its seat
+needs. Like the rest of `with`, what a doer says it can do is its own signed statement.
+
 **Doing it again.** To run a piece of work again, a reader needs the recipe and order (named by
 `opened`), the means (`with` on the claim), and what went in (`inputs` on the submission). A
 record that gives all three for a submission can be replayed; one that does not says which is
@@ -151,7 +158,58 @@ it. These are all of them.
 | `chose` | `gate`, `choice` | which choice was taken at a gate |
 | `withdrew` | `entry`, `reason` | an earlier entry is taken back, by the identity that made it or one the recipe lets decide |
 | `witnessed` | `head`, `how`, `where` | another identity saw this head: `cosigned` here, or `published` outside the keeper's control |
-| `vouched` | `identity`, `key`, `for` | the signer vouches that this key is this identity's, and optionally for what: a qualification, a seat it may hold |
+| `vouched` | `identity`, `key`, `seat`, `for`, `until` | the signer vouches that this key is this identity's and admits it to this run: to a `seat` if one is named, `for` a qualification if one is named, `until` a time if one is given |
+
+### Who may write to a record
+
+The record itself says who may write to it. Nothing outside it is asked.
+
+- **The keeper.** The identity whose key signed `opened` keeps the run. A record has exactly one
+  `opened`, and it is the first entry. It names the order and the recipe, and copies from the
+  recipe the seats that may decide, in `decides`, so the record alone says who besides the keeper
+  may vouch. Every entry names the same run as the first.
+- **A vouch admits a key.** A `vouched` entry by the keeper names an identity and its key. With a
+  `seat`, that key may claim that seat. Without one, the key may write entries that need no seat
+  (ask, answer, witness, a use case's own kinds) and may claim nothing. A seat that the recipe lets
+  `decide`, once claimed, may also vouch. Nobody else may.
+- **Every entry after the first** is by the keeper, or by a key with an earlier vouch in this
+  record that still holds. An entry by any other key is refused.
+- **A claim counts** only if the claimant is the keeper, or a vouch that still holds names the
+  claimant's key and that seat. Everything done from the seat rests on the claim: an entry that
+  names a seat its signer has not claimed is refused. A claim rests on the vouches that named the
+  key and the seat when it was made, and stands while any one of them still holds. When none
+  does, the claim is over: a later vouch does not revive it, and the key claims again, the new
+  claim taking the old one's place.
+- **A vouch stops holding** when it is withdrawn, or for entries timed after its `until`. The
+  keeper may withdraw any vouch; anyone else only a vouch they issued, and a withdrawal by anyone
+  else is refused. Withdrawal is the ordinary `withdrew` entry naming the vouch. From then on,
+  and likewise once a vouch has lapsed, the key may claim nothing under it and may not act from a
+  seat it claimed under it. Work already on the record stays, with the withdrawal reported beside
+  it. A withdrawal is not itself undone: the key is vouched for again. A vouch that `replaces`
+  another withdraws the old one, under the same limit on who may.
+- **A vouch outlives its issuer's seat.** What a deciding seat vouched still holds after that seat
+  is given up or its own vouch ends, until someone withdraws it. But a deciding seat may not vouch
+  for its own key, so it cannot outlast the limit it was given.
+- **One name may have more than one key** vouched; each key stands by itself.
+- **Keys are compared as bytes.** `key` in a vouch is spelled as `sig.key` is: base64url with no
+  padding.
+- **Time does not go backwards.** An entry whose `at` is earlier than that of the entry it follows
+  is refused. `at` is still only the signer's claim, but a lapsed key cannot now write an earlier
+  time without every entry after its vouch also being wrong.
+- **Writing follows the same rule as reading.** Before appending, a writer verifies the record to
+  its head and checks that its own key is admitted. Nobody creates a record they were not handed:
+  only the keeper writes `opened`. A writer sets `at` to its clock, or to the head's time if its
+  clock is behind, so a clock that runs ahead elsewhere never makes an honest entry refused.
+- **The trust file does not enter into this.** It says whose key the keeper's is. Who the keeper
+  admitted is read from the record. A trust file that gives a different key for a name the record
+  vouches is a disagreement, and a verifier refuses the run and says so.
+
+Because a vouch sits in the run's own chain, it cannot be lifted into another run. And a verifier
+then needs to be told only whose key the keeper's is: every other key is introduced by the record.
+
+`fixtures/refused/` holds sixteen short runs, each rightly signed and each breaking one of these
+rules, with the entry and the reason a verifier must give. `fixtures/admitted/` holds four that
+look doubtful and must be admitted whole.
 
 ### Open kinds
 
@@ -209,8 +267,9 @@ saw. `witnessed` is for a witness with no other part in the run, or for publishi
 
 Brought by whoever checks a run, never part of it. `accepts` lists which key is taken for which
 identity, optionally only for some `seats`, only between `from` and `until`, or `revoked`.
-`vouchers` lists the identities whose `vouched` entries the verifier will accept. The core is not a
-registry: where a verifier gets this file is its own business.
+`vouchers` lists the identities whose word the verifier takes for a qualification (`for` on a
+`vouched` entry). It does not limit who a record admits: that is read from the record, under "Who
+may write to a record". The core is not a registry: where a verifier gets this file is its own business.
 
 ## Proof
 

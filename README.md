@@ -95,21 +95,26 @@ stages:
 And the record of one run of it, from [the fixture](fixtures/question):
 
 ```
- 0  opened     by person     on this exact order and recipe
- 1  claimed    by analyst    the analyst seat
- 2  entered    by analyst    stage: inquire
- 3  asked      by analyst    "Late against the promised date or the requested date?"
- 4  answered   by person     "The promised date."
- 5  submitted  by analyst    the page, by the hash of its bytes, with the query as evidence
- 6  claimed    by reviewer   the reviewer seat
- 7  reviewed   by reviewer   that exact submission: passed
- 8  claimed    by person     the owner seat
- 9  chose      by person     at the accept gate: accept
-10  accepted   by person     that exact submission
-11  witnessed  by witness    the head it saw
-12  checked    by witness    against a trust file: holds
+ 0  opened     by person     on this exact order and recipe; person keeps the run
+ 1  vouched    by person     analyst's key, for the analyst seat
+ 2  vouched    by person     reviewer's key, for the reviewer seat
+ 3  vouched    by person     witness's key, for no seat
+ 4  claimed    by analyst    the analyst seat, with: harness, version, model, brief
+ 5  entered    by analyst    stage: inquire
+ 6  asked      by analyst    "Late against the promised date or the requested date?"
+ 7  answered   by person     "The promised date."
+ 8  submitted  by analyst    the page, by the hash of its bytes, resting on the records
+ 9  claimed    by reviewer   the reviewer seat, with another harness and model
+10  reviewed   by reviewer   that exact submission: passed
+11  claimed    by person     the owner seat
+12  chose      by person     at the accept gate: accept
+13  accepted   by person     that exact submission
+14  witnessed  by witness    the head it saw
+15  checked    by witness    against a trust file: holds
 ```
 
+The record says who may write to it: whoever opened it keeps it, and admits every other key by
+vouching for it, for a seat or for none. A reader needs to be told only whose key the keeper's is.
 A review or an acceptance names one submission by id. It never counts for a later one.
 
 ## A small core that stays small

@@ -153,6 +153,13 @@
         },
         "note": {
           "type": "string"
+        },
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "Abilities whoever fills the seat must have, by name: sight, own-key, memory, whatever the work needs. A doer without one is not seated."
         }
       },
       "required": [
@@ -451,6 +458,19 @@
         "follows": {
           "$ref": "#/$defs/hash",
           "description": "The id of the order before this one in a series. A verifier reports an order that follows one it cannot find."
+        },
+        "needs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/name"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/name"
+            }
+          },
+          "description": "Abilities this order adds to what the recipe's seats need, by seat."
         }
       },
       "required": [
@@ -652,6 +672,13 @@
                   },
                   "recipe": {
                     "$ref": "#/$defs/hash"
+                  },
+                  "decides": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/name"
+                    },
+                    "description": "The seats the recipe lets decide, copied from it, so the record alone says who besides the keeper may vouch."
                   }
                 },
                 "required": [
@@ -1016,6 +1043,14 @@
                   "for": {
                     "type": "string",
                     "description": "What is vouched beyond the key: a qualification, a seat the identity may hold."
+                  },
+                  "seat": {
+                    "$ref": "#/$defs/name",
+                    "description": "The seat this key may claim in this run. Without it the key is admitted to the run and may claim no seat."
+                  },
+                  "until": {
+                    "$ref": "#/$defs/time",
+                    "description": "The vouch holds for entries whose time is not after this."
                   }
                 },
                 "required": [
@@ -1282,6 +1317,13 @@
         },
         "uses": {
           "$ref": "#/$defs/uses"
+        },
+        "can": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "Abilities the claimant states it has."
         }
       },
       "additionalProperties": false
@@ -1369,6 +1411,13 @@
         },
         "description": {
           "type": "string"
+        },
+        "can": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "description": "Abilities this doer has."
         }
       },
       "additionalProperties": false,

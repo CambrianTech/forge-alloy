@@ -89,6 +89,14 @@ voucher.
 `at` is the signer's claim. Nothing in the record proves it. A witness bounds it from one side:
 the entry existed no later than the witness saw it.
 
+## Who may write to a record
+
+Settled in the formats ("Who may write to a record"): the keeper is whoever signed `opened`, every
+other key is admitted by a `vouched` entry in the same chain, and a claim counts only under a
+vouch naming that seat. So for admission a trust file names the keeper and no more. Its `vouchers` concern
+qualifications only.
+What this does not give: that the keeper is who they say. That is still the reader's to know.
+
 ## Keys over time
 
 - **Superseded** is routine rotation. What the old key signed before it was replaced still counts.
