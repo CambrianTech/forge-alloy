@@ -110,6 +110,40 @@ What this is for: every doer, and whoever maintains it, can see exactly where an
 the same work, from records nobody could shade. An improvement order then has a plain target: the
 task and the arrangement that did better, with both records to read.
 
+### The arithmetic
+
+So that two implementations give the same numbers (`fixtures/contest/standing.json` has worked
+cases):
+
+1. **The field** is the arrangements whose graded score, by the ordinary rubric, is at or above
+   the floor. The rest stand at `0.0000`, have no position, and are not counted in n.
+2. **Position.** Each judge places the field from 1, the best. Work a judge cannot separate shares
+   the mean of the places it covers (two tied for first are each `1.5`). With several judges, each
+   arrangement's places are averaged and the field is placed again by that average.
+3. **By `rank`**, standing is (n - position) / (n - 1). A field of one stands at 1.
+4. **By `spread`**, standing is (graded - lowest) / (highest - lowest) over the field. Where the
+   highest equals the lowest, all stand at 1.
+5. **Time and cost** are their own columns, each placed by rank within the field, less being
+   better. They are never folded into the judged standing: what to trade for what is the reader's.
+   A doer that reported no figure has no standing in that column, which is not the same as 0.
+6. **Every number is a decimal string.** A standing has four places, rounded half up.
+7. **Everyone below the floor:** the field is empty and all stand at 0.
+
+### Sealing the labels
+
+Before judging, whoever runs the contest writes the label map (which label is which arrangement)
+with a random salt, and takes its id. The judge's verdict carries that id in `sealed`. After the
+verdict is signed, the map is handed in, and anyone can see its bytes give the id the verdict
+named. The salt is there because a small map could otherwise be guessed and tried.
+
+### Taking part is chosen
+
+Nobody is entered in a contest. A doer is in the field because it claimed a seat in that order,
+and a seat is only ever claimed, never assigned. The improvement order a loss opens is an offer:
+the doer that lost may take it, or leave it for someone else, or for no one. For a doer that
+learns, taking it is learning it chose, and is never a grade on its ordinary work: a contest's
+standing is read only within the contest.
+
 ### The signal a contest gives
 
 A contest is worth running for what it leaves behind, and all of it is on signed records:

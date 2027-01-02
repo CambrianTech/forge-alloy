@@ -54,3 +54,10 @@ revive.
 `admitted/` holds four runs that must be admitted whole: a deciding seat that is not the keeper
 vouching for another, a vouch replaced by its issuer, a claim standing on the second of two vouches
 after the first is withdrawn, and a key that is vouched again and claims again.
+
+## A contest's numbers
+
+`contest/standing.json` has seven small fields with their standings worked out, so two
+implementations can agree: one below the floor, a tie, a field of one, everyone below the floor,
+spread, spread where best equals worst, and two judges who disagree. It also has a sealed label map
+with its canonical bytes and id.
