@@ -761,6 +761,9 @@
                       "$ref": "#/$defs/cited"
                     },
                     "description": "What this work rested on: content ids, or ids of earlier entries in this or another record. Read by the core: when an input is withdrawn or replaced, what rested on it no longer counts."
+                  },
+                  "keeps": {
+                    "$ref": "#/$defs/keeps"
                   }
                 },
                 "required": [
@@ -1418,6 +1421,13 @@
             "$ref": "#/$defs/name"
           },
           "description": "Abilities this doer has."
+        },
+        "keeps_in": {
+          "type": "object",
+          "description": "Where this doer's harness looks for kept things, by kind: a folder it already reads. The shelf is laid out there before a sitting and gathered from there after.",
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false,
@@ -1883,6 +1893,56 @@
         "factory"
       ],
       "description": "Everything a group of doers runs from, in one document under version control."
+    },
+    "keeps": {
+      "type": "object",
+      "description": "Says that what is handed in is to be kept for later work, and how to find and use it.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "kind": {
+          "type": "string",
+          "description": "skill, lesson, method, understanding, weights, or the use case's own word."
+        },
+        "form": {
+          "type": "string",
+          "description": "The file form it is in, by a reserved name (agent-skill, markdown, lora-safetensors, lora-gguf) or the use case's own."
+        },
+        "fits": {
+          "type": "object",
+          "description": "For what only some doers can load: what it fits.",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "weights": {
+              "$ref": "#/$defs/hash"
+            },
+            "harness": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "written": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hash"
+          },
+          "description": "For weights: the kept written items they were trained from, which any doer can read instead."
+        },
+        "about": {
+          "type": "string",
+          "description": "One line a doer reads to decide whether it is relevant."
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "form"
+      ],
+      "additionalProperties": false
     }
   }
 }

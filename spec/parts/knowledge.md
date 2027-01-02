@@ -59,6 +59,8 @@ submission's `inputs`.
   weights; its inputs are the runs that showed the need; its acceptance is the benchmark run
   before and after. Nothing improves itself off the record.
 
+Where kept things live, who may see them and how a harness reads and writes them is the shelf.
+
 ## What this does not settle
 
 How knowledge is found when nobody names it (search is outside the format). When a lesson is too
