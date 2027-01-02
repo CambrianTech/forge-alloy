@@ -56,10 +56,11 @@ harness that reads one today reads it from the shelf with nothing changed.
 
 Two rules keep one harness from locking out another:
 
-1. **Weights come with their writing.** A `weights` item names in `written` the kept written
-   items it was trained from. A doer that cannot load the adapter reads those. A new base model
-   is trained from them. The writing is what is owned; the weights are a fast copy of it for one
-   model.
+1. **Weights name their writing where a shareable written form exists.** A `weights` item names
+   in `written` the kept written items it was trained from. A doer that cannot load the adapter
+   reads those, and a new base model is trained from them. Where what it was learned from is
+   private and no shareable written form exists, the weights serve only the doers they fit and
+   cannot stand in for a doer they do not fit.
 2. **Nothing that counts lives only inside a harness.** A harness may keep whatever it likes
    privately. It is not on the shelf, so it is not cited, not reviewed, and not counted as known.
 
@@ -89,6 +90,16 @@ Two limits:
   sharing what it learned is its own act.
 - **What was learned from private material** may have no shareable written form. Then the
   weights serve only the doers they fit.
+
+## Rules a verifier holds to
+
+- **`replaces` takes effect on acceptance.** A candidate that names an accepted item does not
+  displace it. The accepted item stands until the new one is accepted.
+- **The one who hands in does not accept.** As a deciding seat may not vouch for itself. The
+  exception is a compartment opened for a sole keeper, which says so in its opening entry.
+- **What the boundary rests on.** Where the store is a plain folder, a doer that can read the
+  disk can read every compartment. The boundary holds only for doers that reach the shelf through
+  the commands or the tool server, from a place that does not contain the store.
 
 ## One rule for every kind, weights included
 
@@ -195,3 +206,24 @@ by old commits, and the verifier reports it.
 Ranking among many matches, and search by meaning (recall by declared match is in; anything cleverer is the implementer's). How large weights
 are moved and stored. Whether a withdrawn lesson's weights are withdrawn or flagged. Encryption of
 a compartment's content at rest, and sharing one item with an outsider without admitting them.
+
+Left open, with what the first implementation did:
+
+- **What makes two asks the same.** Same recipe, subjects and fill, except blanks the order lists
+  in `period` (not in the schema).
+- **Which seats are shown an earlier result.** `may.sees` on a seat (not in the schema); seats
+  that make are told only that an earlier run exists, its outcome and what was open.
+- **Which tools a seat is offered.** `may.tools` (not in the schema).
+- **What an order starts from.** `starts_from` on the order, as a benchmark task has.
+- **A kept result's `fill`.** Carried beside `keeps`; not in the schema.
+- **A card's `id`**: the content's. **A single file's name** in `keeps`: its name on disk. **A
+  folder's listing**: a canonical document of paths and ids. **Folder names under `.agents/`**:
+  plural for skills and lessons, the kind as written otherwise.
+- **Who signs gathered items**: the program that gathered them, naming the doer.
+- **`commit` in an anchor** is not compared when matching places.
+- **A near-duplicate and a stale flag** are separate signed entries beside the item, since `keeps`
+  takes no other keys.
+- **Within a benchmark**, runs are not told of each other, and scorers and judges are told of no
+  other run.
+- **An item promoted to a wider compartment** has an id in each; a listing shows it once, under
+  the nearest.
